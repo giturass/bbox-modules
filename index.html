@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0B0D12" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="B-box Modules" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="独立的 B-box .bbmd 原生模块索引平台：浏览、搜索、校验、收藏与合并分发 B-box JSON 模块，查看原始配置与版本记录。"
+    />
+    <title>B-box Modules</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('bbox-modules:theme:v1');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : stored === 'system'
+                ? prefersDark
+                  ? 'dark'
+                  : 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = resolved === 'dark' ? '#0B0D12' : '#F6F7FA';
+        } catch (e) {}
+
+        try {
+          var langMode = localStorage.getItem('bbox-modules:lang:v1');
+          var pick = langMode === 'zh' || langMode === 'en' ? langMode : null;
+          if (!pick) {
+            var tags = navigator.languages || [navigator.language || ''];
+            pick = /^zh\b/i.test(tags[0] || '') ? 'zh' : 'en';
+          }
+          document.documentElement.lang = pick === 'zh' ? 'zh-CN' : 'en';
+          document.documentElement.dataset.lang = pick;
+          document.documentElement.dataset.langMode =
+            langMode === 'zh' || langMode === 'en' ? langMode : 'system';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

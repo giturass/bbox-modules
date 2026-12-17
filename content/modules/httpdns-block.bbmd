@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "HTTPDNS 防泄漏拦截",
+  "description": "拦截 App 内置 HTTPDNS 请求，确保域名解析与分流策略始终受 B-box DNS 与路由规则接管。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-httpdns-block",
+        "rules": [
+          {
+            "domain": [
+              "httpdns.alicdn.com",
+              "httpdns.baidubce.com",
+              "httpdns.bilivideo.com",
+              "httpdns.c.cdnhwc2.com",
+              "httpdns.meituan.com",
+              "httpdns.music.163.com",
+              "httpdns.n.netease.com",
+              "httpdns.push.oppomobile.com",
+              "httpdns.volcengineapi.com",
+              "httpdns-api.aliyuncs.com",
+              "dns.weixin.qq.com",
+              "dns.weixin.qq.com.cn",
+              "hdns.ksyun.com",
+              "lofter.httpdns.c.163.com"
+            ],
+            "ip_cidr": [
+              "119.29.29.98/32",
+              "119.29.29.99/32",
+              "203.107.1.1/32",
+              "203.107.1.33/32",
+              "203.107.1.34/32",
+              "180.76.76.200/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-httpdns-block",
+        "action": "reject"
+      }
+    ]
+  }
+}

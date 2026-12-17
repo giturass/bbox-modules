@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bilibili 界面与信息流净化",
+  "description": "使用 B-box 原生 MITM、URL Rewrite 与 Header Rewrite 移除开屏拉取、广告资源预加载与多余推广接口。",
+  "mitm": {
+    "hosts": [
+      "app.bilibili.com",
+      "api.bilibili.com",
+      "api.live.bilibili.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "name": "Block Bilibili splash list",
+        "pattern": "^https?://app\\.bilibili\\.com/x/v2/splash/(list|show|event)",
+        "action": "reject-dict"
+      },
+      {
+        "name": "Block Bilibili search trending ad",
+        "pattern": "^https?://app\\.bilibili\\.com/x/v2/search/defaultwords",
+        "action": "reject-dict"
+      },
+      {
+        "name": "Block Bilibili live banner promo",
+        "pattern": "^https?://api\\.live\\.bilibili\\.com/xlive/app-interface/v2/index/getAllList",
+        "action": "reject-dict"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "name": "Strip Bilibili ad tracking header",
+        "pattern": "^https?://app\\.bilibili\\.com/x/v2/feed/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "x-bili-aurora-eid"
+      }
+    ]
+  }
+}

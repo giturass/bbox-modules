@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "出口 IP 与网络信息面板",
+  "description": "利用 B-box 原生 generic 脚本与 $httpClient 查询当前出口 IP、国家地区与组织，并在仪表盘信息面板卡片中实时展示。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "bbox-egress-check",
+        "source": "$httpClient.get({url:'https://ipinfo.io/json',timeout:6},function(err,resp,data){if(err||!resp||resp.status!==200){$done({title:'出口节点信息',content:'查询失败：'+(err||('HTTP '+(resp&&resp.status))),style:'error'});return;}try{var j=JSON.parse(data);var loc=[j.country,j.region,j.city].filter(Boolean).join(' · ');$done({title:'出口节点信息',content:'IP: '+(j.ip||'-')+'\\n地区: '+(loc||'-')+'\\n组织: '+(j.org||'-'),style:'good'});}catch(e){$done({title:'出口节点信息',content:'解析响应失败',style:'alert'});}});",
+        "timeout_ms": 8000,
+        "storage_namespace": "bbox_egress_panel"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "EgressInfo",
+      "title": "出口节点信息",
+      "content": "启动本地服务并开启脚本后点击刷新查看当前出口 IP。",
+      "style": "info",
+      "script": "bbox-egress-check",
+      "update_interval": 300
+    }
+  ]
+}

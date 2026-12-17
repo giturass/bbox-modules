@@ -1,0 +1,51 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "隐私遥测与追踪拦截",
+  "description": "拦截常见系统遥测、设备指纹收集、崩溃日志与埋点上报域名，纯规则模式零脚本。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-privacy-telemetry",
+        "rules": [
+          {
+            "domain_suffix": [
+              "telemetry.microsoft.com",
+              "vortex.data.microsoft.com",
+              "settings-win.data.microsoft.com",
+              "metrics.icloud.com",
+              "app-measurement.com",
+              "firebaselogging-pa.googleapis.com",
+              "crashlytics.com",
+              "umeng.com",
+              "umengcloud.com",
+              "alog.umeng.com",
+              "talkingdata.com",
+              "growingio.com",
+              "sensorsdata.cn",
+              "bugly.qq.com",
+              "beacon.qq.com",
+              "log.snssdk.com",
+              "mon.snssdk.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-privacy-telemetry",
+        "action": "reject"
+      }
+    ]
+  },
+  "dns": {
+    "rules": [
+      {
+        "rule_set": "bbox-privacy-telemetry",
+        "action": "reject"
+      }
+    ]
+  }
+}

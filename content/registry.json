@@ -1,0 +1,554 @@
+{
+  "categories": [
+    {
+      "id": "cat-adblock",
+      "slug": "ad-blocking",
+      "name": "广告拦截",
+      "description": "在 DNS 与路由层拦截网页与 App 内的广告、统计与追踪域名。",
+      "icon": "shield",
+      "sortOrder": 1
+    },
+    {
+      "id": "cat-cleanup",
+      "slug": "app-cleanup",
+      "name": "应用净化",
+      "description": "利用原生 MITM 与 HTTP 改写移除开屏广告、信息流推荐与弹窗配置。",
+      "icon": "sparkles",
+      "sortOrder": 2
+    },
+    {
+      "id": "cat-privacy",
+      "slug": "privacy",
+      "name": "隐私防护",
+      "description": "阻断设备指纹、遥测上报与 HTTPDNS 防泄漏绕过。",
+      "icon": "eyeoff",
+      "sortOrder": 3
+    },
+    {
+      "id": "cat-streaming",
+      "slug": "streaming",
+      "name": "流媒体与分流",
+      "description": "使用原生 remote/inline 规则集与 HTTP 改写优化流媒体及 AI 服务体验。",
+      "icon": "play",
+      "sortOrder": 4
+    },
+    {
+      "id": "cat-scripts",
+      "slug": "script-enhancements",
+      "name": "脚本与面板",
+      "description": "B-box 原生 generic / cron / event 脚本与仪表盘信息面板卡片。",
+      "icon": "code",
+      "sortOrder": 5
+    },
+    {
+      "id": "cat-devtools",
+      "slug": "network-tools",
+      "name": "网络与调试",
+      "description": "DNS 预定义映射、Map Local/Remote 模拟、重定向修正与网络诊断模块。",
+      "icon": "terminal",
+      "sortOrder": 6
+    }
+  ],
+  "modules": [
+    {
+      "id": "mod-bbox-native-example",
+      "slug": "bbox-native-example",
+      "file": "bbox-native-example.bbmd",
+      "author": "giturass",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "network-tools",
+      "tags": ["official", "example", "map-local", "panel", "dns"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17T08:00:00Z",
+      "isFeatured": true,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "releasedAt": "2026-12-17T08:00:00Z",
+          "kind": "added",
+          "changelog": "B-box 官方 .bbmd 原生示例模块：包含 DNS 预定义解析、内联规则集、Map Local 资源与信息面板。",
+          "sections": {
+            "dnsRules": { "added": 1, "removed": 0 },
+            "ruleSets": { "added": 1, "removed": 0 },
+            "routeRules": { "added": 1, "removed": 0 },
+            "mapLocal": { "added": 1, "removed": 0 },
+            "scriptsGeneric": { "added": 1, "removed": 0 },
+            "panels": { "added": 1, "removed": 0 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod-ad-dns-shield",
+      "slug": "ad-dns-shield",
+      "file": "ad-dns-shield.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "ad-blocking",
+      "tags": ["adblock", "dns", "inline-ruleset", "zero-script"],
+      "version": "1.3.0",
+      "updatedAt": "2026-12-16T14:20:00Z",
+      "isFeatured": true,
+      "versions": [
+        {
+          "version": "1.3.0",
+          "fromVersion": "1.2.0",
+          "releasedAt": "2026-12-16T14:20:00Z",
+          "kind": "content",
+          "changelog": "新增穿山甲与字节联盟广告域名，同步补充 DNS 层 reject 规则。",
+          "sections": {
+            "ruleSets": { "added": 1, "removed": 0 },
+            "dnsRules": { "added": 1, "removed": 0 }
+          }
+        },
+        {
+          "version": "1.2.0",
+          "releasedAt": "2026-12-05T09:10:00Z",
+          "kind": "added",
+          "changelog": "首次收录纯规则 DNS 广告拦截 .bbmd 模块。"
+        }
+      ]
+    },
+    {
+      "id": "mod-network-egress-panel",
+      "slug": "network-egress-panel",
+      "file": "network-egress-panel.bbmd",
+      "author": "giturass",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "script-enhancements",
+      "tags": ["panel", "ip", "egress", "generic-script", "httpClient"],
+      "version": "1.1.2",
+      "updatedAt": "2026-12-16T10:30:00Z",
+      "isFeatured": true,
+      "versions": [
+        {
+          "version": "1.1.2",
+          "fromVersion": "1.1.0",
+          "releasedAt": "2026-12-16T10:30:00Z",
+          "kind": "script-updated",
+          "changelog": "优化 $httpClient 超时与错误状态提示，使用 good / alert / error 面板样式。",
+          "scripts": [{ "name": "bbox-egress-check" }]
+        },
+        {
+          "version": "1.1.0",
+          "releasedAt": "2026-12-08T11:00:00Z",
+          "kind": "added",
+          "changelog": "首次收录 B-box 原生出口 IP 信息面板模块。"
+        }
+      ]
+    },
+    {
+      "id": "mod-app-splash-cleanup",
+      "slug": "app-splash-cleanup",
+      "file": "app-splash-cleanup.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "app-cleanup",
+      "tags": ["splash", "mitm", "url-rewrite", "map-local"],
+      "version": "1.2.1",
+      "updatedAt": "2026-12-15T18:45:00Z",
+      "isFeatured": true,
+      "versions": [
+        {
+          "version": "1.2.1",
+          "fromVersion": "1.2.0",
+          "releasedAt": "2026-12-15T18:45:00Z",
+          "kind": "content",
+          "changelog": "新增穿山甲 settings 接口 Map Local 空 JSON 响应与隔离资源声明。",
+          "sections": {
+            "mapLocal": { "added": 1, "removed": 0 },
+            "mitmHosts": { "added": 1, "removed": 0 }
+          }
+        },
+        {
+          "version": "1.2.0",
+          "releasedAt": "2026-12-03T12:00:00Z",
+          "kind": "added",
+          "changelog": "首次收录开屏广告净化 .bbmd 模块。"
+        }
+      ]
+    },
+    {
+      "id": "mod-bilibili-clean-feed",
+      "slug": "bilibili-clean-feed",
+      "file": "bilibili-clean-feed.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "app-cleanup",
+      "tags": ["bilibili", "mitm", "url-rewrite", "header-rewrite"],
+      "version": "1.1.0",
+      "updatedAt": "2026-12-14T16:00:00Z",
+      "isFeatured": false,
+      "versions": [
+        {
+          "version": "1.1.0",
+          "fromVersion": "1.0.0",
+          "releasedAt": "2026-12-14T16:00:00Z",
+          "kind": "content",
+          "changelog": "补充直播页 Banner 拦截与 Feed 追踪请求头移除规则。",
+          "sections": {
+            "urlRewrite": { "added": 1, "removed": 0 },
+            "headerRewrite": { "added": 1, "removed": 0 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod-privacy-telemetry-block",
+      "slug": "privacy-telemetry-block",
+      "file": "privacy-telemetry-block.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "privacy",
+      "tags": ["privacy", "telemetry", "analytics", "zero-script"],
+      "version": "1.0.4",
+      "updatedAt": "2026-12-13T12:15:00Z",
+      "isFeatured": false,
+      "versions": [
+        {
+          "version": "1.0.4",
+          "fromVersion": "1.0.3",
+          "releasedAt": "2026-12-13T12:15:00Z",
+          "kind": "content",
+          "changelog": "新增常见国内移动端埋点 SDK 域名。",
+          "sections": {
+            "ruleSets": { "added": 1, "removed": 0 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod-httpdns-block",
+      "slug": "httpdns-block",
+      "file": "httpdns-block.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "privacy",
+      "tags": ["httpdns", "dns-leak", "route", "zero-script"],
+      "version": "1.2.0",
+      "updatedAt": "2026-12-12T09:40:00Z",
+      "isFeatured": false,
+      "versions": [
+        {
+          "version": "1.2.0",
+          "releasedAt": "2026-12-12T09:40:00Z",
+          "kind": "added",
+          "changelog": "收录常见 HTTPDNS 域名及 IP CIDR 拦截内联规则集。"
+        }
+      ]
+    },
+    {
+      "id": "mod-streaming-dns-unlock",
+      "slug": "streaming-dns-unlock",
+      "file": "streaming-dns-unlock.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "streaming",
+      "tags": ["netflix", "openai", "ai", "disney", "rule-set"],
+      "version": "1.0.2",
+      "updatedAt": "2026-12-11T21:10:00Z",
+      "isFeatured": false,
+      "versions": [
+        {
+          "version": "1.0.2",
+          "fromVersion": "1.0.1",
+          "releasedAt": "2026-12-11T21:10:00Z",
+          "kind": "content",
+          "changelog": "新增 SagerNet sing-geosite remote 规则集与 AI 服务内联补充域名。",
+          "sections": {
+            "ruleSets": { "added": 2, "removed": 0 },
+            "routeRules": { "added": 1, "removed": 0 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod-youtube-ad-headers",
+      "slug": "youtube-ad-headers",
+      "file": "youtube-ad-headers.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "streaming",
+      "tags": ["youtube", "mitm", "url-rewrite", "header-rewrite"],
+      "version": "1.0.1",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "isFeatured": false,
+      "versions": [
+        {
+          "version": "1.0.1",
+          "releasedAt": "2026-12-10T15:00:00Z",
+          "kind": "added",
+          "changelog": "首次收录 YouTube 原生 HTTP 改写净化模块。"
+        }
+      ]
+    },
+    {
+      "id": "mod-network-change-watchdog",
+      "slug": "network-change-watchdog",
+      "file": "network-change-watchdog.bbmd",
+      "author": "giturass",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "script-enhancements",
+      "tags": ["cron", "event", "panel", "persistentStore", "diagnostics"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-09T19:20:00Z",
+      "isFeatured": true,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "releasedAt": "2026-12-09T19:20:00Z",
+          "kind": "added",
+          "changelog": "完整展示 B-box event + cron + generic + persistentStore + panel 协同能力。"
+        }
+      ]
+    },
+    {
+      "id": "mod-google-redirect-fix",
+      "slug": "google-redirect-fix",
+      "file": "google-redirect-fix.bbmd",
+      "author": "bbox-community",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "network-tools",
+      "tags": ["google", "redirect", "url-rewrite", "utm"],
+      "version": "1.0.3",
+      "updatedAt": "2026-12-07T08:05:00Z",
+      "isFeatured": false,
+      "versions": [
+        {
+          "version": "1.0.3",
+          "releasedAt": "2026-12-07T08:05:00Z",
+          "kind": "added",
+          "changelog": "新增 UTM 追踪参数自动 302 清理与 google.cn 规范跳转。"
+        }
+      ]
+    },
+    {
+      "id": "mod-api-mock-toolkit",
+      "slug": "api-mock-toolkit",
+      "file": "api-mock-toolkit.bbmd",
+      "author": "giturass",
+      "repositoryUrl": "https://github.com/giturass/B-box",
+      "categorySlug": "network-tools",
+      "tags": ["mock", "map-local", "map-remote", "cors", "developer"],
+      "version": "1.1.0",
+      "updatedAt": "2026-12-06T11:30:00Z",
+      "isFeatured": false,
+      "versions": [
+        {
+          "version": "1.1.0",
+          "fromVersion": "1.0.0",
+          "releasedAt": "2026-12-06T11:30:00Z",
+          "kind": "content",
+          "changelog": "新增 Map Remote 本地转发规则与响应 CORS 注入头。",
+          "sections": {
+            "mapRemote": { "added": 1, "removed": 0 },
+            "headerRewrite": { "added": 1, "removed": 0 }
+          }
+        }
+      ]
+    }
+  ],
+  "rulesets": [
+    {
+      "id": "rs-geosite-category-ads-all",
+      "tag": "geosite-category-ads-all",
+      "name": "全量广告与追踪域名",
+      "description": "SagerNet sing-geosite 编译的二进制规则集（.srs），可直接用于 B-box route.rule_set。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ads-all.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 14820,
+      "updatedAt": "2026-12-17T02:00:00Z",
+      "category": "广告拦截"
+    },
+    {
+      "id": "rs-geosite-cn",
+      "tag": "geosite-cn",
+      "name": "中国大陆常用域名",
+      "description": "适用于 B-box 直连分流的标准 sing-box 二进制规则集。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 26410,
+      "updatedAt": "2026-12-17T02:00:00Z",
+      "category": "规则分流"
+    },
+    {
+      "id": "rs-geoip-cn",
+      "tag": "geoip-cn",
+      "name": "中国大陆 IP 段",
+      "description": "sing-geoip 编译的中国大陆 IP CIDR 二进制规则集（.srs）。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geoip",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geoip",
+      "ruleCount": 8640,
+      "updatedAt": "2026-12-16T04:00:00Z",
+      "category": "规则分流"
+    },
+    {
+      "id": "rs-geosite-geolocation-not-cn",
+      "tag": "geosite-geolocation-!cn",
+      "name": "非中国大陆域名",
+      "description": "常见海外站点与服务域名合集，适合搭配 B-box 代理出站使用。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-!cn.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 31200,
+      "updatedAt": "2026-12-17T02:00:00Z",
+      "category": "规则分流"
+    },
+    {
+      "id": "rs-geosite-openai",
+      "tag": "geosite-openai",
+      "name": "OpenAI / ChatGPT 服务域名",
+      "description": "覆盖 ChatGPT、OpenAI API 与相关认证域名的 sing-box 二进制规则集。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-openai.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 42,
+      "updatedAt": "2026-12-16T02:00:00Z",
+      "category": "AI 服务"
+    },
+    {
+      "id": "rs-geosite-netflix",
+      "tag": "geosite-netflix",
+      "name": "Netflix 流媒体域名",
+      "description": "Netflix 播放、CDN 与鉴权域名二进制规则集。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-netflix.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 58,
+      "updatedAt": "2026-12-15T02:00:00Z",
+      "category": "流媒体"
+    },
+    {
+      "id": "rs-geosite-youtube",
+      "tag": "geosite-youtube",
+      "name": "YouTube 视频与 CDN 域名",
+      "description": "包含 YouTube 主站、googlevideo 及缩略图静态资源的二进制规则集。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-youtube.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 64,
+      "updatedAt": "2026-12-15T02:00:00Z",
+      "category": "流媒体"
+    },
+    {
+      "id": "rs-geosite-telegram",
+      "tag": "geosite-telegram",
+      "name": "Telegram 通讯域名",
+      "description": "Telegram 官方站点、Web 客户端及短链域名规则集。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-telegram.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 36,
+      "updatedAt": "2026-12-14T02:00:00Z",
+      "category": "即时通讯"
+    },
+    {
+      "id": "rs-geosite-github",
+      "tag": "geosite-github",
+      "name": "GitHub 开发资源域名",
+      "description": "GitHub 主站、Raw、Actions 与 Packages 相关域名规则集。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-github.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 71,
+      "updatedAt": "2026-12-16T02:00:00Z",
+      "category": "开发工具"
+    },
+    {
+      "id": "rs-geosite-apple-cn",
+      "tag": "geosite-apple-cn",
+      "name": "Apple 中国区直连域名",
+      "description": "Apple 更新服务器、CDN 与中国区直连服务域名规则集。",
+      "format": "binary",
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-apple-cn.srs",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite",
+      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
+      "ruleCount": 115,
+      "updatedAt": "2026-12-13T02:00:00Z",
+      "category": "Apple 服务"
+    }
+  ],
+  "rulesetUpdates": [
+    {
+      "id": "rsu-1",
+      "tag": "geosite-category-ads-all",
+      "name": "全量广告与追踪域名",
+      "type": "updated",
+      "fromCount": 14792,
+      "toCount": 14820,
+      "updatedAt": "2026-12-17T02:00:00Z",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite"
+    },
+    {
+      "id": "rsu-2",
+      "tag": "geosite-openai",
+      "name": "OpenAI / ChatGPT 服务域名",
+      "type": "updated",
+      "fromCount": 39,
+      "toCount": 42,
+      "updatedAt": "2026-12-16T02:00:00Z",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite"
+    },
+    {
+      "id": "rsu-3",
+      "tag": "geoip-cn",
+      "name": "中国大陆 IP 段",
+      "type": "updated",
+      "fromCount": 8618,
+      "toCount": 8640,
+      "updatedAt": "2026-12-16T04:00:00Z",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geoip"
+    },
+    {
+      "id": "rsu-4",
+      "tag": "geosite-netflix",
+      "name": "Netflix 流媒体域名",
+      "type": "added",
+      "toCount": 58,
+      "updatedAt": "2026-12-15T02:00:00Z",
+      "sourceOwner": "SagerNet",
+      "sourceRepo": "sing-geosite"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "仅支持 B-box 原生 .bbmd JSON 模块（version 1）",
+      "body": "本站所有模块均严格按照 B-box 核心 ui_modules.go 规范校验（format: \"b-box-module\", version: 1）。不收录也不转换 Surge .sgmodule 文本；支持直接复制 .bbmd 导入链接、批量 URL 导入、合集 Serverless 合并与在线 Schema 校验。",
+      "publishedAt": "2026-12-17T08:00:00Z",
+      "isPinned": true
+    },
+    {
+      "id": "ann-2",
+      "title": "支持 Vercel 等 Serverless 一键部署与动态 .bbmd 合集接口",
+      "body": "部署到 Vercel 后，/collection 合集页会自动生成可直接粘贴进 B-box「通过 URL 导入」的 /api/collection.bbmd?ids=... 合并链接，同时支持纯静态导出与离线下载。",
+      "publishedAt": "2026-12-16T12:00:00Z",
+      "isPinned": false
+    }
+  ]
+}

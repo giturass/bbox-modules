@@ -1,0 +1,20 @@
+{
+  "name": "B-box Modules",
+  "short_name": "B-box .bbmd",
+  "description": "独立的 B-box .bbmd 原生模块索引与合集分发平台",
+  "start_url": "/discover",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

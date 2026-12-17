@@ -1,0 +1,52 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "DNS 广告拦截护盾",
+  "description": "纯原生 DNS 与路由内联规则集，在连接建立前拦截常见广告与追踪域名，无需 MITM 或脚本权限。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-ad-shield",
+        "rules": [
+          {
+            "domain_suffix": [
+              "doubleclick.net",
+              "googlesyndication.com",
+              "googleadservices.com",
+              "adservice.google.com",
+              "ads.mopub.com",
+              "adnxs.com",
+              "adsrvr.org",
+              "criteo.com",
+              "taboola.com",
+              "outbrain.com",
+              "pangle-global.com",
+              "pangolin-sdk-toutiao.com",
+              "ad.qq.com",
+              "e.qq.com",
+              "gdt.qq.com",
+              "pos.baidu.com",
+              "cpro.baidu.com",
+              "union.bytedance.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-ad-shield",
+        "action": "reject"
+      }
+    ]
+  },
+  "dns": {
+    "rules": [
+      {
+        "rule_set": "bbox-ad-shield",
+        "action": "reject"
+      }
+    ]
+  }
+}

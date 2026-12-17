@@ -1,0 +1,54 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "应用开屏广告净化",
+  "description": "通过原生 MITM 与 HTTP 改写（reject-dict / Map Local 空 JSON）移除常见 App 开屏广告与弹窗配置请求，无需执行脚本。",
+  "mitm": {
+    "hosts": [
+      "ad.zijieapi.com",
+      "api-access.pangolin-sdk-toutiao.com",
+      "mi.gdt.qq.com",
+      "mobads.baidu.com",
+      "adashx.m.taobao.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "name": "Reject splash ad JSON",
+        "pattern": "^https?://ad\\.zijieapi\\.com/api/ad/union/sdk/get_ads/",
+        "action": "reject-dict"
+      },
+      {
+        "name": "Reject GDT splash endpoint",
+        "pattern": "^https?://mi\\.gdt\\.qq\\.com/gdt_mview\\.fcg",
+        "action": "reject-200"
+      },
+      {
+        "name": "Reject Baidu mobads",
+        "pattern": "^https?://mobads\\.baidu\\.com/cpro/ui/mads\\.php",
+        "action": "reject-dict"
+      }
+    ],
+    "map_local": [
+      {
+        "name": "Empty splash config response",
+        "pattern": "^https?://api-access\\.pangolin-sdk-toutiao\\.com/api/ad/union/sdk/settings/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "resource": "empty_json"
+      }
+    ],
+    "resources": {
+      "empty_json": {
+        "data_type": "text",
+        "data": "{\"code\":0,\"data\":{}}"
+      }
+    }
+  }
+}
