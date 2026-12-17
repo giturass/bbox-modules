@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国联通@prod",
+  "description": "中国联通@author=gsonhub @version=rmup",
+  "scripts": {
+    "http": [
+      {
+        "name": "unicom-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/unicom.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/10010\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "unicom-for-cron",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/unicom.js?v=rmup",
+        "timeout_ms": 10000,
+        "cron": "*/5 * * * *"
+      }
+    ]
+  }
+}

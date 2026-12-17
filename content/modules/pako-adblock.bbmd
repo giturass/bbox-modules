@@ -1,0 +1,54 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "PAKO 自用去广告",
+  "description": "拦截插件中列出的开屏广告、广告接口及相关广告资源请求。",
+  "mitm": {
+    "hosts": [
+      "pgdt.gtimg.cn",
+      "m1.ad.10010.com",
+      "ytx-file.110route.cn",
+      "open.e.kuaishou.cn",
+      "cn.pornhub.com",
+      "www.pornhub.com",
+      "p0.pipi.cn",
+      "wx.maoyan.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/pgdt\\.gtimg\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/m1\\.ad\\.10010\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/ytx-file\\.110route\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/open\\.e\\.kuaishou\\.cn\\/rest\\/e\\/v3\\/open",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/(cn|www)\\.pornhub\\.com\\/_xa\\/ads.*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/p0\\.pipi\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/wx\\.maoyan\\.com\\/maoyansh\\/myshow\\/ajax\\/ad\\/.*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/p0\\.pipi\\.cn\\/adAdmin\\/[\\w]+\\.(jpg|png)\\?.*$",
+        "action": "reject"
+      }
+    ]
+  }
+}

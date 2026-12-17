@@ -1,0 +1,64 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "马达出行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mada-travel.17u.cn",
+      "ebk.17u.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/mada-travel\\.17u\\.cn\\/mdapi\\/config\\/ads",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mada-travel\\.17u\\.cn\\/mdapi\\/config\\/mine",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mada-travel\\.17u\\.cn\\/mdapi\\/config\\/tabAct",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^http:\\/\\/ebk\\.17u\\.cn\\/tctrafficappversionadmin\\/api\\/getLatestVersionApp",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

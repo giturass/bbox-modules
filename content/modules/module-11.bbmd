@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "肯德基去广告",
+  "description": "肯德基去开屏推荐广告和首页弹窗",
+  "mitm": {
+    "hosts": [
+      "res.kfc.com.cn",
+      "dynamicad.kfc.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/res\\.kfc\\.com\\.cn\\/advertisement\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dynamicad\\.kfc\\.com\\.cn\\/api\\/app5\\/homepage\\/ai\\/popup",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?://res.kfc.com.cn/CRM/kfcad/apphome6/\\w+.json\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Github Private",
+  "description": "Access GitHub private repositories",
+  "mitm": {
+    "hosts": [
+      "raw.githubusercontent.com",
+      "gist.githubusercontent.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Github Private",
+        "script_path": "https://raw.githubusercontent.com/blankmagic/Surge/main/module/Scripts/github-private.js",
+        "pattern": "^https?:\\/\\/(raw|gist)\\.githubusercontent.com",
+        "phase": "request"
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Soul",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-soul-reject",
+        "rules": [
+          {
+            "domain": [
+              "soul-ad.soulapp.cn",
+              "ad-r.soulapp.cn",
+              "ad-reward.soulapp.cn"
+            ],
+            "domain_suffix": [
+              "cdn.soulapp.cn"
+            ],
+            "ip_cidr": [
+              "47.56.131.76/32",
+              "47.97.215.55/32",
+              "47.99.42.29/32",
+              "120.27.235.201/32",
+              "121.196.197.147/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-soul-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "47.110.187.87",
+      "ssp.soulapp.cn",
+      "chat-live.soulapp.cn",
+      "api-chat.soulapp.cn",
+      "api-account.soulapp.cn",
+      "api-global.soulapp.me",
+      "api-a.soulapp.cn",
+      "api-pay.soulapp.cn",
+      "gateway-mobile-gray.soulapp.cn",
+      "post.soulapp.cn",
+      "api-user.soulapp.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api-global\\.soulapp\\.me\\/app\\/open\\/get",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/ssp\\.soulapp\\.cn\\/api\\/q",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ssp\\.soulapp\\.cn\\/api\\/ad\\/config",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/chat-live\\.soulapp\\.cn\\/live\\/planet\\/recListV2",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/api-chat\\.soulapp\\.cn\\/chat\\/entrance\\/first",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "req_replace_body",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/template/req_replace_body.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/data-collector\\.soulapp\\.cn\\/api\\/data\\/report\\/v\\d",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api-account\\.soulapp\\.cn\\/teenager\\/config",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api-a\\.soulapp\\.cn\\/v2\\/post\\/gift\\/list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api-a\\.soulapp\\.cn\\/official\\/scene\\/module",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api-user\\.soulapp\\.cn\\/furion\\/position\\/content",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api-user\\.soulapp\\.cn\\/v\\d\\/planet\\/config",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api-chat\\.soulapp\\.cn\\/chat\\/limitInfo",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/post\\.soulapp\\.cn\\/hot\\/soul\\/rank",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/post\\.soulapp\\.cn\\/v\\d\\/post\\/homepage\\/guide\\/card",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/post\\.soulapp\\.cn\\/v\\d\\/post\\/recSquare\\/subTabs",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/chat-live\\.soulapp\\.cn\\/chatroom\\/chatClassifyRoomList",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/gateway-mobile-gray\\.soulapp\\.cn\\/mobile\\/app\\/version\\/queryIos",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "soul_ads",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/47\\.110\\.187\\.87\\/winterfell\\/v2\\/getIpByDomain",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

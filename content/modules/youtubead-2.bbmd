@@ -1,0 +1,53 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Block YouTube Advertising",
+  "description": "仅用于视频广告（by 神机规则）",
+  "route": {
+    "rules": [
+      {
+        "action": "reject",
+        "network": "udp",
+        "port": 443
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "-redirector*.googlevideo.com",
+      "*.googlevideo.com",
+      "www.youtube.com",
+      "s.youtube.com",
+      "youtubei.googleapis.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "(^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+)",
+        "action": "header",
+        "replacement": "$1$2$3"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!(dclk_video_ads|videoplayback\\?)).+&oad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v\\d\\/player\\/ad_break",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(www|s)\\.youtube\\.com\\/api\\/stats\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(www|s)\\.youtube\\.com\\/(pagead|ptracking)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s\\.youtube\\.com\\/api\\/stats\\/qoe\\?adcontext",
+        "action": "reject"
+      }
+    ]
+  }
+}

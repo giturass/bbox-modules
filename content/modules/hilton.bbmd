@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "希尔顿",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "wcprd.hilton.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/wcprd\\.hilton\\.com\\.cn\\/app-middleware\\/graphql\\?type=splashAd",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

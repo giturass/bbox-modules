@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "面板-机场流量",
+  "description": "查看机场流量信息",
+  "scripts": {
+    "generic": [
+      {
+        "name": "{{{机场名称}}}",
+        "script_path": "https://raw.githubusercontent.com/cc63/Surge/main/Module/Panel/Sub-info/Moore/Sub-info.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 5000,
+        "argument": "url=Encode后的订阅链接&title={{{机场名称}}}&reset_day={{{重置日期}}}&icon=tornado&color=#DF4688"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Sub-info",
+      "script": "{{{机场名称}}}",
+      "update_interval": 7200
+    }
+  ]
+}

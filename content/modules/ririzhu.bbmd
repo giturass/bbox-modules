@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "日日煮",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "cms.daydaycook.com.cn",
+      "api.daydaycook.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/cms\\.daydaycook\\.com\\.cn\\/api\\/cms\\/advertisement\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.daydaycook\\.com\\.cn\\/daydaycook\\/server\\/ad\\/",
+        "action": "reject"
+      }
+    ]
+  }
+}

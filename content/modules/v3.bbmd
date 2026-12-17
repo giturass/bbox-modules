@@ -1,0 +1,58 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "面板合集v3",
+  "description": "只保留实测能出数据的面板：流量统计 / 订阅流量",
+  "scripts": {
+    "cron": [
+      {
+        "name": "streaming-auto-select",
+        "script_path": "https://cdn.jsdmirror.com/gh/ty7817/surge-scripts@main/streaming-auto-select.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "cron": "0 8 * * *"
+      }
+    ],
+    "event": [
+      {
+        "name": "region-rank-network",
+        "script_path": "https://cdn.jsdmirror.com/gh/ty7817/surge-scripts@main/region-streaming-rank.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 300000,
+        "event": "network-changed"
+      }
+    ],
+    "generic": [
+      {
+        "name": "流量统计面板",
+        "script_path": "https://cdn.jsdmirror.com/gh/ty7817/surge-scripts@main/traffic-panel.js",
+        "timeout_ms": 3000,
+        "argument": "icon=gauge&color=%2334c759"
+      },
+      {
+        "name": "sub_info",
+        "script_path": "https://cdn.jsdmirror.com/gh/ty7817/surge-scripts@main/sub_info.js",
+        "timeout_ms": 30000,
+        "argument": "icon=crown&color=%23FF9500"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "流量统计",
+      "title": "流量统计",
+      "content": "请刷新",
+      "style": "info",
+      "script": "流量统计面板",
+      "update_interval": 3
+    },
+    {
+      "name": "订阅流量",
+      "title": "订阅流量",
+      "content": "请刷新",
+      "style": "info",
+      "script": "sub_info",
+      "update_interval": 600
+    }
+  ]
+}

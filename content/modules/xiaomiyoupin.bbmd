@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小米有品",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "shopapi.io.mi.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/shopapi\\.io\\.mi\\.com\\/mtop\\/mf\\/resource\\/homePage\\/pageConfig",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

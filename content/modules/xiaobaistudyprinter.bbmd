@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小白学习打印机",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.xbxxhz.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.xbxxhz\\.com\\/big_data\\/v1\\/home_pages",
+        "action": "reject"
+      }
+    ]
+  }
+}

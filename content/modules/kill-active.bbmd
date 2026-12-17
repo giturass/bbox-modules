@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "打断请求",
+  "description": "支持定时/WiFi 断开时执行.点击面板按钮或请求 kill-active-requests.com 手动打断请求. 请求支持通过 URL 参数传入正则匹配参数 REQ_RULE",
+  "mitm": {
+    "hosts": [
+      "kill-active-requests.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "通过请求手动打断连接",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/kill-active-requests/index.js",
+        "timeout_ms": 10000,
+        "argument": "DISMISS=2&TIMEOUT=10&REQ_NOTIFY=1",
+        "pattern": "^https?:\\/\\/kill-active-requests\\.com",
+        "phase": "request"
+      }
+    ],
+    "event": [
+      {
+        "name": "网络变化时打断连接",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/kill-active-requests/index.js",
+        "script_update_interval": 3600,
+        "timeout_ms": 10000,
+        "argument": "DISMISS=2&TIMEOUT=10&EVENT_NOTIFY=1",
+        "event": "network-changed"
+      }
+    ],
+    "generic": [
+      {
+        "name": "面板手动打断连接",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/kill-active-requests/index.js",
+        "timeout_ms": 10000,
+        "argument": "DISMISS=2&TIMEOUT=10&icon=xmark.circle&icon-color=#C5424A"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "面板手动打断连接",
+      "script": "面板手动打断连接",
+      "update_interval": 1
+    }
+  ]
+}

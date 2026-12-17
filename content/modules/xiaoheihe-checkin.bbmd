@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小黑盒签到",
+  "description": "打开小黑盒App自动获取Cookie与签名参数，按设定时间每日定时发起签到；凭据仅保存在本机，通知内容脱敏。",
+  "mitm": {
+    "hosts": [
+      "api.xiaoheihe.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "小黑盒获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/heybox.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "pattern": "^https:\\/\\/api\\.xiaoheihe\\.cn\\/(account\\/home_v2|task\\/sign)",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "小黑盒每日签到",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/heybox.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "cron": "30 8 * * *"
+      }
+    ]
+  }
+}

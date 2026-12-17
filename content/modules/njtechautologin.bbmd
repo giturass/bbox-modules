@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "NjetchAutoLogin",
+  "description": "南京工业大学校园网Njtech-Home自动登录",
+  "scripts": {
+    "event": [
+      {
+        "name": "NjetchAutologin",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/NjtechAutoLogin/NjtechAutoLogin.js",
+        "timeout_ms": 10000,
+        "event": "network-changed"
+      }
+    ]
+  }
+}

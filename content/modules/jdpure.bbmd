@@ -1,0 +1,331 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Hey京东！",
+  "description": "v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-jdpure-reject",
+        "rules": [
+          {
+            "domain": [
+              "dns.jd.com",
+              "httpdns.jdcloud.com"
+            ],
+            "domain_suffix": [
+              "jddebug.com",
+              "jzt.jd.com",
+              "img-x.jd.com",
+              "c-nfa.jd.com",
+              "cm.jd.com",
+              "ad.3.cn",
+              "bdsp.x.jd.com",
+              "bdsp-x.jd.com",
+              "dsp-x.jd.com",
+              "jd.c-ptsp.com.cn",
+              "janapi.jd.com"
+            ],
+            "ip_cidr": [
+              "101.124.19.122/32",
+              "103.224.222.208/32",
+              "106.39.206.21/32",
+              "106.39.206.25/32",
+              "106.39.206.70/32",
+              "2402:db40:5100:1011::5/128"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-jdpure-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com",
+      "beta-api.m.jd.com",
+      "api-ai.jd.com",
+      "color.jddj.com",
+      "pro.m.jd.com",
+      "h5static.m.jd.com",
+      "storage.jd.com",
+      "storage.360buyimg.com",
+      "mars.jd.com",
+      "sh.jd.com",
+      "ccc-x.jd.com",
+      "uranus.jd.com",
+      "saturn.jd.com",
+      "perf.m.jd.com",
+      "perf-lite.m.jd.com",
+      "ex.m.jd.com",
+      "cactus.jd.com",
+      "h5speed.m.jd.com",
+      "cltm.jd.com",
+      "anti-sdk-report.m.jd.com",
+      "dsap.jd.com",
+      "mllog.jd.com",
+      "policy.jd.com",
+      "sgm-w.jd.com",
+      "talos-transfer.jd.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/dns\\.jd\\.com\\/",
+        "action": "reject"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "j-e-c"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "J-E-C"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "j-e-h"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "J-E-H"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "available-dictionary"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.m\\.jd\\.com|beta-api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Available-Dictionary"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/sh\\.jd\\.com\\/j\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":\\\"0\\\",\\\"state\\\":\\\"1\\\"}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ccc-x\\.jd\\.com\\/dsp\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"state\\\":\\\"1\\\"}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:mars\\.jd\\.com\\/log\\/|uranus\\.jd\\.com\\/log\\/|saturn\\.jd\\.com\\/log\\/|perf(?:-lite)?\\.m\\.jd\\.com\\/app_monitor\\/|ex\\.m\\.jd\\.com\\/exception_monitor\\/|cactus\\.jd\\.com\\/behavior_report|h5speed\\.m\\.jd\\.com\\/(?:v\\d+|event)\\/|cltm\\.jd\\.com\\/event\\/|anti-sdk-report\\.m\\.jd\\.com\\/|dsap\\.jd\\.com\\/api\\/v\\d+\\/websdk\\/report|mllog\\.jd\\.com\\/|policy\\.jd\\.com\\/m\\/log\\/|sgm-w\\.jd\\.com\\/h5|talos-transfer\\.jd\\.com\\/upload)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":0,\\\"c\\\":\\\"0\\\",\\\"errCode\\\":\\\"0\\\"}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=cfc_traces(?:&|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"result\\\":\\\"请求成功\\\",\\\"resultCode\\\":\\\"1\\\"}"
+      },
+      {
+        "pattern": "^https?:\\/\\/pro\\.m\\.jd\\.com\\/mall\\/active\\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/html"
+          }
+        ],
+        "data_type": "text",
+        "data": ""
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\\w*|bottomNavigationCorner\\w*)(?:&|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":\\\"0\\\",\\\"subCode\\\":\\\"0\\\",\\\"isShow\\\":\\\"0\\\",\\\"msg\\\":\\\"success\\\",\\\"result\\\":{},\\\"success\\\":true}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=cornerCarousel(?:&|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":\\\"0\\\",\\\"bizCode\\\":\\\"0\\\",\\\"message\\\":\\\"success\\\",\\\"data\\\":{\\\"cornerInfoList\\\":[]}}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=getBubbleInfo(?:&|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":\\\"0\\\",\\\"result\\\":[]}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=obtainBffGrowingInfo(?:&|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":0,\\\"data\\\":{\\\"floorList\\\":[]},\\\"success\\\":true,\\\"message\\\":\\\"success\\\"}"
+      },
+      {
+        "pattern": "^https?:\\/\\/storage\\.360buyimg\\.com\\/jdpure\\/blank\\.png",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "image/png"
+          }
+        ],
+        "data_type": "base64",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGBgAAAABQABeqhXUAAAAABJRU5ErkJggg=="
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com)\\/client\\.action\\?(?:.*&)?functionId=searchBoxWord(?:&|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":\\\"0\\\",\\\"data\\\":[],\\\"list\\\":[]}"
+      },
+      {
+        "pattern": "^https?:\\/\\/color\\.jddj\\.com\\/client\\.action\\?(?:.*&)?functionId=search_recommendRanking(?:&|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":\\\"0\\\",\\\"result\\\":[]}"
+      },
+      {
+        "pattern": "^https?:\\/\\/storage\\.jd\\.com\\/appcms\\/\\d+homeLabel\\w*\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/storage\\.360buyimg\\.com\\/appcartsoa\\/(?:client\\/cart_egg_entry|datataro)\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "JDPure-Core",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 8000,
+        "argument": "顶栏保留特价=1&顶栏保留新品=0&我的保留钱包=0",
+        "pattern": "^https?:\\/\\/(?:(?:beta-)?api\\.m\\.jd\\.com|api-ai\\.jd\\.com|color\\.jddj\\.com)\\/(?:client\\.action|api)?\\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\\d+|hours_feeds_page|wmHome|dp\\w*|dianping\\w*|uniformRecommend\\w*|payFinish\\w*|getPayFinish\\w*|queryMessages\\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 2097152
+      },
+      {
+        "name": "JDPure-Settings",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "顶栏保留特价=1&顶栏保留新品=0&我的保留钱包=0",
+        "pattern": "^https?:\\/\\/pro\\.m\\.jd\\.com\\/jdpure\\/",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 65536
+      },
+      {
+        "name": "JDPure-H5",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 8000,
+        "argument": "顶栏保留特价=1&顶栏保留新品=0&我的保留钱包=0",
+        "pattern": "^https?:\\/\\/(?:pro|h5static)\\.m\\.jd\\.com\\/mall\\/active\\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\\/",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 2097152
+      }
+    ]
+  }
+}

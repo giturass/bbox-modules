@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Disney+ 雙語字幕",
+  "description": "如需更換語言請自行複製後修改 second_lang 參數，預設為英文 v20220215",
+  "mitm": {
+    "hosts": [
+      "*.media.dssott.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "DisneyPlus-Dualsub.js",
+        "script_path": "https://raw.githubusercontent.com/Neurogram-R/Surge/master/DisneyPlus-Dualsub.js",
+        "pattern": "https:\\/\\/.+media.dssott.com\\/ps01\\/disney\\/.+(\\.vtt|-all-.+\\.m3u8.*)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 307200
+      }
+    ]
+  }
+}

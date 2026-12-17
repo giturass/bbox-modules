@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for \\: DuckDuckGo I'm feeling lucky",
+  "description": "Prefix search query with \"\\\" to search DuckDuckGo with I'm feeling lucky",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=(%5C[^&]+).*",
+        "action": "302",
+        "replacement": "https://duckduckgo.com/?q=$1"
+      }
+    ]
+  }
+}

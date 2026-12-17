@@ -1,0 +1,56 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍿️ DualSubs: 🇳 Netflix",
+  "description": "Netflix 增强及双语字幕",
+  "mitm": {
+    "hosts": [
+      "dualsubs.github.io",
+      "*.oca.nflxvideo.net"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/dualsubs\\.github\\.io\\/api\\/Netflix(?:\\?.*)?$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "name": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "name": "X-PreferencePanes-Version",
+            "value": "0.6.1"
+          }
+        ],
+        "data_type": "file",
+        "data": "https://github.com/DualSubs/Netflix/releases/download/v0.6.1/DualSubs.Netflix.PreferencePanes.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PreferencePanes.API",
+        "script_path": "https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js",
+        "pattern": "^https:\\/\\/dualsubs\\.github\\.io\\/api\\/(?:get|set|delete)(?:\\?.*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 65536
+      },
+      {
+        "name": "🍿️ DualSubs.Netflix.Translate.Subtitles.response",
+        "script_path": "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js",
+        "argument": "Type=\"Translate\"&Languages[0]=\"AUTO\"&Languages[1]=\"ZH\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(.+)\\.oca\\.nflxvideo\\.net\\/\\?o=\\d+&v=\\d+&e=\\d+&t=.+",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

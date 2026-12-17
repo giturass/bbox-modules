@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度地图去广告(>=iOS15)",
+  "description": "测试中,贴吧模块的afd也适用于百度地图的开屏广告?",
+  "mitm": {
+    "hosts": [
+      "newclient.map.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "百度地图proto",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/baidumap.js",
+        "pattern": "^https:\\/\\/newclient\\.map\\.baidu\\.com\\/client\\/phpui2\\/\\?qt=ads",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

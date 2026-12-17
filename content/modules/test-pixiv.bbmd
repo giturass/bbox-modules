@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ASurge: Test Pixiv",
+  "description": "Test Pixiv",
+  "mitm": {
+    "hosts": [
+      "oauth.secure.pixiv.net",
+      "app-api.pixiv.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/app-api\\.pixiv\\.net\\/v1\\/live\\/",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Pixiv Premium",
+        "script_path": "https://surge.x2ox.com/Script/oauth.secure.pixiv.net.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/oauth\\.secure\\.pixiv\\.net\\/auth\\/token",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

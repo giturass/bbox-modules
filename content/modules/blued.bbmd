@@ -1,0 +1,46 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "blued增强脚本--Eric，转载请注明出处",
+  "description": "查看会员隐藏距离，查看会员保密的最后在线时间，地图找人次数到期，地图显示头像和影子功能，捕获闪照视频,修改定位(需使用boxjs可自定义修改参数)等功能",
+  "mitm": {
+    "hosts": [
+      "social.blued.cn",
+      "argo.blued.cn",
+      "<ip-address>",
+      "burn-chatfiles.bldimg.com",
+      "-blued.irisdt.cn",
+      "-120.53.131.149",
+      "-live-im.blued.cn",
+      "-h*.blued.cn",
+      "-95.161.76.101",
+      "-101.23.128.20",
+      "-129.226.78.144",
+      "-112.28.199.148"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Eric捕获密照",
+        "script_path": "https://gist.githubusercontent.com/Alex0510/425ac5e1523ceab4756387c719430e42/raw/cb59df53dcc45101c521f07d1746e8ee08fb65ce/Blued_pic.js",
+        "pattern": "^https:\\/\\/(www|burn-chatfiles)\\.bldimg\\.com\\/(ingfiles|burn_chatfiles\\/(videos|users))\\/.*(mp4|jpg|(jpg|png)).*",
+        "phase": "request"
+      },
+      {
+        "name": "Eric定位",
+        "script_path": "https://gist.githubusercontent.com/Alex0510/425ac5e1523ceab4756387c719430e42/raw/cb59df53dcc45101c521f07d1746e8ee08fb65ce/Blued_location.js",
+        "pattern": "https://((social|argo).blued.cn|\\b((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b)/(blued|users|users\\?extra_info=|ticktocks/users|groups/nearby).*",
+        "phase": "request"
+      },
+      {
+        "name": "Blued-Eric",
+        "script_path": "https://gist.githubusercontent.com/Alex0510/425ac5e1523ceab4756387c719430e42/raw/cb59df53dcc45101c521f07d1746e8ee08fb65ce/blued_vip.js",
+        "script_update_interval": 0,
+        "pattern": "https://((social|argo).blued.cn|\\b((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b)/users/.*",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

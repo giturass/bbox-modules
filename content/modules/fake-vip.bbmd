@@ -1,0 +1,435 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Fake_Vip",
+  "description": "破解",
+  "mitm": {
+    "hosts": [
+      "api.textnow.me",
+      "*.videostarapp.com",
+      "avatar-nct.nixcdn.com",
+      "spclient.wg.spotify.com",
+      "*.googlevideo.com",
+      "oa.zalo.me",
+      "vsco.co",
+      "api.gyrosco.pe",
+      "origin-prod-phoenix.jibjab.com",
+      "api.termius.com",
+      "api.picsart.c*",
+      "api.meiease.c*",
+      "api.unfold.app",
+      "viva-asia1.vvbrd.com",
+      "graph.nhaccuatui.com",
+      "api.memrise.com",
+      "api.sync.me",
+      "pool.elsanow.io",
+      "lambda.us-east-1.amazonaws.com",
+      "api.mondlylanguages.com",
+      "api.busuu.com",
+      "owa.videoshowiosglobalserver.com:0",
+      "accounts.elevateapp.net",
+      "purchases.ws.pho.to",
+      "api-intl.mr.meitu.com",
+      "bmall.camera360.com",
+      "api.tv.zing.vn",
+      "api.calm.com",
+      "www.calm.com",
+      "api.global.mp3.zing.vn",
+      "apimboom2.globaldelight.net",
+      "photos.adobe.io",
+      "license.pdfexpert.com",
+      "subs.platforms.team",
+      "apic.musixmatch.com",
+      "api.getmimo.com",
+      "api.revenuecat.com",
+      "pixmagicapp.com",
+      "engbright.com",
+      "api.lingokids.com",
+      "www.peacefulsoundsapp.com",
+      "duolingo-leaderboards-prod.duolingo.com",
+      "commerce-i18n-api.faceu.mobi",
+      "mobi",
+      "mobile-api.adguard.com",
+      "api.blinkist.com",
+      "api.sololearn.com",
+      "receipts.cerebralgardens.com",
+      "api-kinemaster-assetstore.*",
+      "api.pushover.net",
+      "api-cs.intsig.net",
+      "api.overhq.com",
+      "api.appsyscode.com",
+      "api.freeletics.com",
+      "api.shred.app",
+      "receipt-validator.herewetest.com",
+      "api.deezer.com",
+      "iap.aps-sdk.com",
+      "education.github.com",
+      "backend.getdrafts.com",
+      "ssl-api.itranslateapp.com",
+      "sk.ulysses.app",
+      "dayone.me",
+      "license.enpass.io",
+      "mp.bybutter.com",
+      "*.grammarly.com",
+      "splice.oracle.*.com",
+      "api.keepkeep.com",
+      "planner5d.com",
+      "secure.istreamer.com",
+      "www.api.monkeyuni.net",
+      "account.wps.com",
+      "menscoach-api.asqq.io"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "vsco",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/vsco.js",
+        "pattern": "^https?:\\/\\/vsco\\.co\\/api\\/subscriptions\\/2.1\\/user-subscriptions\\/",
+        "phase": "response"
+      },
+      {
+        "name": "Gyroscope.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/Gyroscope.vip.js",
+        "pattern": "^https:\\/\\/api\\.gyrosco\\.pe\\/v1\\/account\\/$",
+        "phase": "response"
+      },
+      {
+        "name": "Terminus",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/Terminus.js",
+        "pattern": "https:\\/\\/api\\.termius\\.com\\/api\\/v3\\/bulk\\/account\\/",
+        "phase": "response"
+      },
+      {
+        "name": "picsArt.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/picsArt.vip.js",
+        "pattern": "^https:\\/\\/api\\.(picsart|meiease)\\.c(n|om)\\/users\\/show\\/me\\.json",
+        "phase": "response"
+      },
+      {
+        "name": "vivavideo.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/vivavideo.vip.js",
+        "pattern": "^https:\\/\\/viva-asia1\\.vvbrd\\.com\\/api\\/rest\\/u\\/vip*",
+        "phase": "response"
+      },
+      {
+        "name": "Unfold.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/Unfold.vip.js",
+        "pattern": "^https:\\/\\/api\\.unfold\\.app\\/v1\\/ios\\/receipts$",
+        "phase": "response"
+      },
+      {
+        "name": "nhaccuatui",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/nhaccuatui.js",
+        "pattern": "^https:\\/\\/graph\\.nhaccuatui\\.com\\/.*\\/users\\/info*",
+        "phase": "response"
+      },
+      {
+        "name": "memrise.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/memrise.vip.js",
+        "pattern": "^https:\\/\\/api\\.memrise\\.com\\/.+\\/(me\\/$|dashboard\\/$|leaderboards\\/following\\/)",
+        "phase": "response"
+      },
+      {
+        "name": "jibjab.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/jibjab.vip.js",
+        "pattern": "^https:\\/\\/origin-prod-phoenix\\.jibjab\\.com\\/v1\\/user$",
+        "phase": "response"
+      },
+      {
+        "name": "verify_receipt",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/verify_receipt.js",
+        "pattern": "^https:\\/\\/buy\\.itunes\\.apple\\.com\\/verifyReceipt$",
+        "phase": "response"
+      },
+      {
+        "name": "syn.me",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/syn.me.js",
+        "pattern": "^https:\\/\\/api\\.sync\\.me\\/api\\/purchases\\/(report_purchases|get_purchases)",
+        "phase": "response"
+      },
+      {
+        "name": "elsa-response",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/elsa-response.js",
+        "pattern": "^https:\\/\\/pool\\.elsanow\\.io\\/user\\/api\\/v1\\/purchase$",
+        "phase": "response"
+      },
+      {
+        "name": "drops",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/drops.js",
+        "pattern": "^https:\\/\\/lambda\\.us-east-1\\.amazonaws\\.com/.*/functions\\/prod-4-syncPurchases\\/invocations$",
+        "phase": "response"
+      },
+      {
+        "name": "mondly.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/mondly.vip.js",
+        "pattern": "^https:\\/\\/api\\.mondlylanguages\\.com\\/v1\\/ios\\/user\\/sync$",
+        "phase": "response"
+      },
+      {
+        "name": "busuu.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/busuu.vip.js",
+        "pattern": "^https:\\/\\/api\\.busuu\\.com\\/users\\/me*",
+        "phase": "response"
+      },
+      {
+        "name": "videoshow.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/videoshow.vip.js",
+        "pattern": "^https:\\/\\/owa\\.videoshowiosglobalserver\\.com\\/.*\\/iosPayClient",
+        "phase": "response"
+      },
+      {
+        "name": "elevate.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/elevate.vip.js",
+        "pattern": "^https:\\/\\/accounts\\.elevateapp\\.net\\/api\\/users\\?(?:[^#?&]+&)*user%5Bauthentication_token*",
+        "phase": "response"
+      },
+      {
+        "name": "beautyplusvip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/beautyplusvip.js",
+        "pattern": "^https:\\/\\/api-intl\\.mr\\.meitu\\.com/.*/subs_offer_elg$",
+        "phase": "response"
+      },
+      {
+        "name": "camera360.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/camera360.vip.js",
+        "pattern": "^https:\\/\\/bmall\\.camera360\\.com\\/api\\/(iap\\/check-receipt$|mix\\/getinfo$)",
+        "phase": "response"
+      },
+      {
+        "name": "zingtvvipv1",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/zingtvvipv1.js",
+        "pattern": "^https?:\\/\\/api\\.tv\\.zing\\.vn\\/.*/user*",
+        "phase": "response"
+      },
+      {
+        "name": "calm.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/calm.vip.js",
+        "pattern": "^https:\\/\\/api\\.calm\\.com\\/me$",
+        "phase": "response"
+      },
+      {
+        "name": "Lightroom",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/Lightroom.js",
+        "pattern": "^https:\\/\\/photos\\.adobe\\.io\\/v2\\/accounts*",
+        "phase": "response"
+      },
+      {
+        "name": "Pdfexpert.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/Pdfexpert.vip.js",
+        "pattern": "^https:\\/\\/license\\.pdfexpert\\.com\\/api\\/1\\.0\\/pdfexpert6\\/subscription\\/(refresh$|check$)",
+        "phase": "response"
+      },
+      {
+        "name": "productive",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/productive.js",
+        "pattern": "^https:\\/\\/subs\\.platforms\\.team\\/.+\\/apple\\/verify$",
+        "phase": "response"
+      },
+      {
+        "name": "musixmatch.miao",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/musixmatch.miao.js",
+        "pattern": "^https:\\/\\/apic\\.musixmatch\\.com\\/ws\\/.*\\/config\\.get",
+        "phase": "response"
+      },
+      {
+        "name": "boom.vip",
+        "script_path": "https://raw.githubusercontent.com/Tartarus2014/Surge-Script/master/302%20https://raw.githubusercontent.com/langkhach270389/Scripting/master/boom.vip.rsp",
+        "pattern": "^https:\\/\\/apimboom2\\.globaldelight\\.net\\/itunesreceipt_v2\\.php$",
+        "phase": "response"
+      },
+      {
+        "name": "mimo.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/mimo.vip.js",
+        "pattern": "^https:\\/\\/api\\.getmimo\\.com\\/v1\\/subscriptions$",
+        "phase": "response"
+      },
+      {
+        "name": "revenuecat",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/revenuecat.js",
+        "pattern": "^https:\\/\\/api\\.revenuecat\\.com\\/.+\\/(receipts$|subscribers\\/[a-zA-Z0-9_-]*$)",
+        "phase": "response"
+      },
+      {
+        "name": "Bright",
+        "script_path": "https://raw.githubusercontent.com/Tartarus2014/Surge-Script/master/302%20https://raw.githubusercontent.com/langkhach270389/Scripting/master/Bright.rsp",
+        "pattern": "^https:\\/\\/engbright\\.com\\/app-portal\\/apple\\/receipt$",
+        "phase": "response"
+      },
+      {
+        "name": "lingokids.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/lingokids.vip.js",
+        "pattern": "^https:\\/\\/api\\.lingokids\\.com\\/v1\\/renovate_session$",
+        "phase": "response"
+      },
+      {
+        "name": "musicalm",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/musicalm.js",
+        "pattern": "^https:\\/\\/www\\.peacefulsoundsapp\\.com\\/api\\/v1\\/init$",
+        "phase": "response"
+      },
+      {
+        "name": "duolingo",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/duolingo.js",
+        "pattern": "^https:\\/\\/duolingo-leaderboards-prod\\.duolingo\\.com\\/leaderboards*",
+        "phase": "response"
+      },
+      {
+        "name": "ulike",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/ulike.js",
+        "pattern": "^https:\\/\\/commerce-i18n-api\\.faceu\\.mobi\\/commerce\\/v1\\/subscription\\/user_info$",
+        "phase": "response"
+      },
+      {
+        "name": "Adguard",
+        "script_path": "https://raw.githubusercontent.com/Tartarus2014/Surge-Script/master/302%20https://raw.githubusercontent.com/langkhach270389/Scripting/master/Adguard.rsp",
+        "pattern": "^https:\\/\\/mobile-api\\.adguard\\.com\\/api\\/1\\.0\\/ios_validate_receipt$",
+        "phase": "response"
+      },
+      {
+        "name": "zingmp3",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/zingmp3.js",
+        "pattern": "^https:\\/\\/api\\.global\\.mp3\\.zing\\.vn\\/1\\.0\\/getUserInfo\\?(?:[^#?&]+&)*data=*",
+        "phase": "response"
+      },
+      {
+        "name": "blinkist",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/blinkist.js",
+        "pattern": "^https:\\/\\/api\\.blinkist\\.com\\/v4\\/(me$|me.json$|me\\/access$)",
+        "phase": "response"
+      },
+      {
+        "name": "sololearn",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/sololearn.js",
+        "pattern": "^https:\\/\\/api\\.sololearn\\.com\\/(authenticateDevice|challenge\\/GetContestFeed|Profile\\/GetProfile)$",
+        "phase": "response"
+      },
+      {
+        "name": "kinemaster",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/kinemaster.js",
+        "pattern": "^https:\\/\\/api-kinemaster-assetstore\\.(nexstreaming|kinemasters)\\.com\\/.*\\/product\\/verifyReceipt$",
+        "phase": "response"
+      },
+      {
+        "name": "pushover",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/pushover.js",
+        "pattern": "^https:\\/\\/api\\.pushover\\.net\\/1\\/messages\\.json*",
+        "phase": "response"
+      },
+      {
+        "name": "CamScaner",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/CamScaner.js",
+        "pattern": "^https:\\/\\/(api|api-cs)\\.intsig\\.net\\/purchase\\/cs\\/query_property\\?",
+        "phase": "response"
+      },
+      {
+        "name": "over.vip",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/over.vip.js",
+        "pattern": "^https:\\/\\/api\\.overhq\\.com\\/(user\\/token\\/refresh$|subscription\\/verifyReceipt$)",
+        "phase": "response"
+      },
+      {
+        "name": "speak&translate",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/speak&translate.js",
+        "pattern": "^https:\\/\\/receipt-validator\\.herewetest\\.com\\/apple\\/verifyTransaction$",
+        "phase": "response"
+      },
+      {
+        "name": "documents",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/documents.js",
+        "pattern": "^https:\\/\\/license\\.pdfexpert\\.com\\/api\\/.*\\/documents\\/subscription\\/(refresh$|check$)",
+        "phase": "response"
+      },
+      {
+        "name": "workingcopy",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/workingcopy.js",
+        "pattern": "^https:\\/\\/education\\.github\\.com\\/api\\/user$",
+        "phase": "response"
+      },
+      {
+        "name": "draft",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/draft.js",
+        "pattern": "^https:\\/\\/backend\\.getdrafts\\.com\\/api\\/.*\\/verification*",
+        "phase": "response"
+      },
+      {
+        "name": "photoshop",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/photoshop.js",
+        "pattern": "^https:\\/\\/lcs-mobile-cops\\.adobe\\.io\\/mobile_profile",
+        "phase": "response"
+      },
+      {
+        "name": "itranslate",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/itranslate.js",
+        "pattern": "^https:\\/\\/ssl-api\\.itranslateapp\\.com\\/.*\\/subscriptions\\/.*\\/ios$",
+        "phase": "response"
+      },
+      {
+        "name": "dayone",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/dayone.js",
+        "pattern": "^https:\\/\\/dayone\\.me\\/api\\/(users|v2\\/users\\/account-status)$",
+        "phase": "response"
+      },
+      {
+        "name": "endel",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/endel.js",
+        "pattern": "^https:\\/\\/api-production\\.endel\\.io\\/.*\\/user$",
+        "phase": "response"
+      },
+      {
+        "name": "nichi",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/nichi.js",
+        "pattern": "^https?:\\/\\/mp\\.bybutter\\.com\\/mood\\/(official-templates|privileges)",
+        "phase": "response"
+      },
+      {
+        "name": "grammarly",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/grammarly.js",
+        "pattern": "^https:\\/\\/subscription\\.grammarly\\.com\\/api\\/v1$",
+        "phase": "response"
+      },
+      {
+        "name": "splice",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/splice.js",
+        "pattern": "^https:\\/\\/splice\\.oracle\\.\\w+\\.com\\/devices\\/me",
+        "phase": "response"
+      },
+      {
+        "name": "planner5d",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/planner5d.js",
+        "pattern": "^https:\\/\\/planner5d\\.com\\/api\\/sets",
+        "phase": "response"
+      },
+      {
+        "name": "playerxtreme",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/playerxtreme.js",
+        "pattern": "^https:\\/\\/secure\\.istreamer\\.com\\/backend$",
+        "phase": "response"
+      },
+      {
+        "name": "monkey",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/monkey.js",
+        "pattern": "^https:\\/\\/www\\.api\\.monkeyuni\\.net\\/api\\/.+\\/mobile\\/account\\/load-update",
+        "phase": "response"
+      },
+      {
+        "name": "VideoStar",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/VideoStar.js",
+        "pattern": "^https?:\\/\\/.*\\.videostarapp\\.com\\/scripts\\/subsNew\\.php",
+        "phase": "response"
+      },
+      {
+        "name": "Textnow",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/Textnow.js",
+        "pattern": "^https:\\/\\/api\\.textnow\\.me\\/api2.0\\/users\\/.*",
+        "phase": "response"
+      },
+      {
+        "name": "MuscleBooster",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/MuscleBooster.js",
+        "pattern": "^https:\\/\\/menscoach-api\\.asqq\\.io\\/prod\\/user$",
+        "phase": "response"
+      }
+    ]
+  }
+}

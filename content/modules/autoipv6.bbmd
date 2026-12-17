@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Auto IPv6",
+  "description": "自动切换 IPv6",
+  "scripts": {
+    "event": [
+      {
+        "name": "IPv6",
+        "script_path": "https://gist.githubusercontent.com/BlackSpacee/7c61882e2b3fac8dfcb9ebfe691af7c6/raw/IPV6.js",
+        "argument": "fwo,wifi",
+        "event": "network-changed"
+      }
+    ]
+  }
+}

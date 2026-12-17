@@ -35,6 +35,7 @@ export function CollectionPage() {
   const [merged, setMerged] = useState<MergeBbmdResult | null>(null);
   const [mergeError, setMergeError] = useState<string | null>(null);
   const [merging, setMerging] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(40);
 
   const selectedSlugs = useMemo(() => {
     const raw = params.get('ids') ?? '';
@@ -343,7 +344,7 @@ export function CollectionPage() {
           </div>
 
           <div className="grid gap-2.5 sm:grid-cols-2">
-            {searchResults.map((mod) => {
+            {searchResults.slice(0, visibleCount).map((mod) => {
               const selected = selectedSlugs.includes(mod.slug);
               return (
                 <button
@@ -383,6 +384,17 @@ export function CollectionPage() {
               );
             })}
           </div>
+          {searchResults.length > visibleCount && (
+            <div className="pt-2 text-center">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => setVisibleCount((n) => n + 40)}
+              >
+                加载更多（{visibleCount} / {searchResults.length}）
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </Container>

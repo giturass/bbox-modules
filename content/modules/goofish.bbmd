@@ -1,0 +1,35 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "咸鱼广告再见",
+  "description": "去除咸鱼首页与搜索页广告",
+  "mitm": {
+    "hosts": [
+      "g-acs.m.goofish.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "goofish",
+        "script_path": "https://raw.githubusercontent.com/androidcn/userscripts/main/goofish.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/g-acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlehome\\.home\\.nextfresh\\/",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "goofishSearch",
+        "script_path": "https://raw.githubusercontent.com/androidcn/userscripts/main/goofishSearch.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/g-acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlemtopsearch\\.search\\/",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      }
+    ]
+  }
+}

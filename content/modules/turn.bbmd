@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Turn",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-turn-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.turn.com",
+              "d.turn.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-turn-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

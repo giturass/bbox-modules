@@ -1,0 +1,44 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "作业帮",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-zuoyebang-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "bu01.zybang.com",
+              "bu02.zybang.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-zuoyebang-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "syh.zybang.com",
+      "www.zybang.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/(syh|www)\\.zybang\\.com\\/adx\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

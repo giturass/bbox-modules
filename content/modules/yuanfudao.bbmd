@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "猿辅导",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "xyst.yuanfudao.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/xyst\\.yuanfudao\\.com\\/iphone\\/splashesV\\d",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

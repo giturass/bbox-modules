@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "去哒",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "iqushangwang.8quan.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "去哒",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/QuDa.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/iqushangwang\\.8quan\\.com\\/index\\.php\\/i\\/index\\/index",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

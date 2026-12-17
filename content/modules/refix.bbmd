@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ReFix",
+  "description": "zqzess自用规则修正",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-refix-reject",
+        "rules": [
+          {
+            "domain": [
+              "api-access.pangolin-sdk-toutiao.com",
+              "o2o-ad-dev.oss-cn-shanghai.aliyuncs.com",
+              "aod-image.baidu.com",
+              "js-ad.a.yximgs.com",
+              "mobads-pre-config.cdn.bcebos.com",
+              "nadvideo2.baidu.com",
+              "hub5idx.v6.shub.sandai.net",
+              "hub5emu.v6.shub.sandai.net",
+              "hub5btmain.v6.shub.sandai.net",
+              "adjd.scdsvdsczx.cn",
+              "rr3---sn-ni57rn7d.gvt1.com",
+              "pagead2.googleadservices.com"
+            ],
+            "domain_suffix": [
+              "jddebug.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-refix-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

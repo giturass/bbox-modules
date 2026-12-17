@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "捷停车签到",
+  "description": "捷停车每日签到",
+  "mitm": {
+    "hosts": [
+      "sytgate.jslife.com.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "获取捷停车userId",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jparking_sign.js",
+        "pattern": "^https:\\/\\/sytgate\\.jslife\\.com\\.cn\\/core-gateway\\/order\\/carno\\/pay\\/info",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "捷停车签到",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jparking_sign.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "cron": "15 9 * * *"
+      }
+    ]
+  }
+}

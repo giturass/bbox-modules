@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "GitHub 429 繁中修复",
+  "description": "将 GitHubusercontent 请求的 Accept-Language 覆盖为 zh-Hant。",
+  "mitm": {
+    "hosts": [
+      "*.githubusercontent.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https://.*\\.githubusercontent\\.com/",
+        "phase": "request",
+        "operation": "replace",
+        "header": "Accept-Language",
+        "value": "zh-Hant"
+      }
+    ]
+  }
+}

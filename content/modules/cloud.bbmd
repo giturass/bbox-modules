@@ -1,0 +1,54 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "筋斗云@prod",
+  "description": "筋斗云@author=gsonhub @version=rmup",
+  "mitm": {
+    "hosts": [
+      "www.somersaultcloud.top",
+      "www.somersaultcloud.xyz"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "somersaultcloud",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/cloud.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/(www\\.|)somersaultcloud\\.(xyz|top)\\/user\\/profile",
+        "phase": "request"
+      },
+      {
+        "name": "somersaultcloud-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/cloud.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/cloud\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "somersaultcloud-cron",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/cloud.js?v=rmup",
+        "timeout_ms": 30000,
+        "cron": "0 */1 * * *"
+      },
+      {
+        "name": "somersaultcloud-for-cron",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/cloud.js?v=rmup",
+        "timeout_ms": 30000,
+        "argument": "auto_sign_ip",
+        "cron": "*/5 * * * *"
+      }
+    ],
+    "event": [
+      {
+        "name": "somersaultcloud-network-changed",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/cloud.js?v=rmup",
+        "argument": "auto_sign_ip",
+        "event": "network-changed"
+      }
+    ]
+  }
+}

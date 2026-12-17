@@ -1,0 +1,17 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ASurge: MitM",
+  "description": "对所有域名进行 MitM，常见不可 MitM 除外",
+  "mitm": {
+    "hosts": [
+      "-*.apple.com",
+      "-*.icloud.com",
+      "-*.mzstatic.com",
+      "-*.crashlytics.com",
+      "-*.tailscale.com",
+      "-derp*.*.*",
+      "*"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "猫眼",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "p0.pipi.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/p0\\.pipi\\.cn\\/adAdmin\\/\\w+\\.jpg\\?imageMogr2\\/quality\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/p0\\.pipi\\.cn\\/adAdmin\\/\\w+\\.(jpg|png)\\?imageMogr2\\/thumbnail\\/(860x0|!165x165|!1049x1169)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "黑料不打烊净化",
+  "description": "拦截黑料网各线路的统计与广告域名请求，并覆盖网页请求的 Accept-Encoding 头，避免响应被压缩后无法处理。",
+  "mitm": {
+    "hosts": [
+      "35kih.rawwbrr.cc",
+      "qu4j3.rbenxbb.cc",
+      "d2pm67mge2h119.cloudfront.net",
+      "*.heiliao.com",
+      "heiliao.com",
+      "519c.jzrihhq.cc",
+      "a9b.kareckqx.com",
+      "stats.kwvprfcr.xyz",
+      "mc.yandex.ru",
+      "www.googletagmanager.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/stats\\.kwvprfcr\\.xyz",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mc\\.yandex\\.ru",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.googletagmanager\\.com",
+        "action": "reject"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(?:www\\.)?(?:35kih\\.rawwbrr\\.cc|qu4j3\\.rbenxbb\\.cc|d2pm67mge2h119\\.cloudfront\\.net|heiliao\\.com|519c\\.jzrihhq\\.cc|a9b\\.kareckqx\\.com)\\/.*",
+        "phase": "request",
+        "operation": "replace",
+        "header": "Accept-Encoding",
+        "value": "identity"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "quarkV2",
+  "description": "🔗 [2026/8/12 14:59:32] quarkV2",
+  "mitm": {
+    "hosts": [
+      "coral2.quark.cn",
+      "drive-pc.quark.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "夸克网盘获取token",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/1589f69e675019b0b685a57a89de9ea5/raw/quarkV2.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/drive-pc\\.quark\\.cn\\/1\\/clouddrive\\/file\\/sort",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "夸克网盘福利日常收录任务",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/1589f69e675019b0b685a57a89de9ea5/raw/quarkV2.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/coral2\\.quark\\.cn\\/task\\/trigger",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "夸克网盘空间签到收录任务",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/1589f69e675019b0b685a57a89de9ea5/raw/quarkV2.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/coral2\\.quark\\.cn\\/quark\\/(carbon|welfare)\\/(v1|v2)\\/signIn",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "夸克网盘睡眠打卡收录任务",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/1589f69e675019b0b685a57a89de9ea5/raw/quarkV2.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/coral2\\.quark\\.cn\\/quark\\/welfare\\/v2\\/sleep\\/trigger",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

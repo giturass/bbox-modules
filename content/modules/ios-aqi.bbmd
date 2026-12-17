@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "iOSAQI",
+  "description": "Change iOS weather AQI",
+  "mitm": {
+    "hosts": [
+      "weather-data.apple.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "iOS14_AQI.js",
+        "script_path": "https://raw.githubusercontent.com/cpphut/surge-scripts/main/js/iOS14_AQI.js",
+        "pattern": "https://weather-data.apple.com/v1/weather/[\\w-]+/[0-9]+\\.[0-9]+/[0-9]+\\.[0-9]+\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "iOS15_AQI.js",
+        "script_path": "https://raw.githubusercontent.com/cpphut/surge-scripts/main/js/iOS15_AQI.js",
+        "pattern": "https://weather-data.apple.com/v2/weather/[\\w-]+/[0-9]+\\.[0-9]+/[0-9]+\\.[0-9]+\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

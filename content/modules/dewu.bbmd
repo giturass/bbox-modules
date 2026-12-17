@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "得物",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "app.dewu.com",
+      "cdn.poizon.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/app\\.dewu\\.com\\/api\\/v1\\/app\\/advertisement",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/cdn\\.poizon\\.com\\/node-common\\/.*.jpg",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

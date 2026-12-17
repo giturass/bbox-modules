@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WPS@prod",
+  "description": "WPS@author=gsonhub @version=rmup",
+  "mitm": {
+    "hosts": [
+      "vaf.wps.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "wps-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/wps.js?v=rmup",
+        "pattern": "^https?:\\/\\/vaf\\.wps\\.cn\\/proxy\\/msg-sender\\/api\\/v1\\/masshelper\\/c\\/detail",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "wps-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/wps.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/wps\\.log",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

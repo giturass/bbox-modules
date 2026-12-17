@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ipInfo",
+  "description": "ip详细信息",
+  "scripts": {
+    "generic": [
+      {
+        "name": "ipInfo",
+        "script_path": "https://raw.githubusercontent.com/MCdasheng/Surge/main/Scripts/ipinfo.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "ipInfo",
+      "script": "ipInfo",
+      "update_interval": 1
+    }
+  ]
+}

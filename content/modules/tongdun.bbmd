@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "同盾",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-tongdun-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "fraudmetrix.cn",
+              "fp.fraudmetrix.cn",
+              "fptest.fraudmetrix.cn",
+              "statictest.fraudmetrix.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-tongdun-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

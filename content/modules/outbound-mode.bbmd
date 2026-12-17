@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Auto Outbound Mode",
+  "description": "Automatically switch outbound mode when the network changes.",
+  "scripts": {
+    "event": [
+      {
+        "name": "Outbound Mode",
+        "script_path": "https://raw.githubusercontent.com/blankmagic/Surge/main/module/Scripts/network-changed.js",
+        "event": "network-changed"
+      }
+    ]
+  }
+}

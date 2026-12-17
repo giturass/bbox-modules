@@ -1,0 +1,42 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯大王卡动态免流@${env}",
+  "description": "腾讯大王卡动态免流@author=gsonhub @version=${version}",
+  "scripts": {
+    "http": [
+      {
+        "name": "tencent-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/tencent.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/tencent\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "tencent-for-cron1",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/tencent.js?v=${version}",
+        "timeout_ms": 30000,
+        "argument": "network-check",
+        "cron": "*/1 * * * *"
+      },
+      {
+        "name": "tencent-for-cron5",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/tencent.js?v=${version}",
+        "timeout_ms": 30000,
+        "argument": "network-token",
+        "cron": "*/10 * * * *"
+      }
+    ],
+    "event": [
+      {
+        "name": "tencent-network-changed",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/tencent.js?v=${version}",
+        "argument": "network-changed",
+        "event": "network-changed"
+      }
+    ]
+  }
+}

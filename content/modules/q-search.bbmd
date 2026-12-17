@@ -1,0 +1,50 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Q-Search",
+  "description": "Safari Search Add-ons by Neurogram",
+  "mitm": {
+    "hosts": [
+      "duckduckgo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/duckduckgo.com\\/\\?q=bd\\+([^&]+).+",
+        "action": "302",
+        "replacement": "https://www.baidu.com/s?wd=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/duckduckgo.com\\/\\?q=db\\+([^&]+).+",
+        "action": "302",
+        "replacement": "https://m.douban.com/search/?query=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/duckduckgo.com\\/\\?q=gh\\+([^&]+).+",
+        "action": "302",
+        "replacement": "https://github.com/search?q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/duckduckgo.com\\/\\?q=gm\\+([^&]+).+",
+        "action": "302",
+        "replacement": "https://www.google.com/search?&tbm=isch&q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/duckduckgo.com\\/\\?q=yd\\+([^&]+).+",
+        "action": "302",
+        "replacement": "http://dict.youdao.com/search?q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/duckduckgo.com\\/\\?q=ddg\\+([^&]+).+",
+        "action": "302",
+        "replacement": "https://duckduckgo.com/?ia=about&q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/duckduckgo.com\\/\\?q=([^&]+).+",
+        "action": "302",
+        "replacement": "https://www.google.com/search?q=$1"
+      }
+    ]
+  }
+}

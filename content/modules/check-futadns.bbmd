@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "FutaDNS 檢查面板",
+  "description": "檢查是否已連上 FutaDNS",
+  "scripts": {
+    "generic": [
+      {
+        "name": "check_futadns.js",
+        "script_path": "https://kinta.ma/surge/scripts/check_futadns.js"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "CheckFutaDNSPanel",
+      "style": "info",
+      "script": "check_futadns.js",
+      "update_interval": 1
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "美图秀秀",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-meituxiuxiu-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "corp.meitu.com",
+              "gg.meitu.com",
+              "message.meitu.com",
+              "tuiguang.meitu.com",
+              "xiuxiu.android.dl.meitu.com",
+              "adui.tg.meitu.com",
+              "rabbit.tg.meitu.com",
+              "meitubeauty.meitudata.com",
+              "xiuxiu.mobile.meitudata.com",
+              "dc.meitustat.com",
+              "mdc.meitustat.com",
+              "rabbit.meitustat.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-meituxiuxiu-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mea.meitudata.com",
+      "adui.tg.meitu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/mea\\.meitudata\\.com\\/kaiping",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/adui\\.tg\\.meitu\\.com",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

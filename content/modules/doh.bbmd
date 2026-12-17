@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "DOH",
+  "description": "DOH设置",
+  "dns": {
+    "servers": [
+      {
+        "tag": "bbox-doh-dns-1",
+        "type": "https",
+        "server": "ea-dns.rubyfish.cn",
+        "path": "/dns-query"
+      }
+    ]
+  }
+}

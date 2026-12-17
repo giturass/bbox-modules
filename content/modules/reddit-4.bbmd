@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Reddit 增强",
+  "description": "过滤推广, 关闭 subreddit 的 NSFW 提示 @xream",
+  "mitm": {
+    "hosts": [
+      "gql.reddit.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Reddit",
+        "script_path": "https://raw.githubusercontent.com/bunizao/TutuBetterRules/tutu/Surge/script/reddit.js",
+        "timeout_ms": 30000,
+        "pattern": "^https?:\\/\\/gql\\.reddit\\.com",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "杭州公交",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "m.ibuscloud.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/m\\.ibuscloud\\.com\\/v\\d\\/app\\/getStartPage",
+        "action": "reject"
+      }
+    ]
+  }
+}

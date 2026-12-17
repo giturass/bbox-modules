@@ -1,0 +1,346 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "知乎",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-zhihu-2-reject",
+        "rules": [
+          {
+            "domain": [
+              "appcloud.zhihu.com",
+              "appcloud2.in.zhihu.com",
+              "mqtt.zhihu.com",
+              "sugar.zhihu.com",
+              "crash2.zhihu.com",
+              "zxid-m.mobileservice.cn"
+            ],
+            "ip_cidr": [
+              "118.89.204.198/32",
+              "2402:4e00:1200:ed00:0:9089:6dac:96b6/128",
+              "103.41.167.237/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-zhihu-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.zhihu.com",
+      "www.zhihu.com",
+      "appcloud2.zhihu.com",
+      "m-cloud.zhihu.com",
+      "zhuanlan.zhihu.com",
+      "link.zhihu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/unlimited\\/go\\/my_card",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/ab\\/api\\/v1\\/products\\/zhihu\\/platforms\\/ios\\/config",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/link\\.zhihu\\.com\\/\\?target=(?:https?)?(?:%3A|:)?(?:\\/\\/|%2F%2F)?(.*)",
+        "action": "302",
+        "replacement": "http://$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/hot_recommendation",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/mcn\\/v2\\/linkcards\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/api\\/v4/(?:answers|questions)\\/\\d+/related-readings",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/commercial_api\\/banners_v3\\/mobile_banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/zhuanlan\\.zhihu\\.com\\/api\\/articles\\/\\d+\\/recommendation",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/zhstatic\\.zhihu\\.com\\/brand-ad",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/commercial_api\\/(?:answer\\/\\d+\\/bottom-v2|article\\/\\d+\\/bottom-v2|banners_v3\\/app_topstory_banner|launch_v2|real_time_launch_v2)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/content-distribution-core\\/bubble\\/common\\/settings",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/(?:moments\\/lastread|drama\\/hot-drama-list)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/root\\/window",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/(?:bazaar\\/float_window|market\\/popovers_v2)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/me\\/guides",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/search\\/(hot_search|preset_words)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/search\\/related_queries\\/(?:article|answer)\\/\\d+",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/comment_v5\\/(?:articles|answers)\\/\\d+\\/list-headers",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/prague\\/related_suggestion_native\\/feed\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/v5\\.1\\/topics\\/answer\\/\\d+\\/relation",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/ad-style-service\\/request",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/appcloud2\\.zhihu\\.com\\/v3\\/resource\\?group_name=mp",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/distribute\\/rhea\\/qa_ad_card\\/h5\\/recommendation\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "知乎移除首页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/(?:api|page-info)\\.zhihu\\.com\\/(?:answers|articles)\\/v2\\/\\d+",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除首页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/commercial_api\\/app_float_layer",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除首页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/feed\\/render\\/tab\\/config\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除首页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/(?:moments_v3|topstory\\/hot-lists\\/total|topstory\\/recommend)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎精简顶部标签",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/root\\/tab",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除首页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/v2\\/topstory\\/hot-lists\\/everyone-seeing\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除会员页面推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/bazaar\\/vip_tab\\/header\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除回答详情页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/next-(?:bff|data|render)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除回答详情页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/api\\.zhihu\\.com\\/questions\\/\\d+(?:\\/answers|\\/feeds|\\?include=)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎移除回答详情页推广",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/(?:articles|answers)\\/\\d+\\/recommendations?\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎拦截服务器推送配置",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/appcloud2\\.zhihu\\.com\\/v3\\/config",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎拦截服务器推送配置",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js",
+        "pattern": "^https:\\/\\/m-cloud\\.zhihu\\.com\\/api\\/cloud\\/config\\/all\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "央视频",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "cdn.cmgadx.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/cdn\\.cmgadx\\.com\\/sdk\\/pool\\/\\w+\\.json",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/cdn\\.cmgadx\\.com\\/sdk\\/pool\\/m8uTS50pt3DC0Xd6\\.json",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

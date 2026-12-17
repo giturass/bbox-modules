@@ -1,0 +1,63 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "全球购骑士卡",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "facade-api.black-unique.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/facade-api\\.black-unique\\.com\\/app\\/v1\\/startScreen\\?cityId=102923&channelId=0&width=1170&height=2532",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/facade-api\\.black-unique\\.com\\/app\\/v1\\/startScreen\\?.*",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/facade-api\\.black-unique\\.com\\/advertise\\/v1\\/get\\?cityId=102923&positions=mine_popup",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/facade-api\\.black-unique\\.com\\/advertise\\/v1\\/get\\?.*",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

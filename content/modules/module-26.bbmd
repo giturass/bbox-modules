@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "流量统计面板",
+  "description": "实时显示上传/下载流量、速度、峰值，点击切换网络界面",
+  "scripts": {
+    "generic": [
+      {
+        "name": "流量统计面板",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/a32e77c8752f4a1988efc811d54a8766ed977e55/traffic-panel.js",
+        "timeout_ms": 3000,
+        "argument": "icon=gauge&color=#34c759"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "流量统计",
+      "script": "流量统计面板",
+      "update_interval": 1
+    }
+  ]
+}

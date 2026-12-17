@@ -1,0 +1,58 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Cloudflare 一键优选（预览版）",
+  "description": "每轮更新候选池；省流1280个IP全部首检，保留当前节点与随机探索，仅省去确定不需要的第二次轻筛；下载候选仍须双检合格，最多160个下载、前24个先做Premium与稳定性检查，再按首轮速度上界安排第二轮下载；入选仍须两次有效下载、三次Premium检测。首检8–16并发自适应，二检沿用已验证档位、检查最多4并发、下载复测独占时段；不足10个时按需补选后备，最多额外复测24个。仅发布10个全部通过的入口，否则保留原列表。最终第三次Premium检测的明确连接错误最多尝试一次全新三检恢复，仍要求与原地区一致；失败通知可复制完整诊断。后台直连连接失败时按现有规则重试；测速始终指定被测CF入口。两个面板；省流下载样本约117MB，补选最多另加96MB，另计Premium页面及握手开销。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "CF-AutoRank-Run",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.19.js",
+        "timeout_ms": 3600000,
+        "argument": "start|{{{backend}}}|lite|160|{{{admin_password}}}"
+      },
+      {
+        "name": "CF-AutoRank-Status",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.19.js",
+        "timeout_ms": 5000,
+        "argument": "status|{{{backend}}}|lite|160|"
+      },
+      {
+        "name": "CF-AutoRank-Cancel",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.19.js",
+        "timeout_ms": 5000,
+        "argument": "cancel|{{{backend}}}|lite|160|"
+      },
+      {
+        "name": "CF-AutoRank-Verify",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.19.js",
+        "timeout_ms": 180000,
+        "argument": "verify|{{{backend}}}|lite|160|{{{admin_password}}}"
+      },
+      {
+        "name": "CF-AutoRank-Rename",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.19.js",
+        "timeout_ms": 600000,
+        "argument": "rename|{{{backend}}}|lite|160|{{{admin_password}}}"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "CF-AutoRank-Overview",
+      "title": "Cloudflare 一键优选",
+      "content": "v0.1.19 模块已载入\\n点击开始；进度见下方",
+      "style": "info",
+      "script": "CF-AutoRank-Run",
+      "update_interval": 1
+    },
+    {
+      "name": "CF-AutoRank-Progress",
+      "title": "Cloudflare 测速进度",
+      "content": "v0.1.19 模块已载入\\n刷新查看进度",
+      "style": "info",
+      "script": "CF-AutoRank-Status",
+      "update_interval": 1
+    }
+  ]
+}

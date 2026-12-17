@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Endel Unlock",
+  "description": "Unlock Endel",
+  "mitm": {
+    "hosts": [
+      "api-production.endel.io"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "endel.js",
+        "script_path": "https://raw.githubusercontent.com/cpphut/surge-scripts/main/js/endel.js",
+        "pattern": "^https?:\\/\\/api-production.endel.io\\/v4\\/call",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

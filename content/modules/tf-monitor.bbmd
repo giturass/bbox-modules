@@ -1,0 +1,18 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TestFlight 多链接名额监控",
+  "description": "TestFlight 名额监控：按分钟步进检查多个公开 TF 链接，名额重新开放或状态变化时通知；多链接独立去重，不强制唤醒，不自动报名。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "tf-monitor",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tf-monitor.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 55000,
+        "argument": "schedule=native&interval_minutes=10&tf_links=-",
+        "cron": "*/10 * * * *"
+      }
+    ]
+  }
+}

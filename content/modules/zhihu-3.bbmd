@@ -1,0 +1,218 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "知乎增强",
+  "description": "各知乎规则整合",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-zhihu-3-reject",
+        "rules": [
+          {
+            "domain": [
+              "118.89.204.198",
+              "appcloud2.in.zhihu.com",
+              "mqtt.zhihu.com",
+              "sugar.zhihu.com"
+            ],
+            "domain_keyword": [
+              "118.89.204.198"
+            ],
+            "ip_cidr": [
+              "118.89.204.198/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-zhihu-3-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "www.zhihu.com",
+      "api.zhihu.com",
+      "appcloud2.zhihu.com",
+      "zhuanlan.zhihu.com",
+      "link.zhihu.com",
+      "oia.zhihu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/brand\\/question\\/\\d+/card\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/answers\\/\\d+\\/recommendations",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v\\d+\\/brand\\/question/\\d+/card\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/appview\\/(p|v2\\/answer|zvideo)\\/.*entry=(preload-topstory|preload-search|preload-subscription)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com/moments/hybrid\\?",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/commercial_api\\/banners_v3\\/mobile_banner",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/hot_recommendation",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v4/(questions|anwsers)\\/\\d+/related-readings",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/recent",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^https?:\\/\\/zhuanlan\\.zhihu\\.com\\/api\\/articles\\/\\d+\\/recommendation",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^https?://link\\.zhihu\\.com/\\?target=https?%3A//(.*)",
+        "action": "302",
+        "replacement": "https://$1"
+      },
+      {
+        "pattern": "^https?://oia\\.zhihu\\.com",
+        "action": "302",
+        "replacement": "https://zhuanlan.zhihu.com"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/ab\\/api\\/v1\\/products\\/zhihu\\/platforms\\/ios\\/config",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/people\\/self\\/new_user_card",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/tab_v2",
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/blank/blank_dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/recent",
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/blank/blank_dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(notifications\\/v\\d\\/count|v\\d\\/package|me\\/guides|drama\\/living-info|ad|fringe|commercial|market\\/popovers|.*featured-comment-ad)",
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/blank/blank_dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com/moments/hybrid\\?",
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/blank/blank_dict.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "知乎_处理用户信息",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/people\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_信息流去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(moments|topstory)(\\/|\\?)?(recommend|action=|feed_type=)(?!\\/people)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_获取黑名单",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/settings\\/blocked_users",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_官方消息去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/notifications\\/v3\\/(message|timeline\\/entry\\/system_message)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_预置关键词去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/preset_words\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_回答列表去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/v4\\/questions",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_回答内容优化",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/appview\\/v2\\/answer\\/.*(entry=(?!(preload-topstory|preload-search|preload-subscription)))?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_优化软件配置",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/appcloud2\\.zhihu\\.com\\/v\\d+\\/config",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_热搜去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/top_search\\/tabs\\/hot\\/items",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_热榜去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/topstory\\/hot-lists?(\\?|\\/)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_评论去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(comment_v5\\/)?(answers|comments?|articles|pins)\\/\\d+\\/(root_|child_)?comments?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_解锁关键词屏蔽",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/feed-root\\/block",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

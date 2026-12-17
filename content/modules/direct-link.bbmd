@@ -1,0 +1,18 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "外链中转页 · 自动直跳",
+  "description": "0.1.0 测试版。在请求阶段自动解码并跳过知乎、CSDN、掘金、简书、QQ/QQ邮箱、微博的外链安全确认中转页，直接 302 跳转目标网址；无明文 URL 参数时自动放行。需脚本与 MITM 支持。",
+  "mitm": {
+    "hosts": [
+      "link.zhihu.com",
+      "link.csdn.net",
+      "link.juejin.cn",
+      "www.jianshu.com",
+      "jianshu.com",
+      "c.pc.qq.com",
+      "mail.qq.com",
+      "weibo.cn"
+    ]
+  }
+}

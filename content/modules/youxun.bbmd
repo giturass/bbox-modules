@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "游迅网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-youxun-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ccr.yxdown.com",
+              "gg.yxdown.com",
+              "ggr.yxdown.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-youxun-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

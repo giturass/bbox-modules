@@ -1,0 +1,93 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "山姆会员商店",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api-sams.walmartmobile.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/sams-user\\/(window\\/getGoUpPlus|screen_promotion\\/get)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/channel\\/portal\\/AdgroupData",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/configuration\\/personCenterEntrance\\/query",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/trade\\/order\\/getOftenBuyGoods",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/goods-portal\\/spu\\/searchRecommendPool",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/configuration\\/appVersionUpdate\\/getAppVersionUpdateInfo",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v1\\/sams\\/configuration\\/portal\\/beUpdate",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

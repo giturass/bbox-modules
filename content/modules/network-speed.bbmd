@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网络速率",
+  "description": "默认 1MB",
+  "scripts": {
+    "generic": [
+      {
+        "name": "network-speed-panel",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-speed/index.js",
+        "timeout_ms": 60000,
+        "argument": "icon=arrow.down.circle&icon-color=#5d84f8&mb=1"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "network-speed-panel",
+      "script": "network-speed-panel"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ASurge: 谷歌中国重定向",
+  "description": "将 google.cn 的请求重定向到 google.com",
+  "mitm": {
+    "hosts": [
+      "g.cn",
+      "www.g.cn",
+      "google.cn",
+      "www.google.cn",
+      "translate.google.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://(www.)?(g|google)\\.cn",
+        "action": "302",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "^https?://translate\\.google\\.cn",
+        "action": "302",
+        "replacement": "https://translate.google.com"
+      }
+    ]
+  }
+}

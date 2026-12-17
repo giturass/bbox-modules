@@ -1,0 +1,38 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Troubleshoot",
+  "description": "故障排除/规则统计 访问 http://trouble.shoot  http://surge.tool https://app.linkey.store/st https://🍉.eu.org/st 查看",
+  "mitm": {
+    "hosts": [
+      "trouble.shoot",
+      "*.trouble.shoot",
+      "surge.tool"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "troubleshoot",
+        "script_path": "https://raw.githubusercontent.com/Keywos/rule/main/script/st/js/index.js",
+        "timeout_ms": 300000,
+        "pattern": "^https?:\\/\\/(trouble\\.shoot|surge\\.tool)",
+        "phase": "request"
+      }
+    ],
+    "generic": [
+      {
+        "name": "ST Panel",
+        "script_path": "https://raw.githubusercontent.com/Keywos/rule/main/script/st/js/index.js",
+        "timeout_ms": 30000,
+        "argument": "list=1&type=1&LogTF=0&icolor=#6699FF&title=规则详情 |&icon=heart.text.square&push=1"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "ST Panel",
+      "script": "ST Panel"
+    }
+  ]
+}

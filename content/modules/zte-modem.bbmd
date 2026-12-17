@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ZTE-Modem",
+  "description": "",
+  "scripts": {
+    "cron": [
+      {
+        "name": "ZTE_Time_Sync",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/ZTE-Modem/Spec/zte_panel.js",
+        "argument": "sync",
+        "cron": "0 4 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "ZTE_Modem_Status",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/ZTE-Modem/Spec/zte_panel.js",
+        "timeout_ms": 10000
+      }
+    ]
+  }
+}

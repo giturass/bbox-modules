@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "马卡龙玩图",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "app.api.versa-ai.com",
+      "static01.versa-ai.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/app\\.api\\.versa-ai\\.com\\/launch\\/ads\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/static01\\.versa-ai\\.com\\/upload\\/ec0ba51d68f9\\/.*.jpg",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

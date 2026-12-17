@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Zhihu",
+  "description": "知乎网页显示优化",
+  "mitm": {
+    "hosts": [
+      "www.zhihu.com",
+      "link.zhihu.com",
+      "oia.zhihu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https://oia\\.zhihu\\.com/articles/([0-9]+)\\?.*",
+        "action": "307",
+        "replacement": "https://zhuanlan.zhihu.com/p/$1"
+      },
+      {
+        "pattern": "^https://oia\\.zhihu\\.com/answers/([0-9]+)\\?.*",
+        "action": "307",
+        "replacement": "https://www.zhihu.com/answer/$1"
+      },
+      {
+        "pattern": "^https?://link\\.zhihu\\.com/\\?target=(https?)%3A//(.*)",
+        "action": "307",
+        "replacement": "$1://$2"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/",
+        "phase": "request",
+        "operation": "replace",
+        "header": "User-Agent",
+        "value": "Mozilla/5.0 (Windows Phone 10)"
+      },
+      {
+        "pattern": "^https://www\\.zhihu\\.com\\/(question|topic)",
+        "phase": "request",
+        "operation": "replace",
+        "header": "User-Agent",
+        "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.108 Safari/537.36"
+      }
+    ]
+  }
+}

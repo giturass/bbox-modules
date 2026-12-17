@@ -1,0 +1,160 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍿️ DualSubs: ▶️ YouTube",
+  "description": "YouTube 增强及双语字幕(歌词)",
+  "mitm": {
+    "hosts": [
+      "dualsubs.github.io",
+      "www.youtube.com",
+      "m.youtube.com",
+      "tv.youtube.com",
+      "music.youtube.com",
+      "youtubei.googleapis.com",
+      "-redirector*.googlevideo.com",
+      "*.googlevideo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/([\\w-]+)\\.googlevideo\\.com\\/initplayback(\\?.*oad=.+)$",
+        "action": "reject-tinygif"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/dualsubs\\.github\\.io\\/api\\/YouTube(?:\\?.*)?$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "name": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "name": "X-PreferencePanes-Version",
+            "value": "1.6.1"
+          }
+        ],
+        "data_type": "file",
+        "data": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/DualSubs.YouTube.PreferencePanes.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PreferencePanes.API",
+        "script_path": "https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js",
+        "pattern": "^https:\\/\\/dualsubs\\.github\\.io\\/api\\/(?:get|set|delete)(?:\\?.*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 65536
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.Player.request.json",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/request.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(www|m|tv)\\.youtube\\.com\\/youtubei\\/v1\\/player(\\?.+)?$",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.Player.response.json",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/response.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(www|m|tv)\\.youtube\\.com\\/youtubei\\/v1\\/player(\\?.+)?$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.Player.request.proto",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/request.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player(\\?.+)?$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.Player.response.proto",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/response.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player(\\?.+)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.GetWatch.response.proto",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/response.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/get_watch(\\?.+)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.TimedText.request",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/request.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(www|m)\\.youtube\\.com\\/api\\/timedtext(\\?.+)?$",
+        "phase": "request"
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.Composite.TimedText.response",
+        "script_path": "https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(www|m)\\.youtube\\.com\\/api\\/timedtext\\?(.*)subtype=(Official|External)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.Translate.TimedText.response",
+        "script_path": "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(www|m)\\.youtube\\.com\\/api\\/timedtext\\?(.*)subtype=Translate",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTubeMusic.Browse.request.json",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/request.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/music\\.youtube\\.com\\/youtubei\\/v1\\/browse(\\?.+)?$",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTube.Browse.request.proto",
+        "script_path": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/request.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/browse(\\?.+)?$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.json",
+        "script_path": "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/music\\.youtube\\.com\\/youtubei\\/v1\\/browse\\?(.*)subtype=Translate",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.proto",
+        "script_path": "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js",
+        "argument": "Type=\"Official\"&Types=\"Translate\"&AutoCC=\"true\"&Position=\"Forward\"&Vendor=\"Google\"&ShowOnly=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/browse\\?(.*)subtype=Translate",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

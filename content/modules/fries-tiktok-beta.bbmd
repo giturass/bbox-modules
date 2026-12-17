@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: ♪ TikTok β",
+  "description": "(BETA) TikTok解锁与增强",
+  "mitm": {
+    "hosts": [
+      "*.tiktokv.com",
+      "*.tiktokv.us",
+      "*.tiktokv.eu",
+      "*.byteoversea.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Fries.TikTok.tnc.get_domains.request",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/TikTok.request.beta.js",
+        "pattern": "^https?:\\/\\/tnc(.+)\\.tiktokv\\.com\\/get_domains\\/v\\d\\/",
+        "phase": "request"
+      },
+      {
+        "name": "Fries.TikTok.tnc.get_domains.response",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/TikTok.response.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/tnc(.+)\\.tiktokv\\.com\\/get_domains\\/v\\d\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Fries.TikTok.api.request",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/TikTok.request.beta.js",
+        "argument": "CountryCode=TW&Carrier=中華電信",
+        "debug": true,
+        "pattern": "^https?:\\/\\/api(.+)\\.tiktokv\\.com\\/(aweme|tiktok)\\/v\\d\\/",
+        "phase": "request"
+      },
+      {
+        "name": "Fries.TikTok.api.response",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/TikTok.response.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/api(.+)\\.tiktokv\\.com\\/(aweme|tiktok)\\/v\\d\\/",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

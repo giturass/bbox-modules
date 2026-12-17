@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "莱充",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mobile.laichon.com",
+      "shop.laichon.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(mobile|shop)\\.laichon\\.com\\/api\\/(v1\\/goods\\/goodsList|exposureAdvStatistics|getWebAdvList)",
+        "action": "reject"
+      }
+    ]
+  }
+}

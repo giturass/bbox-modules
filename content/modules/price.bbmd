@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "京东&淘宝历史价格",
+  "description": "提供京东和淘宝历史价格查询的支持",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com",
+      "trade-acs.m.taobao.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Jd_price",
+        "script_path": "https://github.com/Siriusrry/Surge/raw/master/Module/Jd%20%26%20Tb-Price/Jd-Price.js",
+        "pattern": "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=(wareBusiness|serverConfig|basicConfig)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Taobao_price",
+        "script_path": "https://github.com/Siriusrry/Surge/raw/master/Module/Jd%20%26%20Tb-Price/Tb-Price.js",
+        "pattern": "^http:\\/\\/.+\\/amdc\\/mobileDispatch",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "Taobao_price2",
+        "script_path": "https://github.com/Siriusrry/Surge/raw/master/Module/Jd%20%26%20Tb-Price/Tb-Price.js",
+        "pattern": "^https?:\\/\\/trade-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.detail\\.getdetail",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

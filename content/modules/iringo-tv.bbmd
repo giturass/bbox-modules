@@ -1,0 +1,107 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " iRingo: 📺 TVKit",
+  "description": "全面自定义「TV app」功能",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-iringo-tv-reject",
+        "rules": [
+          {
+            "domain": [
+              "known-issues.apple.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-iringo-tv-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "uts-api.itunes.apple.com",
+      "umc-tempo-api.apple.com",
+      "play-cdn.itunes.apple.com",
+      "play-edge-cdn.itunes.apple.com",
+      "nsringo.github.io"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/play-cdn\\.itunes\\.apple\\.com",
+        "action": "header",
+        "replacement": "https://play.itunes.apple.com"
+      },
+      {
+        "pattern": "^https?:\\/\\/play-edge-cdn\\.itunes\\.apple\\.com",
+        "action": "header",
+        "replacement": "https://play-edge.itunes.apple.com"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/nsringo\\.github\\.io\\/api\\/TVKit(?:\\?.*)?$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "name": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "name": "X-PreferencePanes-Version",
+            "value": "4.0.0"
+          }
+        ],
+        "data_type": "file",
+        "data": "https://github.com/NSRingo/TVKit/releases/download/v4.0.0/iRingo.TVKit.PreferencePanes.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PreferencePanes.API",
+        "script_path": "https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js",
+        "pattern": "^https:\\/\\/nsringo\\.github\\.io\\/api\\/(?:get|set|delete)(?:\\?.*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 65536
+      },
+      {
+        "name": "📺 TVKit.uts.request",
+        "script_path": "https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js",
+        "argument": "ThirdParty=\"false\"&isWorkaroundSSLPinning=\"true\"&Locale.Default=\"AUTO\"&LumenKey=\"\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/uts-api\\.itunes\\.apple\\.com\\/uts\\/(v1|v2|v3)\\/",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "📺 TVKit.uts.response",
+        "script_path": "https://github.com/NSRingo/TVKit/releases/download/v4.0.0/response.bundle.js",
+        "argument": "ThirdParty=\"false\"&isWorkaroundSSLPinning=\"true\"&Locale.Default=\"AUTO\"&LumenKey=\"\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/uts-api\\.itunes\\.apple\\.com\\/uts\\/(v1|v2|v3)\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "📺 TVKit.umc.request",
+        "script_path": "https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js",
+        "pattern": "^https?:\\/\\/umc-tempo-api\\.apple\\.com\\/(v1|v2|v3)\\/",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

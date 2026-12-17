@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Pixelance",
+  "description": "Pixelance解锁会员",
+  "mitm": {
+    "hosts": [
+      "iap.etm.tech"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PixelanceAI",
+        "script_path": "https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Pixelance.js",
+        "pattern": "^https:\\/\\/iap\\.etm\\.tech\\/receipts",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

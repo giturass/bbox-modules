@@ -1,0 +1,194 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "影视网站去广告",
+  "description": "常用网页端影视去广告",
+  "mitm": {
+    "hosts": [
+      "www.zxzjhd.com",
+      "m.nivod4.tv",
+      "*.freeok.*",
+      "*netflix*",
+      "*bdys*",
+      "*cupfox*",
+      "*cokemv*",
+      "*pornhub.com",
+      "*lezhutv*",
+      "*bimi*",
+      "18comic.org",
+      "*5y*",
+      "*gimy*",
+      "*tkznp*",
+      "*czzy*",
+      "*ikandy*",
+      "*libvio*"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/(cn|www)\\.pornhub\\.com\\/_xa\\/ads",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "adguard",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/adguard.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/www\\.zxzjhd\\.com\\/($|[0-9a-zA-Z=_/-]+\\.html$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "adguard",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/adguard.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/www\\.freeok\\.(vip|pro)(\\/$|\\/[0-9a-zA-Z=_/-]+\\.html$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bdys",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/bdys.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*bdys.*com\\/($|([a-z]+)\\/(play\\/)?\\d+.*$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "pornhub",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/pornhub.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:/\\/(cn|www)\\.pornhub\\.com\\/($|(view|video).*$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bimi",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/bimi.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:/\\/.*bimi.*net\\/($|(vodshow|bangumi|type)\\/[0-9a-z-\\/]+\\/$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "18comic",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/18comic.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*18comic\\.org\\/($|(album|photo).*$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "gimytv",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/gimytv.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*gimy.*\\/($|[0-9a-zA-Z=_/-]+\\.html$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "qianoo",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/qianoo.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*czzy.*\\/($|\\?btwaf=\\w+$|[0-9a-zA-Z=_/-]+\\.html)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "cupbox",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/cupbox.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:/\\/.*cupfox\\.*\\/($|[\\u4E00-\\u9FFFa-zA-Z0-9%=_/-]+$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "cokemv",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/cokemv.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:/\\/cokemv\\.me\\/($|vod.*$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "555",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/555.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*5y.*\\/($|[0-9a-zA-Z=_/-]+\\.html$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "nivod",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/nivod.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*nivod.*\\/($|[0-9a-zA-Z=_/-]+\\.html)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "netflix",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/netflix.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*netflix.*\\/($|[0-9a-zA-Z=_/-]+\\.html$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "lezhu",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/lezhu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:/\\/.*lezhutv\\.com\\/($|(type|detail|play|index).*$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "tkys",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/tkys.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*tkznp.*com\\/($|[0-9a-zA-Z=_/-]+\\.html$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "zhenbuka",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/zhenbuka.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*ikandy.*fun\\/($|(vod|top).*$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "libvio",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/libvio.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*libvio.*me\\/($|[0-9a-zA-Z=_/-]+\\.html$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

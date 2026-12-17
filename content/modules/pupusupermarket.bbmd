@@ -1,0 +1,149 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "朴朴超市",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "j1.pupuapi.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/139\\.196\\.12\\.179:8053\\/httpdns\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/106\\.55\\.220\\.18:8053\\/httpdns\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/54\\.222\\.159\\.138:8053\\/httpdns\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/101\\.42\\.130\\.147\\/httpdns\\/resolve\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/member_card\\/index\\/my",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/marketing\\/advertisement\\/search_input_ranking",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/assets\\/discount\\/order",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/marketing\\/channel\\/global_redeem\\/top_tip\\/v2",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/recommendation\\/hub\\/interests\\/products\\/v2",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/member_card\\/premium\\/user_center",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "朴朴超市",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/search\\/hot_keywords\\/v3",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "朴朴超市",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/app_resource\\/resource_preload\\/list_h5_resource",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "朴朴超市",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/marketing\\/advertisement\\/v1",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "朴朴超市",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/search\\/hub\\/search_box\\/products\\/v6",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "朴朴超市",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/order_settlement\\/detail",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "朴朴超市",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PupuSplashAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/j1\\.pupuapi\\.com\\/client\\/order\\/orders\\/list\\/v4",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

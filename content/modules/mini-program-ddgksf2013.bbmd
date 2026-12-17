@@ -1,0 +1,93 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "顺丰速运",
+  "description": "同时包含了一些其他的微信小程序去广告",
+  "mitm": {
+    "hosts": [
+      "api.blibee.com",
+      "ucmp.sf-express.com",
+      "www.bbkj.work",
+      "wx.wxqqurl.cn",
+      "wp3.lobdol.cn",
+      "awg.enmonster.com",
+      "mp.weixin.qq.com",
+      "wx.mygolbs.com",
+      "jabi.coding.net",
+      "api.bspapp.com",
+      "3dd0be8a-54fe-43ff-a0e7-f670c4f20432.bspapp.com",
+      "*.tslt.xyz",
+      "g.syshhc.top",
+      "c.jxjt888.top",
+      "www.laoguikeji.cn",
+      "qj.bpojie.com",
+      "b.tslt.xyz",
+      "m.xgjyouhui.com",
+      "www.freeheikeji.cn",
+      "xcx.xianbaow.com",
+      "*.smkj33.top",
+      "*.ddly666.top",
+      "hkj178.com",
+      "a.jxjt888.top",
+      "lysl2020.com",
+      "www.i3zh.com",
+      "iosoi.cn",
+      "jt.jxjt888.top",
+      "gjsx.vip",
+      "d.syshhc.top",
+      "gz.gongzijx.com",
+      "tvapp.guilaile.cn",
+      "www.benbenfx.xyz",
+      "4thdimension.top",
+      "tan.ipnas.ltd"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.blibee\\.com\\/cvsnotify-api\\/cvs\\/notify\\/app\\/banner\\/v\\d+$",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/ucmp\\.sf-express\\.com\\/proxy\\/operation-platform\\/info-flow-adver\\/query$",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "公众号",
+        "script_path": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/replace-body.js",
+        "timeout_ms": 30000,
+        "argument": "advertisement-%3Eddgksf2013",
+        "pattern": "^(http|https):\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/getappmsgad",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "掌上公交",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/zhangshanggongjiao.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/wx\\.mygolbs\\.com\\/WxBusServer\\/ApiData\\.do",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "小程序",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/applet.js",
+        "timeout_ms": 60000,
+        "pattern": "^(https?://)?([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\\.)+[a-zA-Z]{2,}(:\\d+)?/wp-json/[a-zA-Z0-9_-]+/(mp\\/)?v\\d/posts",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "58同城",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-58tongcheng-reject",
+        "rules": [
+          {
+            "domain": [
+              "track.58.com",
+              "tracklog.58.com"
+            ],
+            "domain_suffix": [
+              "58mingri.cn",
+              "58mingtian.cn",
+              "sc.58mingtian.cn",
+              "t1.58cdn.com.cn",
+              "t2.58cdn.com.cn",
+              "t3.58cdn.com.cn",
+              "adshow.58.com",
+              "brandshow.58.com",
+              "jing.58.com",
+              "jumpluna.58.com",
+              "news.58.com",
+              "track.58.com",
+              "tracklog.58.com",
+              "zzpush.58.com",
+              "jump.luna.58.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-58tongcheng-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.58cdn.com.cn",
+      "app.58.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/app\\.58\\.com\\/api\\/home\\/(advertising|appadv)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.58\\.com\\/api\\/log\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/.+?\\.58cdn\\.com\\.cn\\/brandads\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.58\\.com\\/api\\/home\\/invite\\/popupAdv",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "历史价格",
+  "description": "京东比价",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "京东比价",
+        "script_path": "https://raw.githubusercontent.com/deezertidal/private/main/jdprice.js",
+        "pattern": "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=(wareBusiness|serverConfig|basicConfig)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Loon Redirect",
+  "description": "重定向nsloon.com到源文件链接",
+  "mitm": {
+    "hosts": [
+      "www.nsloon.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^https:\\/\\/www\\.nsloon\\.com\\/openloon\\/import\\?plugin=(https?.+)$\"",
+        "action": "302",
+        "replacement": "$1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍿️ DualSubs: ▶️ YouTube 🔓",
+  "description": "MitM:\\nYouTube 增强及双语字幕(歌词)",
+  "mitm": {
+    "hosts": [
+      "*.youtube.com",
+      "*.googlevideo.com",
+      "youtubei.googleapis.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/([\\w-]+)\\.googlevideo\\.com\\/initplayback(\\?.*oad=.+)$",
+        "action": "reject-tinygif"
+      }
+    ]
+  }
+}

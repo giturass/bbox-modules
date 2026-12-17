@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "节假日信息",
+  "description": "显示节假日的信息",
+  "scripts": {
+    "generic": [
+      {
+        "name": "Timecard",
+        "script_path": "https://raw.githubusercontent.com/smartmimi/conf/master/surge/timecard.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Timecard",
+      "script": "Timecard",
+      "update_interval": 3600
+    }
+  ]
+}

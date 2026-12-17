@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "杭州市民",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "ads.iconntech.com",
+      "smkmp.96225.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/smkmp\\.96225\\.com\\/smkcenter\\/ad/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/ads\\.iconntech\\.com\\/resource-delivery\\/*\\/.*.(jpg|png)",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "兴业证券",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "static.xyzq.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/static.xyzq.cn\\/image\\/splash\\/opera3.*.jpg",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

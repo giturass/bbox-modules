@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ofo共享单车",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "supportda.ofo.com",
+      "ma.ofo.com",
+      "activity2.api.ofo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/supportda\\.ofo\\.com\\/adaction\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ma\\.ofo\\.com\\/adImage\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ma\\.ofo\\.com\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/activity2\\.api\\.ofo\\.com\\/ofo\\/Api\\/v2\\/ads",
+        "action": "reject"
+      }
+    ]
+  }
+}

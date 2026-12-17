@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "云闪付",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-unionpaycloudpay-reject",
+        "rules": [
+          {
+            "domain": [
+              "ads.95516.com",
+              "cm-10-138.getui.com",
+              "sdk.open.talk.getui.net",
+              "sdk-conf.getui.com",
+              "switch.cup.com.cn",
+              "tysdk.95516.com",
+              "ads.cup.com.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-unionpaycloudpay-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

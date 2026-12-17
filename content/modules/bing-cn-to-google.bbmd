@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bing CN to Google",
+  "description": "Redirect cn.bing.com/search to www.google.com/search",
+  "mitm": {
+    "hosts": [
+      "cn.bing.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://cn\\.bing\\.com/search\\?",
+        "action": "302",
+        "replacement": "https://www.google.com/search?"
+      }
+    ]
+  }
+}

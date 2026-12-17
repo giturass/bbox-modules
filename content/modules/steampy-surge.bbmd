@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Steampy监控-自动下单",
+  "description": "在boxjs中添加数据 boxjs：https://raw.githubusercontent.com/anyehttp/quantumult-x/main/boxjs/anye_boxjs.json  群组：https://t.me/+A1cOYwvOdeI4MWNl 频道：https://t.me/IPAs_share",
+  "mitm": {
+    "hosts": [
+      "steampy.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Steampy_Cookie",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/Stemapt_Cookie.js",
+        "script_update_interval": 0,
+        "pattern": "https:\\/\\/steampy\\.com\\/(ownspace|xboot\\/user\\/info)",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "Steampy监控",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/Steampy.js",
+        "script_update_interval": 0,
+        "timeout_ms": 3000,
+        "cron": "30/1 * * * *"
+      }
+    ]
+  }
+}

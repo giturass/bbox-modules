@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Vivo",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-vivo-reject",
+        "rules": [
+          {
+            "domain": [
+              "adlog.vivo.com.cn",
+              "adreq.vivo.com.cn",
+              "ads-marketing-vivofs.vivo.com.cn",
+              "adsdk.vivo.com.cn",
+              "adsstatic.vivo.com.cn",
+              "adxlog.vivo.com.cn",
+              "vcardsdkservice.vivo.com.cn"
+            ],
+            "domain_keyword": [
+              "stsdk.vivo.com.cn",
+              "stsdk.vivoglobal.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-vivo-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

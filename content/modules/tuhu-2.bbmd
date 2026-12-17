@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "途虎养车",
+  "description": "途虎养车签到",
+  "mitm": {
+    "hosts": [
+      "api.tuhu.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "途虎养车#",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/tuhu.js",
+        "pattern": "https:\\/\\/api\\.tuhu\\.cn\\/User\\/GetInternalCenterInfo",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "途虎养车",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/tuhu.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "cron": "17 7 * * *"
+      }
+    ]
+  }
+}

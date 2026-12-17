@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "平安白云@${env}",
+  "description": "平安白云@author=gsonhub @version=${version}",
+  "mitm": {
+    "hosts": [
+      "www.pinganbaiyun.cn",
+      "pingan.json.cpolar.cn",
+      "pingan.json"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "pingan-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/pingan.js?v=${version}",
+        "argument": "gsonhub",
+        "pattern": "^https?:\\/\\/(www\\.|)pinganbaiyun\\.(cn|com)\\/baiyunuser\\/entranceguard\\/getList$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "pingan-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/pingan.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/pingan\\.(json|log|)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

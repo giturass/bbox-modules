@@ -1,0 +1,51 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Blued",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "social.blued.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/social\\.blued\\.cn\\/users\\/recommend",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/social\\.blued\\.cn\\/users\\/no_auth\\/benefit",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "blued登录后个人界面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/blued.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/social\\.blued\\.cn\\/users\\/.+\\/more\\/ios\\?v=2",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

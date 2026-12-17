@@ -1,0 +1,99 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "菜鸟",
+  "description": "菜鸟[菜鸟裹裹](支付宝小程序)净化",
+  "mitm": {
+    "hosts": [
+      "cn-acs.m.cainiao.com",
+      "guide-acs.m.taobao.com",
+      "acs4miniapp-inner.m.taobao.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/cn-acs\\.m\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.(show|mshow)\\.cn\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.show",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/acs4miniapp-inner\\.m\\.taobao\\.com\\/gw\\/mtop\\.alimama\\.abyss\\.unionpage\\.get",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.cainiao\\.adx\\.flyad\\.getad",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.cainiao\\.nbmensa\\.research\\.researchservice\\.consultmerge",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "amdc",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/amdc.js",
+        "timeout_ms": 60000,
+        "pattern": "^http:\\/\\/amdc\\.m\\.taobao\\.com",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "邻居推广",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/cn-acs\\.m\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.nbpresentation\\.homepage\\.merge\\.get\\.cn",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "福利推广",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/cn-acs\\.m\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.nbpresentation\\.protocol\\.homepage\\.get\\.cn",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "好物推荐",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/cn-acs\\.m\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.adkeyword",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "商品推广",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/cn-acs\\.m\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.index\\.cn",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "寄件推广",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.mshow",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

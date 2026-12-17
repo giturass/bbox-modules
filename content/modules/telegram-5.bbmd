@@ -1,0 +1,18 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Telegram访问增强_自动优化版",
+  "description": "always-raw-tcp+完整DC endpoints+流量触发自动测速选点，用Telegram时自动切换最快节点",
+  "scripts": {
+    "http": [
+      {
+        "name": "telegram-auto-select",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/8e27ad4add37b84ca2a8300499fa3770740177d5/telegram-auto-select.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 60000,
+        "pattern": "^https?://.*(telegram\\.org|t\\.me|tdesktop\\.com|telegra\\.ph|telegram-cdn\\.org|cdn-telegram\\.org)",
+        "phase": "request"
+      }
+    ]
+  }
+}

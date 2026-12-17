@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "爱拍",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-aipai-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "apas.aipai.com",
+              "atiws.aipai.com",
+              "mlog.aipai.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-aipai-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

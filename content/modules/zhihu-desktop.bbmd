@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Zhihu_Desktop",
+  "description": "浏览器访问知乎电脑版 更新日期：2020.5.6 15：:4",
+  "mitm": {
+    "hosts": [
+      "www.zhihu.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https?://www.zhihu.com/question/",
+        "phase": "request",
+        "operation": "replace",
+        "header": "User-Agent",
+        "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.120 Safari/537.36"
+      }
+    ]
+  }
+}

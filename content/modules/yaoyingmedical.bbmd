@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "曜影医疗",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "patient-api.suh.cn",
+      "userpms-api.suh.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/userpms-api\\.suh\\.cn\\/apt\\/api\\/bannar\\/PageList\\?sysSearchKey=sysPat&showSearchKey=advertising&pageIndex=1&pagesize=100&lanSearchValue=1&locationSearchKey=&status=1&",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/patient-api\\.suh\\.cn\\/apt\\/api\\/userinfo\\/GetNotice\\?appname=pmsys&channel=6&device=ios&language=1&source=2&version=",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

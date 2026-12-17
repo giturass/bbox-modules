@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "SurgePro",
+  "description": "信息面板 by @fishingworld",
+  "scripts": {
+    "generic": [
+      {
+        "name": "SurgePro_ReloadProfile",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/surgepro_reloadprofile.js",
+        "timeout_ms": 10000,
+        "argument": "icon=crown.fill&color=#f6c970"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "SurgePro_ReloadProfile",
+      "script": "SurgePro_ReloadProfile",
+      "update_interval": 1
+    }
+  ]
+}

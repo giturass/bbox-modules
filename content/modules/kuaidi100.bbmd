@@ -1,0 +1,364 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "快递100",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-kuaidi100-reject",
+        "rules": [
+          {
+            "domain": [
+              "mon.zijieapi.com",
+              "lf-ad-ies.bytecdn.cn",
+              "bds.snssdk.com",
+              "dm.bytedance.com",
+              "dm.pstatp.com",
+              "dm.toutiao.com",
+              "log.snssdk.com",
+              "s3a.pstatp.com",
+              "sdfp.snssdk.com",
+              "tosv.boe.byted.org",
+              "tosv.byted.org",
+              "extlog.snssdk.com",
+              "mssdk-bu.bytedance.com",
+              "toblog.ctobsnssdk.com",
+              "mssdk.volces.com",
+              "pangolin.snssdk.com",
+              "gromore.pangolin-sdk-toutiao.com",
+              "ether-pack.pangolin-sdk-toutiao.com",
+              "adsmind.gdtimg.com",
+              "adsmind.ugdtimg.com",
+              "c2.gdt.qq.com",
+              "huatuocode.huatuo.qq.com",
+              "info4.video.qq.com",
+              "info6.video.qq.com",
+              "ios.bugly.qq.com",
+              "ios.video.mpush.qq.com",
+              "mi.gdt.qq.com",
+              "otheve.beacon.qq.com",
+              "pgdt.gtimg.cn",
+              "pgdt.ugdtimg.com",
+              "qzs.gdtimg.com",
+              "qzs.qq.com",
+              "rmonitor.qq.com",
+              "sdk.e.qq.com",
+              "sdkconfig.video.qq.com",
+              "t.gdt.qq.com",
+              "tmead.y.qq.com",
+              "tmeadbak.y.qq.com",
+              "tmeadcomm.y.qq.com",
+              "tpns.qq.com",
+              "v.gdt.qq.com",
+              "v2.gdt.qq.com",
+              "win.gdt.qq.com",
+              "wup.imtt.qq.com",
+              "tpstelemetry.tencent.com",
+              "cnlogs.umeng.com",
+              "errlog.umeng.com",
+              "errnewlog.umeng.com",
+              "ucc.umeng.com",
+              "ulogs.umeng.com",
+              "utoken.umeng.com",
+              "deeplink.umeng.com",
+              "aspect-upush.umeng.com",
+              "plbslog.umeng.com",
+              "log.umtrack.com",
+              "aaid.umeng.com",
+              "log.umsns.com",
+              "ali-stats.jpush.cn",
+              "ce3e75d5.jpush.cn",
+              "config-junion.jpush.cn",
+              "config.jpush.cn",
+              "fcapi-ipv6.jpush.cn",
+              "gd-stats.jpush.cn",
+              "s.jpush.cn",
+              "sdk.verification.jiguang.cn",
+              "sis-ipv6.jpush.cn",
+              "smartop-sdkapi.jiguang.cn",
+              "status-ipv6.jpush.cn",
+              "tsis.jpush.cn",
+              "user.jpush.cn",
+              "sdk.tianmu.mobi",
+              "tracker.tianmu.mobi",
+              "sdk.beizi.biz",
+              "api-htp.beizi.biz",
+              "monitor.ssp.admobile.top",
+              "sdk.ssp.admobile.top",
+              "ax.admobile.top",
+              "jump.admobile.top",
+              "gdfp.gifshow.com",
+              "open.e.kuaishou.com",
+              "adx.adtaipo.com",
+              "adx.kuaiyiad.com",
+              "adreport.adtianmai.com",
+              "adxapi.readgps.com",
+              "t.fanglinad.com",
+              "trk1.17admob.com",
+              "nfy.slyxmobi.com",
+              "api.mobrtb.com",
+              "ssp.maplehaze.cn"
+            ],
+            "domain_suffix": [
+              "gdt.qq.com",
+              "l.qq.com",
+              "ugdtimg.com",
+              "jiguang.cn",
+              "jpush.cn",
+              "jpush.io",
+              "admobile.top",
+              "adukwai.com",
+              "lnk0.com"
+            ],
+            "domain_keyword": [
+              "-ad-sign.byteimg.com",
+              "api-access.pangolin-sdk-toutiao",
+              "log-api.pangolin-sdk-toutiao",
+              "-ad.byteoversea.com",
+              "video-cn.snssdk.com",
+              "asiad.byteactivity",
+              "trace.qq.com",
+              "trace.video.qq.com"
+            ],
+            "ip_cidr": [
+              "47.110.187.87/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-kuaidi100-reject",
+        "action": "reject"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "byteimg.com",
+        "domain_keyword": "-ad-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "ibyteimg.com",
+        "domain_keyword": "-ttam-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": "ssdk-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "sgsnssdk.com",
+        "domain_keyword": "pangolin"
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-short.bytetos.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "v",
+          "-be-pack.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-be-pack.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "s",
+          "-fe-scm.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-ttcdn-tos.pstatp.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-fe-tos.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-static.i18n-pglstatp.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "if",
+          "-cdn-tos.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "if",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": [
+          "ads",
+          "normal"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-access-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-log-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-dual-event-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "sgsnssdk.com",
+        "domain_keyword": [
+          "api",
+          "pangolin"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": [
+          "ads",
+          "-normal-lq"
+        ]
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "p.kuaidi100.com",
+      "video-dsp.pddpic.com",
+      "t-dsp.pinduoduo.com",
+      "images.pinduoduo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^http:\\/\\/p\\d+-be-pack-sign\\.pglstatp-toutiao\\.com\\/(ad-app-package|web\\.business\\.image)\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\.kuaidi100\\.com\\/mobile\\/mobileapi\\.do",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/video-dsp\\.pddpic\\.com\\/market-dsp-video\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/t-dsp\\.pinduoduo\\.com\\/dspcb\\/i\\/mrk_union",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/images\\.pinduoduo\\.com\\/mrk\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/images\\.pinduoduo\\.com\\/marketing_api\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/cdn\\.kuaidi100\\.com\\/images\\/open\\/appads",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\.kuaidi100\\.com\\/advertisement\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\.kuaidi100\\.com\\/e-commerce\\/act\\/actInfo\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\.kuaidi100\\.com\\/apicenter\\/card\\.dox",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

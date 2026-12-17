@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小米打印",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api-miprint.hannto.com",
+      "api.indeedpower.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api-miprint\\.hannto\\.com\\/v1\\/c\\/res\\/app\\/ad\\/\\?app_version",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.indeedpower\\.com\\/v1\\/m\\/edu\\/module\\/homepage_banner\\/\\?randomStr",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

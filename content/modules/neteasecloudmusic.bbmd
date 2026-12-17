@@ -1,0 +1,163 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网易云音乐",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-neteasecloudmusic-reject",
+        "rules": [
+          {
+            "domain": [
+              "iadmusicmat.music.126.net",
+              "iadmat.nosdn.127.net",
+              "iadmatapk.nosdn.127.net",
+              "httpdns.n.netease.com",
+              "httpdns.music.163.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-neteasecloudmusic-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "ipv4.music.163.com",
+      "interface.music.163.com",
+      "interface3.music.163.com",
+      "interface9.music.163.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163.com\\/e?api\\/ad",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/interface\\d?\\.music\\.163\\.com\\/w?e?api\\/(side-bar\\/mini-program\\/music-service\\/account|delivery\\/(batch-deliver|deliver)|moment\\/tab\\/info\\/get|yunbei\\/account\\/entrance\\/get)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/interface\\d?\\.music\\.163\\.com\\/eapi\\/(resource\\/comments?\\/musiciansaid|community\\/friends\\/fans-group\\/artist\\/group\\/get|user\\/sub\\/artist|music\\/songshare\\/text\\/recommend\\/get|mine\\/applet\\/redpoint|resniche\\/position\\/play\\/new\\/get)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/interface\\d?\\.music\\.163.com\\/w?e?api\\/(search\\/(chart|default|rcmd\\/keyword|specialkeyword)|resource-exposure\\/|activity\\/bonus\\/playpage\\/time\\/query)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/interface\\d?\\.music\\.163.com\\/eapi\\/(mlivestream\\/entrance\\/playpage|link\\/(position\\/show\\/strategy|scene\\/show)|ios\\/version|v\\d\\/content\\/exposure\\/comment\\/banner)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "NetEaseCloudMusic_mian",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
+        "timeout_ms": 20000,
+        "pattern": "^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(batch|v\\d\\/resource\\/comment\\/floor\\/get)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "NetEaseCloudMusic_tab",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
+        "timeout_ms": 20000,
+        "argument": "[true,false,true]",
+        "pattern": "^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/home\\/framework\\/tab",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "NetEaseCloudMusic_home",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
+        "timeout_ms": 20000,
+        "argument": "[{PRGG},{PRRK},{PRDRD},{PRSCVPT},{PRST},{PRRR},{HMPR},{PRMST},{PRCN}]",
+        "pattern": "^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(homepage\\/block\\/page|link\\/page\\/rcmd\\/(resource\\/show|block\\/resource\\/multi\\/refresh))",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "NetEaseCloudMusic_fx",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
+        "timeout_ms": 20000,
+        "pattern": "^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/page\\/discovery\\/resource\\/show",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "NetEaseCloudMusic_mybarad",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
+        "timeout_ms": 20000,
+        "pattern": "^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/position\\/show\\/resource",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "NetEaseCloudMusic_foll",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js",
+        "timeout_ms": 20000,
+        "pattern": "^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/user\\/follow\\/users\\/mixed\\/get",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

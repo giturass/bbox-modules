@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: Disney+ β",
+  "description": "(BETA) Disney+ Mod",
+  "mitm": {
+    "hosts": [
+      "disney.api.edge.bamgrid.com",
+      "disney.content.edge.bamgrid.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "🍟 Disney+ Response",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/Disney%2B.beta.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/disney\\.api\\.edge\\.bamgrid\\.com\\/(session|(graph\\/)?v1\\/(public|device)\\/graphql)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍟 Disney+ Request",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/Disney%2B.beta.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/disney\\.content\\.edge\\.bamgrid\\.com\\/svc",
+        "phase": "request"
+      }
+    ]
+  }
+}

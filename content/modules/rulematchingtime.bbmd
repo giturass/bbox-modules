@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Rule Macthing Time",
+  "description": "统计实际请求的规则匹配时间",
+  "scripts": {
+    "cron": [
+      {
+        "name": "ruleMatchingTime",
+        "script_path": "https://raw.githubusercontent.com/mieqq/mieqq/master/ruleMatchingTime.js",
+        "cron": "0 * * * *"
+      }
+    ]
+  }
+}

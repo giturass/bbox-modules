@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "COVID-19面板 @zqzess",
+  "description": "新冠疫情信息监控面板, 切换城市或省需要boxjs, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/covid19",
+  "scripts": {
+    "generic": [
+      {
+        "name": "covid19",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/covid19/covid19.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "COVID-19",
+      "title": "疫情信息",
+      "content": "请刷新",
+      "style": "info",
+      "script": "covid19",
+      "update_interval": 14400
+    }
+  ]
+}

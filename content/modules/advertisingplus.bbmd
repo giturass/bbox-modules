@@ -1,0 +1,289 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Block Advertising Plus",
+  "description": "Block Advertising with scripts for Surge iOS",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-advertisingplus-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "cm.bilibili.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-advertisingplus-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "rtbapi.douyucdn.cn",
+      "api.weibo.cn",
+      "mapi.weibo.com",
+      "*.uve.weibo.com",
+      "www.zhihu.com",
+      "api.zhihu.com",
+      "zhuanlan.zhihu.com",
+      "appcloud2.zhihu.com",
+      "wmapi.meituan.com",
+      "api.m.jd.com",
+      "app.bilibili.com",
+      "api.bilibili.com",
+      "api.live.bilibili.com",
+      "api.vc.bilibili.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/x\\/v2\\/dm\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/season\\/app\\/related\\/recommend\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.comic\\/flash",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/ab\\/api\\/v1\\/products\\/zhihu\\/platforms\\/ios\\/config",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/people\\/self\\/new_user_card",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/search_svr\\/v\\d\\/Search\\/recommend_words",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/topic_svr\\/v1\\/topic_svr",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/dynamic_svr\\/v1\\/dynamic_svr\\/mix_uplist",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/season\\/app\\/related\\/recommend\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/Flash",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/ListFlash",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/tab_v2",
+        "data_type": "text",
+        "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/recent",
+        "data_type": "text",
+        "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(notifications\\/v\\d\\/count|v\\d\\/package|me\\/guides|drama\\/living-info|ad|fringe|commercial|market\\/popovers|.*featured-comment-ad)",
+        "data_type": "text",
+        "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com/moments/hybrid\\?",
+        "data_type": "text",
+        "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "DouYu Ads",
+        "script_path": "https://raw.githubusercontent.com/Liquor030/Sub_Ruleset/master/Script/douyu.js",
+        "pattern": "^https?:\\/\\/rtbapi\\.douyucdn\\.cn",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "weibo_splash",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_launch.js",
+        "pattern": "^https?://(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "weibo_ads",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_ad.js",
+        "pattern": "^https?://m?api\\.weibo\\.c(n|om)/2/(statuses/(unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|searchall|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist)|video/tiny_stream_video_list|photo/info|remind/unread_count)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "知乎_处理用户信息",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/people\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_信息流去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(moments|topstory)(\\/|\\?)?(recommend|action=|feed_type=)(?!\\/people)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_获取黑名单",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/settings\\/blocked_users",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_官方消息去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/notifications\\/v3\\/(message|timeline\\/entry\\/system_message)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_预置关键词去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/preset_words\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_回答列表去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/v4\\/questions",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_回答内容优化",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/appview\\/v2\\/answer\\/.*(entry=(?!(preload-topstory|preload-search|preload-subscription)))?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_优化软件配置",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/appcloud2\\.zhihu\\.com\\/v\\d+\\/config",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_热搜去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/top_search\\/tabs\\/hot\\/items",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_热榜去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/topstory\\/hot-lists?(\\?|\\/)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_评论去广告",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(comment_v5\\/)?(answers|comments?|articles|pins)\\/\\d+\\/(root_|child_)?comments?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_解锁关键词屏蔽",
+        "script_path": "https://gist.githubusercontent.com/blackmatrix7/2e550ebf28ca60d620654e394ec47e0b/raw/zhihu.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/feed-root\\/block",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "Meituan_splash",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/startup/startup.js",
+        "pattern": "^https?:\\/\\/wmapi\\.meituan\\.com\\/api\\/v\\d+\\/loadInfo?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "jd_splash",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/startup/startup.js",
+        "pattern": "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=start",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_推荐去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/feed\\/index",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_追番去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/page\\/bangumi",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_直播去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/app-room\\/v1\\/index\\/getInfoByRoom",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_动态去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/dynamic_svr\\/v1\\/dynamic_svr\\/dynamic_(history|new)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_开屏去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/splash\\/list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_标签页处理",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/app\\.bilibili\\.com\\/x\\/resource\\/show\\/tab",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_我的页面处理",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/account\\/mine",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

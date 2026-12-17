@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "易查",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-yicha-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "yicha.cn",
+              "adsmart.yicha.cn",
+              "tuiguang.yicha.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-yicha-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

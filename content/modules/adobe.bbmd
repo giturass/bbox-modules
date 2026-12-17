@@ -1,0 +1,52 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Adobe",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-adobe-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "3dns-2.adobe.com",
+              "3dns-3.adobe.com",
+              "activate.adobe.com",
+              "activate-sea.adobe.com",
+              "activate-sjc0.adobe.com",
+              "adobe-dns.adobe.com",
+              "adobe-dns-2.adobe.com",
+              "adobe-dns-3.adobe.com",
+              "ereg.adobe.com",
+              "get3.adobe.com",
+              "hl2rcv.adobe.com",
+              "practivate.adobe.com",
+              "wip3.adobe.com",
+              "wwis-dubc1-vip60.adobe.com",
+              "lm.licenses.adobe.com",
+              "na2m-pr.licenses.adobe.com",
+              "na1r.services.adobe.com",
+              "hlrcv.stage.adobe.com",
+              "activate.wip3.adobe.com",
+              "ereg.wip3.adobe.com",
+              "lmlicenses.wip4.adobe.com",
+              "marketo.com",
+              "asia.marketo.com",
+              "pages2.marketo.com",
+              "marketo.net",
+              "munchkin.marketo.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-adobe-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

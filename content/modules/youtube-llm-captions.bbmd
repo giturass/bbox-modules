@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube · LLM 翻译字幕",
+  "description": "0.1.0 测试版。连接自备字幕翻译后端；中文目标下中文字幕直接放行，合并完全重复的两行中文。脚本自动下载。需重写、脚本、MITM 与已信任证书；先停用旧字幕模块。",
+  "mitm": {
+    "hosts": [
+      "www.youtube.com",
+      "m.youtube.com",
+      "caption.example.invalid"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "YouTube.LLM.Captions.Request",
+        "script_path": "https://gh-proxy.com/https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/YouTube-LLM-Captions.js",
+        "timeout_ms": 5000,
+        "argument": "backend=caption.example.invalid&target=zh-Hans&dual=true",
+        "pattern": "^https?:\\/\\/(?:www|m)\\.youtube\\.com\\/api\\/timedtext\\?",
+        "phase": "request"
+      }
+    ]
+  }
+}

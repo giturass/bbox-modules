@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "途家民宿",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "client.tujia.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/client\\.tujia\\.com\\/bnbapp-node\\/app\\/(promotion\\/popup\\/getpopupups\\/bnb|portal\\/getStartPictureAdvertising)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/client\\.tujia\\.com\\/bnbapp-node",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

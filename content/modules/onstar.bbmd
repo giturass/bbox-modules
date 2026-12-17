@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "安吉星",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "www.onstar.com.cn",
+      "api.shanghaionstar.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/www\\.onstar\\.com\\.cn\\/mssos\\/sos\\/social\\/v1\\/community\\/article\\/page",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.shanghaionstar\\.com\\/sos\\/contentinfo\\/v1\\/public\\/landingpage",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "知乎App去广告",
+  "description": "开屏页广告,首页右下角悬浮框,推荐列表广告,问题回答列表广告,具体回答下广告",
+  "mitm": {
+    "hosts": [
+      "api.zhihu.com",
+      "www.zhihu.com",
+      "appcloud2.zhihu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "知乎json",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/zhihu.js",
+        "pattern": "^https:\\/\\/(appcloud2\\.zhihu\\.com\\/v3\\/config$|www\\.zhihu\\.com\\/api\\/v4\\/(answers\\/\\d+\\/recommendations|articles\\/\\d+\\/recommendation)|api\\.zhihu\\.com\\/(topstory\\/recommend|commercial_api\\/(real_time_launch_v2|app_float_layer$)|questions\\/\\d+\\/feeds\\?|v4\\/questions\\/\\d+\\/answers\\?))",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

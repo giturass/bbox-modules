@@ -1,0 +1,78 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "自用脚本",
+  "description": "个人自用脚本",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com",
+      "weixin110.qq.com",
+      "ios-*.prod.ftl.netflix.com",
+      "ios.prod.ftl.netflix.com",
+      "api.bjxkhc.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^https?:\\/\\/api\\.bjxkhc\\.com\\/index\\.php\\/app\\/ios\\/ads\\/index\"",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/api\\.bjxkhc\\.com\\/index\\.php\\/app\\/ios\\/ver\\/index_ios$\"",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/api\\.bjxkhc\\.com\\/index\\.php\\/app\\/ios\\/pay\\/ok$\"",
+        "action": "reject-tinygif"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "main",
+        "script_path": "https://service.2ti.st/QuanX/Script/jd_tb_price/main.js",
+        "pattern": "^https?://api\\.m\\.jd\\.com/client\\.action\\?(?:[^#?&]+&)*functionId=(wareBusiness|serverConfig|basicConfig)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "解除微信屏蔽",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/weixin110.js",
+        "script_update_interval": 0,
+        "pattern": "https?:\\/\\/weixin110\\.qq\\.com\\/cgi-bin\\/mmspamsupport-bin\\/newredirectconfirmcgi",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "nf_rating.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "pattern": "^https?:\\/\\/ios(-.*)?\\.prod\\.ftl\\.netflix\\.com\\/iosui\\/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "request"
+      },
+      {
+        "name": "nf_rating.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "pattern": "^https?:\\/\\/ios(-.*)?\\.prod\\.ftl\\.netflix\\.com\\/iosui\\/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "nf_rating_season.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating_season.js",
+        "pattern": "^https?:\\/\\/ios(-.*)?\\.prod\\.ftl\\.netflix\\.com\\/iosui\\/warmer/.+type=show-ath",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "爱美剧vip解锁",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/aimeiju.js",
+        "script_update_interval": 604800,
+        "pattern": "^https?:\\/\\/api.bjxkhc.com\\/index\\.php\\/app\\/ios\\/(vod\\/show|(user|vod|topic|type)\\/index)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

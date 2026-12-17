@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "实时油价",
+  "description": "⛽ 查询全国主要城市实时油价（中文城市名，如：北京、深圳、长沙）",
+  "scripts": {
+    "generic": [
+      {
+        "name": "youjia-cn",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/youjia-cn.js?v=2",
+        "timeout_ms": 15000,
+        "argument": "北京"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "youjia-cn",
+      "title": "⛽ 实时油价",
+      "content": "刷新",
+      "style": "info",
+      "script": "youjia-cn",
+      "update_interval": 43200
+    }
+  ]
+}

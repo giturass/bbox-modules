@@ -1,0 +1,191 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "雪球",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-xueqiu-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.xueqiu.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-xueqiu-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.xueqiu.com",
+      "open.xueqiu.com",
+      "stock.xueqiu.com",
+      "39.103.79.14",
+      "39.106.97.84",
+      "47.95.49.75",
+      "101.201.62.20",
+      "101.201.62.26",
+      "101.201.175.228",
+      "124.250.48.3",
+      "182.92.145.50",
+      "182.92.251.113"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/snowpard\\/launch_strategy\\/query\\.json\\?channel=1&height=932",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/open\\.xueqiu\\.com\\/mpaas\\/config\\/content\\?.+home_visitor_relation_config",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/snowpard\\/launch_strategy\\/query\\.json\\?channel=1&location=0&model=6&page=4",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/snowpard\\/launch_strategy\\/query\\.json\\?channel=1&location=0&model=1&page=(4|6)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/ucprofile\\/api\\/user\\/batchGetUserBasicInfo\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/lightsnow\\/launch\\/plan\\/bee\\/query\\.json\\?channel=1&ip_label=&label_json=.+new_customer=1",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/lightsnow\\/optional\\/banner\\/query\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/open\\.xueqiu\\.com\\/mpaas\\/config\\/content\\?.+cube_detail_bottom_operation_trade_button",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/recommend-proxy\\/card\\/zj_card\\.json\\?feed_id=207",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/recommend-proxy\\/card\\/portfolio_tab_symbol\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/stock\\.xueqiu\\.com\\/v5\\/stock\\/group\\/recommend\\/default\\/list\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.xueqiu\\.com\\/livestream\\/structure\\/live\\/hotCard\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

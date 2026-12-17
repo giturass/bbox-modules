@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for zdic: www.zdic.net",
+  "description": "Prefix search query with \"zdic \" to search www.zdic.net",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=zdic(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.zdic.net/hans/$1"
+      }
+    ]
+  }
+}

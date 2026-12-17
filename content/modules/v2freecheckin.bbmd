@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "v2free机场签到 @zqzess",
+  "description": "v2free机场签到领流量",
+  "scripts": {
+    "cron": [
+      {
+        "name": "阿里网盘签到",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/v2freeCheckIn/v2freeCheckIn.js",
+        "cron": "15 0 * * *"
+      }
+    ]
+  }
+}

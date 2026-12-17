@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "贴吧净化",
+  "description": "贴吧官方App净化",
+  "mitm": {
+    "hosts": [
+      "tiebac.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "贴吧净化",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js",
+        "script_update_interval": 0,
+        "pattern": "^http(s:\\/\\/tiebac|:\\/\\/c\\.tieba)\\.baidu\\.com\\/(tiebaads\\/commonbatch|c\\/s\\/sync)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "贴吧Proto",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js",
+        "script_update_interval": 0,
+        "pattern": "^http(s:\\/\\/tiebac|:\\/\\/c\\.tieba)\\.baidu\\.com\\/c\\/f\\/(frs\\/(page|threadlist|generalTabList)|pb\\/page|excellent\\/personalized)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

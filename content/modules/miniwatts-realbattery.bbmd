@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "MiniWatts 真实电池",
+  "description": "通过 CDTK 读取真实电芯电压 / 电池健康数据（需在 Minis 中运行 battery_server.py；WiFi 下可用）",
+  "scripts": {
+    "generic": [
+      {
+        "name": "BatteryReal",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/battery-panel.js",
+        "timeout_ms": 8000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "BatteryReal",
+      "title": "🔋 真实电池",
+      "content": "点此刷新",
+      "style": "info",
+      "script": "BatteryReal",
+      "update_interval": 5
+    }
+  ]
+}

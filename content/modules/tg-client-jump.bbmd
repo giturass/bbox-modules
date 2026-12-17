@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TG链接跳转客户端",
+  "description": "打开 t.me 链接时交给指定的第三方 Telegram 客户端。参数里填客户端名字即可自动识别对应 scheme，支持 Nicegram、Swiftgram、Turrit、iMe、Plus、Telegram X 等；留空则不拦截，原样放行。",
+  "mitm": {
+    "hosts": [
+      "t.me",
+      "telegram.me",
+      "telegram.dog",
+      "www.t.me"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "TG链接跳转客户端",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tg-client-jump.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "jump=-|自动|true|-",
+        "pattern": "^https?://(?:t\\.me|telegram\\.me|telegram\\.dog)/",
+        "phase": "request"
+      }
+    ]
+  }
+}

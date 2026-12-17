@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "蝦皮取得 token",
+  "description": "取得所有蝦皮系列模組的共通 token。開啟後到「我的」→「蝦皮實名認證」取得 token。 v20231011.1",
+  "mitm": {
+    "hosts": [
+      "mall.shopee.tw"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "[蝦皮]取得token",
+        "script_path": "https://kinta.ma/surge/scripts/shopee_token.js",
+        "pattern": "^https:\\/\\/mall\\.shopee\\.tw\\/api\\/v2\\/user\\/profile\\/get\\/$",
+        "phase": "request"
+      }
+    ]
+  }
+}

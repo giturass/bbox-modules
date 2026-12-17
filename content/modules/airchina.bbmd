@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国国际航空",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "m.airchina.com.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "中国国际航空",
+        "script_path": "https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/airchina.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/m\\.airchina\\.com\\.cn\\/airchina\\/gateway\\/v\\d(\\.\\d)*\\/api\\/services",
+        "phase": "response"
+      }
+    ]
+  }
+}

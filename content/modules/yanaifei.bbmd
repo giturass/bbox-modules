@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "鸭奈飞",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "pipi.4kya.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/pipi\\.4kya\\.com\\/\\/xgapp\\.php\\/v3\\/advert\\.position=[^2]+",
+        "action": "reject"
+      }
+    ]
+  }
+}

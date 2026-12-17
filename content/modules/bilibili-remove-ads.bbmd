@@ -1,0 +1,194 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "哔哩哔哩去广告",
+  "description": "🔗 [2026/8/12 14:59:54] 过滤哔哩哔哩广告、移除青少年模式弹窗和交互式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议iOS 15以上设备使用，且必须启用MitM-over-HTTP/2功能。\\n\\n空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-bilibili-remove-ads-reject",
+        "rules": [
+          {
+            "domain": [
+              "api.biliapi.com",
+              "app.biliapi.com",
+              "api.biliapi.net",
+              "app.biliapi.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-bilibili-remove-ads-reject",
+        "action": "reject"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "chat.bilibili.com",
+        "domain_keyword": [
+          "stun",
+          "tracker",
+          "p2p"
+        ]
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "grpc.biliapi.net",
+      "app.bilibili.com",
+      "api.bilibili.com",
+      "api.live.bilibili.com",
+      "line3-h5-mobile-api.biligame.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(interface\\.v1\\.(Teenagers\\/ModeStatus|Search\\/DefaultWords)|view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/(PlayPause|ViewEndPage))$",
+        "phase": "response",
+        "operation": "add",
+        "header": "grpc-status",
+        "value": "0"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/line3-h5-mobile-api\\.biligame\\.com\\/game\\/live\\/large_card_material\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/e-commerce-interface\\/v1\\/ecommerce-user\\/get_shopping_info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/splash\\/list\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"pull_interval\":31536000,\"keep_ids\":[],\"show\":[],\"list\":[{}],\"splash_request_id\":\"\"}}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.bilibili\\.com\\/pgc\\/activity\\/deliver\\/material\\/receive\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":0,\"data\":{\"closeType\":\"close_win\",\"container\":[],\"showTime\":\"\"},\"message\":\"success\"}"
+      },
+      {
+        "pattern": "^https:\\/\\/ap[ip]\\.bilibili\\.com\\/x\\/(resource\\/(top\\/activity|patch\\/tab(\\/v2)?)|v2\\/search\\/square|vip\\/ads\\/materials)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":-404,\"message\":\"-404\",\"ttl\":1,\"data\":null}"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.interface\\.v1\\.Teenagers\\/ModeStatus$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.interface\\.v1\\.Search\\/DefaultWords$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE="
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/(PlayPause|ViewEndPage))$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAAAA="
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "空降助手",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js",
+        "timeout_ms": 10000,
+        "argument": "[off]",
+        "pattern": "^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "请求处理",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js",
+        "timeout_ms": 10000,
+        "argument": "[true, off]",
+        "pattern": "^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "ProtoBuf处理",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js",
+        "argument": "[show, true, false, off]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "移除直播间广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_json_kokoryh.js",
+        "pattern": "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/(?:app-interface\\/v2\\/index\\/feed|app-room\\/v1\\/index\\/getInfoBy(?:Room|User))\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

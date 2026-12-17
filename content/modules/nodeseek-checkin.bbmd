@@ -1,0 +1,35 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "NodeSeek签到",
+  "description": "自动抓取或手动填写 Cookie，每日定时领取 NodeSeek 鸡腿；无面板，支持自动签到、Cookie 抓取、失败通知开关及 Telegram Bot 推送。",
+  "mitm": {
+    "hosts": [
+      "www.nodeseek.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "NS鸡腿抓取Cookie",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/nodeseek-checkin.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 5000,
+        "argument": "capture|true|true|0 8 * * *|true|填写完整Cookie（留空则用抓取）|填写BotToken（留空则不发）|填写ChatID（留空则不发）",
+        "pattern": "^https:\\/\\/www\\.nodeseek\\.com\\/api\\/attendance\\/board\\?page=[1-9]\\d*$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "NS鸡腿自动签到",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/nodeseek-checkin.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 60000,
+        "argument": "auto|true|true|0 8 * * *|true|填写完整Cookie（留空则用抓取）|填写BotToken（留空则不发）|填写ChatID（留空则不发）",
+        "cron": "0 8 * * *"
+      }
+    ]
+  }
+}

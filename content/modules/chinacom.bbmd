@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中华网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-chinacom-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "union.china.com.cn",
+              "dvs.china.com",
+              "dvsend.china.com",
+              "dvser.china.com",
+              "dvser02.china.com",
+              "sssvd.china.com",
+              "rank.hit.china.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-chinacom-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "IP-Check",
+  "description": "查看节点IP信息",
+  "scripts": {
+    "generic": [
+      {
+        "name": "IP-Check",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/IP-Check/Moore/IP-Check.js",
+        "timeout_ms": 3000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "IP-Check",
+      "title": "节点详情",
+      "content": "请刷新",
+      "style": "info",
+      "script": "IP-Check",
+      "update_interval": 1
+    }
+  ]
+}

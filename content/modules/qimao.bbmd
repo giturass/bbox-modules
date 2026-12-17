@@ -1,0 +1,271 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "七猫小说去广告",
+  "description": "七猫小说去广告：拦截广告 SDK、广告素材与统计回传域名，保留正文与书籍数据。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-qimao-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad.wtzw.com",
+              "cdn-ad.wtzw.com",
+              "cdn-new-ad.wtzw.com",
+              "drs-ipv6.wtzw.com",
+              "ad-drs.52qumao.com",
+              "ad-drs-ipv6.52qumao.com",
+              "api-adx.52qumao.com",
+              "api-cfg.52qumao.com",
+              "t-adx.52qumao.com",
+              "t-cfg.52qumao.com",
+              "api-eas.52qumao.com",
+              "mkt.wtzw.com",
+              "tj-adc.wtzw.com",
+              "tjjs.wtzw.com",
+              "dig-cfg.wtzw.com",
+              "t-cfg.wtzw.com",
+              "a-qmad.qm989.com",
+              "a6-remad.qm989.com",
+              "t-remad.qm989.com",
+              "a-qmad.qimao.com",
+              "t-qmad.qimao.com",
+              "a-remad.qm989.com",
+              "qzs.gdtimg.com",
+              "pgdt.ugdtimg.com",
+              "sdk-log.partner.sm.cn",
+              "iflow.uczzd.cn",
+              "m.uczzd.cn",
+              "client.video.ucweb.com",
+              "cms.ucweb.com",
+              "dispatcher.upmc.uc.cn",
+              "log.cs.pp.cn",
+              "patriot.cs.pp.cn",
+              "server.m.pp.cn",
+              "u.uc123.com",
+              "hc-ssp.sm.cn",
+              "ai.advertisement.alibabacorp.sm.cn",
+              "mobads-pre-config.cdn.bcebos.com",
+              "dsp-x.jd.com"
+            ],
+            "domain_suffix": [
+              "adxvip.com",
+              "ad.xelements.cn",
+              "yunxish.com",
+              "iggrowth.cn",
+              "58iclick.com",
+              "pangolin-sdk-toutiao.com",
+              "pangolin-sdk-toutiao1.com",
+              "pangolin-sdk-toutiao-b.com",
+              "pglstatp-toutiao.com",
+              "pstatp.com",
+              "e.qq.com",
+              "gdt.qq.com",
+              "alimama.com",
+              "tanx.com",
+              "mmstat.com",
+              "1rtb.net",
+              "huichuan.sm.cn",
+              "huichuan-mc.sm.cn",
+              "c.sm.cn",
+              "partner.sm.cn",
+              "iflow.sm.cn",
+              "reachmax.cn",
+              "ubixioe.com",
+              "adukwai.com",
+              "kwaix.com",
+              "mobads.baidu.com",
+              "adx.jd.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-qimao-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api-cfg.wtzw.com",
+      "api-bc.wtzw.com",
+      "api-gw.wtzw.com",
+      "cdn.wtzw.com",
+      "xiaoshuo.wtzw.com",
+      "sf3-fe-tos.pglstatp-toutiao.com",
+      "api-access.pangolin-sdk-toutiao-b.com",
+      "api-access.pangolin-sdk-toutiao.com",
+      "api-access.pangolin-sdk-toutiao1.com",
+      "open.e.kuaishou.cn",
+      "p1-lm.adukwai.com",
+      "lf-cdn-tos.bytescm.com",
+      "dsp-x.jd.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/sf3-fe-tos\\.pglstatp-toutiao\\.com\\/obj\\/ad-pattern\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-access\\.pangolin-sdk-toutiao-b\\.com\\/api\\/ad\\/union\\/sdk\\/get_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-access\\.(pangolin-sdk-toutiao|pangolin-sdk-toutiao1)\\.com\\/api\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/open\\.e\\.kuaishou\\.cn\\/rest\\/e\\/v3\\/open\\/univ",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p1-lm\\.adukwai\\.com\\/bs2\\/adUnionVideo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/lf-cdn-tos\\.bytescm\\.com\\/obj\\/static\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dsp-x\\.jd\\.com\\/adx\\/sdk",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-cfg\\.wtzw\\.com\\/v\\d\\/adv\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-cfg\\.wtzw\\.com\\/v\\d\\/reward\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-cfg\\.wtzw\\.com\\/v\\d\\/operation",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-cfg\\.wtzw\\.com\\/v\\d\\/splash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-cfg\\.wtzw\\.com\\/v\\d\\/offline-adv\\/index",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api-cfg\\.wtzw\\.com\\/v\\d\\/operation\\/index\\?ad_personal_switch",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-bc\\.wtzw\\.com\\/api\\/v4\\/search\\/dispose",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-bc\\.wtzw\\.com\\/api\\/v\\d\\/book-store\\/config",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-bc\\.wtzw\\.com\\/api\\/v\\d\\/book-store\\/push-book",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-bc\\.wtzw\\.com\\/api\\/v\\d\\/operation",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-gw\\.wtzw\\.com\\/welf\\/app\\/v\\d\\/task\\/red-packet",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.wtzw\\.com\\/bookimg\\/free\\/api\\/v\\d\\/reader\\/reader-copy-paragraph-all\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/xiaoshuo\\.wtzw\\.com\\/api\\/v\\d\\/withdraw\\/init",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "qimao-mycenter",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/qimao.js",
+        "pattern": "^https?:\\/\\/xiaoshuo\\.wtzw\\.com\\/api\\/v\\d\\/user\\/my-center\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

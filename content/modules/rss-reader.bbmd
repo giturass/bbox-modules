@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "RSS订阅",
+  "description": "RSS 订阅面板：订阅 RSS 与 Atom 源并列出最新条目，首次只建立基线，之后出现新内容才通知。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "rss-reader-cron",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/rss-reader.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 55000,
+        "argument": "-|true|5|-",
+        "cron": "0 */2 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "rss-reader-panel",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/rss-reader.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 55000,
+        "argument": "-|true|5|-"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "RSS订阅",
+      "title": "RSS订阅",
+      "content": "正在读取订阅…\\n\\n如长时间无内容，请检查订阅地址\\n例：https://sspai.com/feed",
+      "style": "info",
+      "script": "rss-reader-panel",
+      "update_interval": 1800
+    }
+  ]
+}

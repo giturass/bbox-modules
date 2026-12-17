@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Github 429",
+  "description": "解除 Github 429 限制",
+  "mitm": {
+    "hosts": [
+      "raw.githubusercontent.com",
+      "gist.githubusercontent.com",
+      "avatars.githubusercontent"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "(raw|gist|avatars).githubusercontent.com",
+        "phase": "request",
+        "operation": "replace",
+        "header": "Accept-Language",
+        "value": "en-us"
+      }
+    ]
+  }
+}

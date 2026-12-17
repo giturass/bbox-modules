@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bilibili 我的页面去广告",
+  "description": "对我的页面进行处理",
+  "mitm": {
+    "hosts": [
+      "app.bilibili.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/i\\d+\\.hdslb\\.com\\/bfs\\/activity-plat\\/static\\/.*660w_160h.*\\.png$",
+        "action": "reject-tinygif"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "精简我的页面",
+        "script_path": "https://raw.githubusercontent.com/MeChenCC/Surge-sgmodule/refs/heads/main/JS/Bilibill_remove_ads.js",
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/account\\/(?:mine|myinfo)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      }
+    ]
+  }
+}

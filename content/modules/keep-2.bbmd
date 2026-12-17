@@ -1,0 +1,138 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Keep",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-keep-2-reject",
+        "rules": [
+          {
+            "domain": [
+              "httpdns.n.netease.com",
+              "httpdns.calorietech.com",
+              "hc-ssp.sm.cn",
+              "apm.gotokeep.com",
+              "kad.gotokeep.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-keep-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.gotokeep.com",
+      "kad.gotokeep.com",
+      "static1.keepcdn.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/guide-webapp\\/v\\d\\/popup\\/getPopUp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/kprime\\/v\\d\\/popups\\/primeGuide",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/kad\\.gotokeep\\.com\\/op-engine-webapp\\/v\\d\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api.gotokeep.com/cauchy/growth/init",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/default\\/keyword\\/list",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotword\\/list",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotCourse\\/list",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/op-engine-webapp\\/v\\d\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/ads\\/v\\d\\/ads\\/preload",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/training\\/box\\/config",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/anno\\/v\\d\\/upgrade\\/check",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/static1\\.keepcdn\\.com\\/ark_optimus\\/202\\d\\/*\\/*\\/.*.(png|jpg)",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "keep",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/athena\\/v\\d\\/people\\/my$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "keep",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/config\\/v\\d\\/basic",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "keep",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/homepage\\/v\\d\\/tab",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "keep",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/nuocha\\/course\\/v\\d/\\w+\\/preview",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "keep",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/sportpage\\/sport\\/v\\d\\/mysport",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

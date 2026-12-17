@@ -1,0 +1,70 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "快手",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-kuaishou-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "e.kuaishou.com",
+              "cm.downloader.commercial.kuaishou.com",
+              "cm.ad.gifshow.com",
+              "cm.kwad.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-kuaishou-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "az4-api.ksapisrv.com",
+      "az4-api-idc.ksapisrv.com",
+      "az2-api.ksapisrv.com",
+      "az2-api-idc.ksapisrv.com",
+      "apissl.gifshow.com",
+      "apissl.ksapisrv.com",
+      "az2-api-js.gifshow.com",
+      "az2-live.ksapisrv.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/az2-api\\.ksapisrv\\.com\\/rest\\/n\\/taskCenter\\/task\\/report\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/az2-api\\.ksapisrv\\.com\\/rest\\/n\\/ad\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WeChat",
+  "description": "1. Auto open the link which blocked by WeChat in Safari 2. Remove ads in WeChat Official Accounts.",
+  "mitm": {
+    "hosts": [
+      "weixin110.qq.com",
+      "mp.weixin.qq.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "WeChat110",
+        "script_path": "https://github.com/Siriusrry/Surge/raw/master/Module/Wechat/WeChat110.js",
+        "timeout_ms": 2000,
+        "pattern": "^https?:\\/\\/weixin110\\.qq\\.com\\/cgi-bin\\/mmspamsupport-bin\\/newredirectconfirmcgi",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "WeChat-Official-Accounts",
+        "script_path": "https://github.com/Siriusrry/Surge/raw/master/Module/Wechat/WeChat-Official-Accounts.js",
+        "pattern": "^https://mp\\.weixin\\.qq\\.com/mp/getappmsgad",
+        "phase": "request"
+      }
+    ]
+  }
+}

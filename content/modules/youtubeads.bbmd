@@ -1,0 +1,69 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube",
+  "description": "YouTube去广告",
+  "mitm": {
+    "hosts": [
+      "*.googlevideo.com",
+      "*.youtube.com",
+      "youtubei.googleapis.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "https?:\\/\\/.+.googlevideo.com\\/ptracking\\?pltype=adhost",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/.+.youtube.com\\/api\\/stats\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/.+.youtube.com\\/get_midroll_",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/.+.youtube.com\\/pagead\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/.+.youtube.com\\/ptracking\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/.+.youtube.com\\/_get_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/premiumyva.appspot.com\\/vmclickstoadvertisersite",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/s0.2mdn.net\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/stats.tubemogul.com\\/stats\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/youtubei.googleapis.com\\/.+ad_break",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/youtubei.googleapis.com\\/youtubei\\/.+(ad|log)",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/s\\.youtube\\.com\\/api\\/stats\\/qoe\\?adformat",
+        "action": "reject"
+      },
+      {
+        "pattern": "https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/.+&(oad|ctier)",
+        "action": "reject"
+      }
+    ]
+  }
+}

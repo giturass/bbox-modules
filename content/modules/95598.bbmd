@@ -1,0 +1,35 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网上国网账单",
+  "description": "⚡ 网上国网（95598）自动签到，查询电费账单，支持手动面板签到测试；已内置国网 App 官方网关直连规则",
+  "scripts": {
+    "cron": [
+      {
+        "name": "网上国网[定时]",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/95598/95598.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "argument": "username=13800000000&password=123456&debug=true&show_recent_usage=true&notify_all_accounts=true",
+        "cron": "1 13 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "网上国网签到面板",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/95598/95598Panel-v4.js",
+        "timeout_ms": 120000,
+        "argument": "username=13800000000&password=123456&debug=true&show_recent_usage=true&notify_all_accounts=true"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "网上国网签到面板",
+      "title": "⚡ 网上国网账单",
+      "content": "点此查账单",
+      "style": "info",
+      "script": "网上国网签到面板"
+    }
+  ]
+}

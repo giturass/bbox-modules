@@ -1,0 +1,186 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Hey拼多多！",
+  "description": "v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-pddpure-reject",
+        "rules": [
+          {
+            "domain": [
+              "titan.pinduoduo.com",
+              "titan-mt.pinduoduo.com",
+              "titan.yangkeduo.com",
+              "titan-a.pinduoduo.com",
+              "titan-b.pinduoduo.com",
+              "titan-c.pinduoduo.com",
+              "titan-d.pinduoduo.com",
+              "titan-im.pinduoduo.com",
+              "titan-v2.pinduoduo.com",
+              "titan-ws.pinduoduo.com",
+              "titan-im.yangkeduo.com",
+              "titan-mt.yangkeduo.com",
+              "longlink.pinduoduo.com",
+              "longlink.yangkeduo.com",
+              "quic.pinduoduo.com",
+              "api-ipv6.pinduoduo.com",
+              "api-ipv6.yangkeduo.com",
+              "xg.pinduoduo.com",
+              "xg.yangkeduo.com",
+              "th.pinduoduo.com",
+              "th-a.pinduoduo.com",
+              "th-b.pinduoduo.com",
+              "th.yangkeduo.com",
+              "ta.pinduoduo.com",
+              "ta-a.pinduoduo.com",
+              "ta.yangkeduo.com",
+              "abtk.pinduoduo.com",
+              "apm.pinduoduo.com",
+              "apm-a.pinduoduo.com"
+            ],
+            "ip_cidr": [
+              "114.110.96.0/23",
+              "101.35.204.35/32",
+              "101.35.212.35/32",
+              "81.69.130.131/32",
+              "81.69.130.121/32",
+              "121.5.84.85/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-pddpure-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.pinduoduo.com",
+      "api.yangkeduo.com",
+      "mobile.yangkeduo.com",
+      "m.pinduoduo.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/(?:[0-9]+\\.){3}[0-9]+(?::[0-9]+)?\\/ngrtt\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/\\[[0-9a-fA-F:]+\\](?::[0-9]+)?\\/ngrtt\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/(?:[0-9]+\\.){3}[0-9]+(?::[0-9]+)?\\/d[0-9]+(?:\\?|$)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/\\[[0-9a-fA-F:]+\\](?::[0-9]+)?\\/d[0-9]+(?:\\?|$)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/cappuccino\\/splash(?:\\?|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/growth\\/nagato\\/app\\/index\\/gather(?:\\?|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"newer_index_banner\\\":{\\\"valid_data\\\":false},\\\"push_banner\\\":{\\\"valid_data\\\":false}}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/light\\/live_tab\\/query\\/live_red_dot(?:\\?|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"success\\\":true,\\\"error_code\\\":1000000,\\\"result\\\":{\\\"red_dot_result_list\\\":[]}}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/api\\/(?:aquarius|flow)\\/hungary\\/(?:window\\/)?global\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"result\\\":{\\\"list\\\":[]},\\\"list\\\":[]}"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.pinduoduo\\.net\\/(?:vlayer_tab_popup\\.html|mhu_lucky_prefetch\\.json)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:search_hotquery|api\\/(?:zaire_biz\\/chat\\/resource\\/get_list_data|caterham\\/v\\d+\\/query\\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\\/(?:reviews\\/require\\/append|wait\\/receive\\/review)|brand-olay\\/goods_detail\\/bybt_guide|oak\\/integration\\/render\\/banner_popup|goods_detail_lego_pages\\/get_config\\/banner_popup|buffon\\/nasus\\/recommend|alexa\\/goods\\/back_up|phantom\\/gbdbpdv\\/extra|manufacturer\\/cross\\/shortcut\\/list|tyrion\\/arec_list|dunkirk\\/liveactivity\\/push\\/create\\/url\\/report))(?:\\?|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PDDPure-Settings",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/(?:m\\.pinduoduo\\.net|mobile\\.yangkeduo\\.com)\\/pddpure\\/",
+        "phase": "request"
+      },
+      {
+        "name": "PDDPure-Core",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 8000,
+        "pattern": "^https?:\\/\\/(?:(?:api\\.(?:pinduoduo|yangkeduo)\\.com|(?:mobile\\.yangkeduo\\.com|m\\.pinduoduo\\.net)\\/proxy\\/api)\\/(?:api\\/(?:alexa\\/(?:homepage\\/hub(?:\\/[a-z0-9_]+)?|cells\\/hub\\/v\\d+)|philo\\/personal\\/hub(?:\\/[a-z0-9_]+)?|oak\\/integration\\/render|aristotle\\/order_list_v\\d+|express\\/post\\/waybill\\/red_packet\\/goods_list|caterham\\/v\\d+\\/query\\/order_express_group(?:_elder)?|brand-hermes-special-api\\/widget\\/getall)|order\\/[^?]*|search))(?:\\?|$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 2097152
+      }
+    ]
+  }
+}

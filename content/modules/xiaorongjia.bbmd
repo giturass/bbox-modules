@@ -1,0 +1,61 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "笑容加",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "myusmile.online",
+      "wemallh5.usmile.com",
+      "www.myusmile.online"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/myusmile\\.online\\/user\\/version\\/requestFirmwareUpdate\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.myusmile\\.online\\/user\\/userTagRecord\\/popup",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/myusmile\\.online\\/user\\/version\\/requestAppUpdate",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/wemallh5\\.usmile\\.com\\/api\\/sp-portal\\/store\\/usmile\\/activity\\/dayCheck\\?pop",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "usmile",
+        "script_path": "https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/usmile.js",
+        "pattern": "^https?:\\/\\/www\\.myusmile\\.online\\/user\\/plaqueTopic\\/selectByType",
+        "phase": "response"
+      }
+    ]
+  }
+}

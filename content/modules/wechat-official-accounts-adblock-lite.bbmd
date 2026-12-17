@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "微信公众号 · 广告过滤",
+  "description": "0.1.0 测试版。拦截 wxs.qq.com 广告域名，并对公众号文章内广告、带货商品卡、正文搜索热词及底部推荐接口返回空对象；无外部脚本。需重写、MITM 及已信任证书。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-wechat-official-accounts-adblock-lite-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "wxs.qq.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-wechat-official-accounts-adblock-lite-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mp.weixin.qq.com"
+    ]
+  }
+}

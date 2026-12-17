@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Group-Panel",
+  "description": "快速切换节点",
+  "scripts": {
+    "generic": [
+      {
+        "name": "Group-Panel",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Group-Panel/Moore/Group-Panel.js",
+        "timeout_ms": 10000,
+        "argument": "icon=network&color=#86ABEE&group=策略组名称"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Group-Panel",
+      "script": "Group-Panel",
+      "update_interval": 1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "傲软抠图",
+  "description": "傲软抠图会员 需登陆账号",
+  "mitm": {
+    "hosts": [
+      "*.aoscdn.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "傲软抠图",
+        "script_path": "https://raw.githubusercontent.com/ddgksf2013/MoYu/master/ApowersoftProCrack.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/.*aoscdn\\.com\\/base\\/vip\\/v\\d\\/vips",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

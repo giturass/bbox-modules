@@ -1,0 +1,66 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "gsonhub@prod的脚本v=egfr",
+  "description": "中国电信中国联通筋流量查询与监控v=egfr",
+  "mitm": {
+    "hosts": [
+      "www.somersaultcloud.top",
+      "www.somersaultcloud.xyz",
+      "www.pinganbaiyun.cn",
+      "*.gdbs.gov.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "10010-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/dist/10010.js?v=egfr",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/10010\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "cloud-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/dist/cloud.js?v=egfr",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/cloud\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "pingan-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/dist/pingan.js?v=egfr",
+        "pattern": "^https?:\\/\\/(www\\.|)pinganbaiyun\\.(cn|com)\\/baiyunuser\\/entranceguard\\/getList$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "pingan-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/dist/pingan.js?v=egfr",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/pingan\\.log",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "10000-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/dist/10000.js?v=egfr",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/10000\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "cloud-cron",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/dist/cloud.js?v=egfr",
+        "timeout_ms": 30000,
+        "argument": "ip",
+        "cron": "*/2 * * * *"
+      }
+    ]
+  }
+}

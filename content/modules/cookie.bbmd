@@ -1,0 +1,1308 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Tartarus iOS Cookies Module",
+  "description": "iOS Cookies 模块配置",
+  "mitm": {
+    "hosts": [
+      "clientaccess.10086.cn",
+      "superapp.kiwa-tech.com",
+      "activity-1.m.duiba.com.cn",
+      "m.ximalaya.com",
+      "operation-api.jimistore.com",
+      "apiwz.midukanshu.com",
+      "api.1sapp.com",
+      "frodo.douban.com",
+      "luckman.suning.com",
+      "passport.suning.com",
+      "sign.suning.com",
+      "gameapi.suning.com",
+      "m.ctrip.com",
+      "110.43.90.61",
+      "zt.wps.cn",
+      "m-bean.kaola.com",
+      "daojia.jd.com",
+      "app.nio.com",
+      "wxprdapplet.gac-nio.com",
+      "node.kg.qq.com",
+      "api.dushu.io",
+      "pm.m.fenqile.com",
+      "maicai.api.ddxq.mobi",
+      "group.baicizhan.com",
+      "api.everphoto.cn",
+      "i.meituan.com",
+      "promotion.waimai.meituan.com",
+      "wx.10086.cn",
+      "www.maomicd.com",
+      "m.client.10010.com",
+      "act.10010.com",
+      "api-takumi.mihoyo.com",
+      "m.gdoil.cn",
+      "credits.bz.mgtv.com",
+      "*.csdn.net",
+      "wapside.189.cn",
+      "*.acfun.cn",
+      "apk.tw",
+      "*.bilibili.com",
+      "api.dongqiudi.com",
+      "*.feng.com",
+      "www.flyertea.com",
+      "music.163.com",
+      "*.m.163.com",
+      "user.qunar.com",
+      "*.rr.tv",
+      "sf-integral-sign-in.weixinjia.net",
+      "mcs-mimp-web.sf-express.com",
+      "*.smzdm.com",
+      "tieba.baidu.com",
+      "*.v2ex.com",
+      "*.video.qq.com",
+      "mobwsa.ximalaya.com",
+      "*.you.163.com",
+      "*.rrys2020.com",
+      "ios.zmzapi.com",
+      "ifac*.iqiyi.com",
+      "www.52pojie.cn",
+      "api.m.jd.com",
+      "passport.biligame.com",
+      "c.tieba.baidu.com",
+      "api.kkmh.com",
+      "nebula.kuaishou.com",
+      "draw.jdfcloud.com",
+      "e.189.cn",
+      "api.weibo.cn",
+      "pay.sc.weibo.com",
+      "api.inews.qq.com",
+      "newsapi.sina.cn",
+      "*.youth.cn",
+      "ios.baertt.com",
+      "www.mydigit.cn",
+      "h5.youzan.com",
+      "glados.rocks",
+      "www.baimaa.com",
+      "ph0001.hezyq.com",
+      "wq.02gk.com",
+      "we7.ivee.top",
+      "as.xiaojukeji.com",
+      "proapi.115.com",
+      "webapi.qmai.cn",
+      "teacherapi.zmlearn.com",
+      "h5.bianlifeng.com",
+      "mall.oclean.com",
+      "m.weibo.cn",
+      "api.xiaoheihe.cn",
+      "cloud.umetrip.com",
+      "weather-data.apple.com",
+      "api.weather.com",
+      "app*.jegotrip.com.cn",
+      "task.jegotrip.com.cn",
+      "api.umer.com.cn",
+      "huiyuan.163.com",
+      "geekhub.com",
+      "cxdng.cpic.com.cn",
+      "*.xmcimg.com",
+      "proxy.vac.qq.com",
+      "yuba.douyu.com",
+      "qqpet.jwetech.com",
+      "jdjoy.jd.com",
+      "www.cuuc.club",
+      "m.xiaomiyoupin.com",
+      "hongbao.youzikuaibao.com",
+      "jdread-api.jd.com",
+      "getconfig-globalapi.zymk.cn",
+      "wox2019.woxshare.com",
+      "appsmall.rtmap.com",
+      "choujiang-server.deering.cn",
+      "api.momosyb.com",
+      "*.zhuishushenqi.com",
+      "shop42867343.youzan.com",
+      "studygolang.com",
+      "sports.lifesense.com",
+      "i.snssdk.com",
+      "is.snssdk.com",
+      "mk.immomo.com",
+      "mobile01.91quzou.com",
+      "appv8.qukantianxia.com",
+      "appv7.qukantx.com",
+      "weibo.com",
+      "h5.ele.me",
+      "m.ctrp.com",
+      "*.ctrp.com",
+      "m.elong.com",
+      "activity.m.duiba.com.cn",
+      "icbc1.wlphp.com:8444",
+      "cn.exflux.io",
+      "ms.jr.id.com",
+      "wx.17u.cn",
+      "api.tuhu.cn",
+      "lkyl.dianpusoft.cn",
+      "youhui.95516.com",
+      "mqqapi.reader.qq.com",
+      "api.cashtoutiao.com",
+      "ms.jr.jd.com",
+      "me-api.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "百度签到(网页)",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/tieba/tieba.cookie.js",
+        "pattern": "^https?:\\/\\/tieba\\.baidu\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "网易云音乐",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/neteasemusic/neteasemusic.cookie.js",
+        "pattern": "^https:\\/\\/music.163.com\\/weapi\\/user\\/level",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/smzdm/smzdm.cookie.js",
+        "pattern": "^https:\\/\\/www\\.smzdm\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "V2ex",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/v2ex/v2ex.cookie.js",
+        "pattern": "^https:\\/\\/www\\.v2ex\\.com\\/mission\\/daily",
+        "phase": "request"
+      },
+      {
+        "name": "哔哩哔哩",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/bilibili/bilibili.cookie.js",
+        "pattern": "^https:\\/\\/(www|live)\\.bilibili\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "威锋论坛",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/feng/feng.cookie.js",
+        "pattern": "^https:\\/\\/(www\\.)?feng\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "腾讯视频",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/videoqq/videoqq.cookie.js",
+        "pattern": "^https:\\/\\/access.video.qq.com\\/user\\/auth_refresh",
+        "phase": "request"
+      },
+      {
+        "name": "AcFun",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/acfun/acfun.cookie.js",
+        "pattern": "^https:\\/\\/api\\-new\\.app\\.acfun\\.cn\\/rest\\/app\\/user\\/personalInfo",
+        "phase": "request"
+      },
+      {
+        "name": "字幕组",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/zimuzu/zimuzu.cookie.js",
+        "pattern": "^https?:\\/\\/(www\\.)?rrys2020\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "字幕组",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/zimuzu/zimuzu.cookie.js",
+        "pattern": "^http:\\/\\/ios.zmzapi.com\\/index.php.*a=(mobile_)?login",
+        "phase": "request"
+      },
+      {
+        "name": "喜马拉雅",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/ximalaya/ximalaya.cookie.js",
+        "pattern": "^https?:\\/\\/.*\\/mobile\\-user\\/homePage\\/.*",
+        "phase": "request"
+      },
+      {
+        "name": "人人视频",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/rrtv/rrtv.cookie.js",
+        "pattern": "^https:\\/\\/api\\.rr\\.tv\\/user\\/profile",
+        "phase": "request"
+      },
+      {
+        "name": "飞客茶馆",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/flyertea/flyertea.cookie.js",
+        "pattern": "^https:\\/\\/www\\.flyertea\\.com\\/source\\/plugin\\/mobile\\/mobile\\.php\\?(?:[^#?&]+&)*module=getdata&.*",
+        "phase": "request"
+      },
+      {
+        "name": "顺丰速运",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/sfexpress/sfexpress.cookie.js",
+        "pattern": "^https:\\/\\/sf-integral-sign-in.weixinjia.net\\/app\\/index",
+        "phase": "request"
+      },
+      {
+        "name": "顺丰速运",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/sfexpress/sfexpress.cookie.js",
+        "pattern": "^https:\\/\\/mcs-mimp-web.sf-express.com\\/mcs-mimp\\/share\\/(.*?)Redirect",
+        "phase": "request"
+      },
+      {
+        "name": "中国电信",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/10000/10000.cookie.js",
+        "pattern": "^https:\\/\\/wapside.189.cn:9001\\/api\\/home\\/homeInfo",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "懂球帝",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/dongqiudi/dongqiudi.cookie.js",
+        "pattern": "^https:\\/\\/api\\.dongqiudi\\.com\\/v2\\/user\\/is_login",
+        "phase": "request"
+      },
+      {
+        "name": "网易严选",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/yanxuan/yanxuan.cookie.js",
+        "pattern": "^https:\\/\\/m\\.you\\.163\\.com\\/xhr\\/points\\/index\\.json",
+        "phase": "request"
+      },
+      {
+        "name": "APK.TW",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/apktw/apktw.cookie.js",
+        "pattern": "^https:\\/\\/apk\\.tw\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "去哪儿",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qunar/qunar.cookie.js",
+        "pattern": "^https:\\/\\/user.qunar.com\\/webapi\\/member\\/signIndexV2.htm",
+        "phase": "request"
+      },
+      {
+        "name": "CSDN",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/csdn/csdn.cookie.js",
+        "pattern": "^https:\\/\\/passport.csdn.net\\/v2\\/api\\/app\\/login\\/checkAndRefreshToken",
+        "phase": "request"
+      },
+      {
+        "name": "CSDN",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/csdn/csdn.cookie.js",
+        "pattern": "^https:\\/\\/gw.csdn.net\\/mini-app\\/v2\\/lucky_draw\\/login\\/sign_in\\?",
+        "phase": "request"
+      },
+      {
+        "name": "芒果tv",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/mgtv/mgtv.cookie.js",
+        "pattern": "^https:\\/\\/credits.bz.mgtv.com\\/user\\/creditsTake",
+        "phase": "request"
+      },
+      {
+        "name": "加油广东",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/gdoil/gdoil.cookie.js",
+        "pattern": "^https:\\/\\/m.gdoil.cn\\/webapi\\/usersign\\/addusersign",
+        "phase": "request"
+      },
+      {
+        "name": "猫咪音乐",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/maomicd/maomicd.cookie.js",
+        "pattern": "https:\\/\\/www.maomicd.com\\/plugin.php\\?(?:[^#?&]+&)*id=k_misign:sign&operation=qiandao",
+        "phase": "request"
+      },
+      {
+        "name": "10086",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/10086/10086.cookie.js",
+        "pattern": "^http:\\/\\/wx.10086.cn\\/website\\/taskCenter\\/index\\?",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "10086",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/10086/10086.cookie.js",
+        "pattern": "^http:\\/\\/wx.10086.cn\\/website\\/taskCenter\\/sign\\?",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "中国联通",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/10010/10010.cookie.js",
+        "pattern": "^https?:\\/\\/act.10010.com\\/SigninApp\\/signin\\/querySigninActivity.htm",
+        "phase": "request"
+      },
+      {
+        "name": "中国联通",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/10010/10010.cookie.js",
+        "pattern": "^https?:\\/\\/act.10010.com\\/SigninApp(.*?)\\/signin\\/daySign",
+        "phase": "request"
+      },
+      {
+        "name": "中国联通",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/10010/10010.cookie.js",
+        "pattern": "^https?:\\/\\/m.client.10010.com\\/dailylottery\\/static\\/(textdl\\/userLogin|active\\/findActivityInfo)",
+        "phase": "request"
+      },
+      {
+        "name": "美团外卖",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wmmeituan/wmmeituan.cookie.js",
+        "pattern": "^https:\\/\\/promotion.waimai.meituan.com\\/playcenter\\/signIn\\/entry",
+        "phase": "request"
+      },
+      {
+        "name": "美团外卖",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wmmeituan/wmmeituan.cookie.js",
+        "pattern": "^https:\\/\\/promotion.waimai.meituan.com\\/playcenter\\/signIn\\/doaction",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "网易新闻",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/neteasenews/neteasenews.cookie.js",
+        "pattern": "^https:\\/\\/(.*?)c\\.m\\.163\\.com\\/uc\\/api\\/sign\\/v3\\/commit",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "美团",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/meituan/meituan.cookie.js",
+        "pattern": "^https:\\/\\/i.meituan.com\\/evolve\\/signin\\/signpost\\/",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "时光相册",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/everphoto/everphoto.cookie.js",
+        "pattern": "^https:\\/\\/api.everphoto.cn\\/users\\/self\\/checkin\\/v2",
+        "phase": "request"
+      },
+      {
+        "name": "百词斩",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/bcz/bcz.cookie.js",
+        "pattern": "^https://group\\.baicizhan\\.com/group/rewards?",
+        "phase": "request"
+      },
+      {
+        "name": "叮咚买菜",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/mcdd/mcdd.cookie.js",
+        "pattern": "^https:\\/\\/maicai.api.ddxq.mobi\\/point\\/home",
+        "phase": "request"
+      },
+      {
+        "name": "分期乐",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/fenqile/fenqile.cookie.js",
+        "pattern": "^https://pm\\.m\\.fenqile\\.com/route0014/star/sign/sign.json",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "分期乐",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/fenqile/fenqile.cookie.js",
+        "pattern": "^https:\\/\\/pm\\.m\\.fenqile\\.com/route0014\\/app\\/tab\\/privilege\\/convertTaskReward.json",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "樊登读书",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/fandeng/fandeng.cookie.js",
+        "pattern": "^https://api\\.dushu\\.io/CheckIn",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "全民K歌",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qmkg/qmkg.cookie.js",
+        "pattern": "^https://node\\.kg\\.qq\\.com/webapp/proxy?",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "蔚来",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/nio/nio.cookie.js",
+        "pattern": "^https:\\/\\/app\\.nio\\.com\\/api\\/1\\/app\\/daily_checkin",
+        "phase": "request"
+      },
+      {
+        "name": "合创",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/hycan/hycan.cookie.js",
+        "pattern": "^https:\\/\\/wxprdapplet\\.gac-nio\\.com\\/community\\/userSignIn\\/simpleAuth\\/front\\/.*\\/sign$",
+        "phase": "request"
+      },
+      {
+        "name": "海底捞",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/haidilao/hdl.js",
+        "pattern": "^https:\\/\\/activity-1\\.m\\.duiba\\.com\\.cn\\/signactivity\\/doSign$",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "网易考拉",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wykl/wykl.cookie.js",
+        "pattern": "^https:\\/\\/m-bean\\.kaola\\.com/m/point/sign\\.html",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "WPS",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wps/wps.cookie.js",
+        "pattern": "^https:\\/\\/zt.wps.cn\\/2018\\/docer_check_in\\/api\\/act_list",
+        "phase": "request"
+      },
+      {
+        "name": "七猫小说",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qimao/qmnovel.js",
+        "pattern": "^https:\\/\\/xiaoshuo\\.qm989\\.com",
+        "phase": "request"
+      },
+      {
+        "name": "苏宁易购",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/suning/suning.cookie.js",
+        "pattern": "^https:\\/\\/passport.suning.com\\/ids\\/login$",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "苏宁易购",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/suning/suning.cookie.js",
+        "pattern": "^https:\\/\\/luckman.suning.com\\/luck-web\\/sign\\/api\\/clock_sign.do",
+        "phase": "request"
+      },
+      {
+        "name": "苏宁易购",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/suning/suning.cookie.js",
+        "pattern": "^https:\\/\\/sign.suning.com\\/sign-web\\/m\\/promotion\\/sign\\/doSign.do",
+        "phase": "request"
+      },
+      {
+        "name": "苏宁易购",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/suning/suning.cookie.js",
+        "pattern": "^https:\\/\\/gameapi.suning.com\\/sngame-web\\/(api\\/signin\\/private\\/customerSignOperation.do|gateway\\/api\\/queryPrize.do)",
+        "phase": "request"
+      },
+      {
+        "name": "Zaker",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/zaker/zaker.js",
+        "pattern": "^https:\\/\\/iphone\\.myzaker\\.com\\/zaker\\/sign_in\\/\\/api\\/sign_in\\.php",
+        "phase": "request"
+      },
+      {
+        "name": "不背单词",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/bubei/bubei.js",
+        "pattern": "^https:\\/\\/sapi\\.beingfine\\.cn\\/v3\\/bb\\/reward\\/by-sign-in",
+        "phase": "request"
+      },
+      {
+        "name": "豆瓣时间",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/dbsj/dbsj.cookie.js",
+        "pattern": "^https:\\/\\/frodo\\.douban\\.com\\/api\\/v2\\/niffler\\/check_in\\/status",
+        "phase": "request"
+      },
+      {
+        "name": "哈啰出行",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/hellobike/hellobike.js",
+        "pattern": "^https:\\/\\/gameapi\\.hellobike\\.com\\/api",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "掌上飞车",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/zsfc/zsfc.js",
+        "pattern": "^https:\\/\\/mwegame\\.qq\\.com\\/ams\\/sign\\/doSign\\/month",
+        "phase": "request"
+      },
+      {
+        "name": "趣头条",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qtt/qtt.cookie.js",
+        "pattern": "^https:\\/\\/api\\.1sapp\\.com\\/sign\\/info?",
+        "phase": "request"
+      },
+      {
+        "name": "趣头条",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qtt/qtt.cookie.js",
+        "pattern": "^https:\\/\\/api\\.1sapp\\.com\\/content\\/readV2?",
+        "phase": "request"
+      },
+      {
+        "name": "趣头条",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qtt/qtt.cookie.js",
+        "pattern": "^https:\\/\\/api\\.1sapp\\.com\\/x\\/feed\\/getReward?",
+        "phase": "request"
+      },
+      {
+        "name": "米读",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/midu/midu.cookie.js",
+        "pattern": "^https:\\/\\/apiwz\\.midukanshu\\.com",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "多看",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/duokan/duokan.cookie.js",
+        "pattern": "^https:\\/\\/www\\.duokan\\.com\\/checkin\\/v0\\/status",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "有道云笔记",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/noteyoudao/noteyoudao.cookie.js",
+        "pattern": "^https:\\/\\/note.youdao.com\\/yws\\/mapi\\/user\\?(?:[^#?&]+&)*method=checkin",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "中国移动-查话费",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/10086/10086.fee.cookie.js",
+        "pattern": "^https:\\/\\/clientaccess.10086.cn\\/biz-orange\\/LN\\/uamrandcodelogin\\/autoLogin",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "中国移动-查话费",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/10086/10086.fee.cookie.js",
+        "pattern": "^https:\\/\\/clientaccess.10086.cn\\/biz-orange\\/BN\\/realFeeQuery\\/getRealFee",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "万达电影",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wanda/wanda.cookie.js",
+        "pattern": "^https:\\/\\/user-api-prd-mx\\.wandafilm\\.com",
+        "phase": "request"
+      },
+      {
+        "name": "百果园",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/pagoda/pagoda.cookie.js",
+        "pattern": "^https:\\/\\/wx-mini.pagoda.com.cn\\/api\\/v1\\/wxmini\\/signIn\\/customer",
+        "phase": "request"
+      },
+      {
+        "name": "IT之家",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/ithome/ithome.cookie.js",
+        "pattern": "^https:\\/\\/my\\.ruanmei\\.com\\/api\\/usersign\\/getsigninfo?",
+        "phase": "request"
+      },
+      {
+        "name": "南方周末",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/nfzm/nfzm.cookie.js",
+        "pattern": "^http:\\/\\/api\\.infzm\\.com\\/mobile\\/pumpkin_task\\/complete?",
+        "phase": "request"
+      },
+      {
+        "name": "智行火车票",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/zxhc/zxhc.cookie.js",
+        "pattern": "^https:\\/\\/m\\.ctrip\\.com/restapi/soa2/14593/json/attendanceDay?",
+        "phase": "request"
+      },
+      {
+        "name": "获取京东Cookie",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js",
+        "pattern": "^https:\\/\\/(api\\.m|me-api|ms\\.jr)\\.jd\\.com\\/(client\\.action\\?(?:[^#?&]+&)*functionId=signBean|user_new\\/info\\/GetJDUserInfoUnion\\?|gw\\/generic\\/hy\\/h5\\/m\\/appSign\\?)",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "爱奇艺",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/iQIYI-DailyBonus/iQIYI.js",
+        "pattern": "^https?:\\/\\/iface(\\d)?\\.iqiyi\\.com\\/",
+        "phase": "request"
+      },
+      {
+        "name": "吾爱破解",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/52pojie-DailyBonus/52pojie.js",
+        "pattern": "https:\\/\\/www\\.52pojie\\.cn\\/home\\.php\\?",
+        "phase": "request"
+      },
+      {
+        "name": "哔哩哔哩漫画",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bilibili-DailyBonus/Manga.js",
+        "pattern": "^https:\\/\\/passport\\.biligame\\.com\\/api\\/login\\/sso.+?version%22%3A%22(3|4|5)",
+        "phase": "request"
+      },
+      {
+        "name": "百度贴吧(客户端)",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js",
+        "pattern": "https?:\\/\\/(c\\.tieba\\.baidu\\.com|180\\.97\\.\\d+\\.\\d+)\\/c\\/s\\/login",
+        "phase": "request"
+      },
+      {
+        "name": "快看漫画",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/KuaiKan-DailyBonus/KKMH.js",
+        "pattern": "^https:\\/\\/api\\.kkmh\\.com\\/v\\d\\/passport\\/user",
+        "phase": "request"
+      },
+      {
+        "name": "京东到家",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/jddj.js",
+        "pattern": "https:\\/\\/daojia\\.jd\\.com\\/client\\?(?:[^#?&]+&)*_jdrandom=\\d{13}&functionId=%2Fsignin",
+        "phase": "request"
+      },
+      {
+        "name": "电视家",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/dianshijia.js",
+        "pattern": "http:\\/\\/api\\.gaoqingdianshi\\.com\\/api\\/v\\d\\/sign\\/signin",
+        "phase": "request"
+      },
+      {
+        "name": "电视家",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/dianshijia.js",
+        "pattern": "http:\\/\\/api\\.gaoqingdianshi\\.com\\/api\\/v2\\/cash\\/withdrawal",
+        "phase": "request"
+      },
+      {
+        "name": "快手极速版",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/kuaishou.js",
+        "pattern": "https:\\/\\/nebula\\.kuaishou\\.com\\/rest\\/n\\/nebula\\/activity\\/earn\\/overview",
+        "phase": "request"
+      },
+      {
+        "name": "中国电信套餐",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/telecomInfinity.js",
+        "pattern": "^https?:\\/\\/e\\.189\\.cn\\/store\\/user\\/package_detail\\.do",
+        "phase": "request"
+      },
+      {
+        "name": "微博",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/weibo.js",
+        "pattern": "https:\\/\\/api\\.weibo\\.cn\\/\\d\\/video\\/machine\\?(?:[^#?&]+&)*gsid",
+        "phase": "request"
+      },
+      {
+        "name": "微博",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/weibo.js",
+        "pattern": "https:\\/\\/pay\\.sc\\.weibo\\.com\\/aj\\/mobile\\/home\\/welfare\\/signin\\/do\\?",
+        "phase": "request"
+      },
+      {
+        "name": "腾讯新闻",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/txnews.js",
+        "pattern": "https:\\/\\/api\\.inews\\.qq\\.com\\/event\\/v1\\/user\\/event\\/report\\?",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "新浪新闻",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/sinanews.js",
+        "pattern": "https:\\/\\/newsapi\\.sina\\.cn\\/\\?(?:[^#?&]+&)*resource=hbpage&newsId=HB-1-sina_gold_center",
+        "phase": "request"
+      },
+      {
+        "name": "新浪新闻",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/sinanews.js",
+        "pattern": "https:\\/\\/newsapi\\.sina\\.cn\\/\\?(?:[^#?&]+&)*resource=userpoint\\/signIn",
+        "phase": "request"
+      },
+      {
+        "name": "中青看点极速版",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/youth.js",
+        "pattern": "https:\\/\\/ios\\.baertt\\.com\\/v5\\/article\\/complete",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "中青看点极速版",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/youth.js",
+        "pattern": "https:\\/\\/\\w+\\.youth\\.cn\\/TaskCenter\\/(sign|getSign)",
+        "phase": "request"
+      },
+      {
+        "name": "中青看点极速版",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/youth.js",
+        "pattern": "https:\\/\\/ios\\.baertt\\.com\\/v5\\/article\\/red_packet",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "中青看点极速版",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/youth.js",
+        "pattern": "https:\\/\\/ios\\.baertt\\.com\\/v5\\/user\\/app_stay\\.json",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "数码之家",
+        "script_path": "https://raw.githubusercontent.com/Sunert/Scripts/master/Task/mydigit.js",
+        "pattern": "id=k_misign:sign&operation=qiandao&format=text",
+        "phase": "request"
+      },
+      {
+        "name": "Funboat获取签到Cookie",
+        "script_path": "https://raw.githubusercontent.com/evilbutcher/Quantumult_X/master/check_in/funboat/funboat.js",
+        "pattern": "https:\\/\\/h5\\.youzan\\.com\\/wscump\\/checkin\\/checkin,",
+        "phase": "request"
+      },
+      {
+        "name": "Funboat获取积分Cookie",
+        "script_path": "https://raw.githubusercontent.com/evilbutcher/Quantumult_X/master/check_in/funboat/funboat.js",
+        "pattern": "https:\\/\\/h5\\.youzan\\.com\\/wscuser\\/membercenter\\/stats,",
+        "phase": "request"
+      },
+      {
+        "name": "GLaDOS获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/evilbutcher/Quantumult_X/master/check_in/glados/glados.js",
+        "pattern": "https:\\/\\/glados\\.rocks\\/api\\/user\\/status,",
+        "phase": "request"
+      },
+      {
+        "name": "微博超话获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/evilbutcher/Quantumult_X/master/check_in/weibo/weibotalk.cookie.js",
+        "pattern": "^https?://m?api\\.weibo\\.c(n|om)\\/2\\/(cardlist|page\\/button|page)",
+        "phase": "request"
+      },
+      {
+        "name": "音乐line打卡",
+        "script_path": "https://raw.githubusercontent.com/ziye12/JavaScript/master/yydkziye.js",
+        "pattern": "^https:\\/\\/www\\.baimaa\\.com\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "早起打卡",
+        "script_path": "https://raw.githubusercontent.com/ziye12/JavaScript/master/zqdkziye.js",
+        "pattern": "^https:\\/\\/ph0001\\.hezyq\\.com\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/DiDi/DiDi_new.js",
+        "pattern": "^https:\\/\\/as\\.xiaojukeji\\.com\\/ep\\/as\\/toggles\\?",
+        "phase": "request"
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/DiDi/DiDi_new.js",
+        "pattern": "^https:\\/\\/common\\.diditaxi\\.com\\.cn\\/webapp\\/config\\/sidebar\\?",
+        "phase": "request"
+      },
+      {
+        "name": "115",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/115/115.js",
+        "pattern": "^https?:\\/\\/proapi\\.115\\.com\\/ios\\/user\\/takespc\\?",
+        "phase": "request"
+      },
+      {
+        "name": "奈雪cookie",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Naixue/Naixue.js",
+        "pattern": "^https:\\/\\/webapi\\.qmai\\.cn\\/web\\/cy\\/v\\d\\/store\\/template-scene",
+        "phase": "request"
+      },
+      {
+        "name": "掌门好老师",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/ZMTeacher/ZMTeacher.js",
+        "pattern": "^https:\\/\\/teacherapi\\.zmlearn\\.com\\/v1\\/teacherApp\\/app\\/points\\/sign",
+        "phase": "request"
+      },
+      {
+        "name": "便利蜂",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Blibee/Blibee.js",
+        "pattern": "^https:\\/\\/h5\\.bianlifeng\\.com\\/meepo\\/taskCenter\\/home\\/v\\d",
+        "phase": "request"
+      },
+      {
+        "name": "欧可林cookie",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Oclean/Oclean.js",
+        "pattern": "^https:\\/\\/mall\\.oclean\\.com\\/API\\/VshopProcess\\.ashx$",
+        "phase": "request"
+      },
+      {
+        "name": "欧可林商城cookie",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Oclean/Oclean_mini.js",
+        "pattern": "^https:\\/\\/mall\\.oclean\\.com\\/API\\/VshopProcess\\.ashx\\?(?:[^#?&]+&)*action=TaskHome&clientType=5&client=5&openId=",
+        "phase": "request"
+      },
+      {
+        "name": "微博通知",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Weibo/Weibo.js",
+        "pattern": "^https:\\/\\/m\\.weibo\\.cn\\/feed\\/",
+        "phase": "request"
+      },
+      {
+        "name": "小黑盒",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/heybox/heybox.js",
+        "pattern": "^https:\\/\\/api\\.xiaoheihe\\.cn\\/account\\/home_v\\d\\/\\?",
+        "phase": "request"
+      },
+      {
+        "name": "豆瓣电影日历",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/MovieCalendar/MovieCalendar.js",
+        "pattern": "^https:\\/\\/frodo\\.douban\\.com\\/api\\/v\\d\\/calendar\\/today",
+        "phase": "request"
+      },
+      {
+        "name": "航旅纵横",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/umetrip/umetrip.js",
+        "pattern": "^https:\\/\\/cloud\\.umetrip\\.com\\/gateway\\/api\\/web\\/rest\\/polite\\/app\\/sign\\/signpageinitdata",
+        "phase": "request"
+      },
+      {
+        "name": "Haidilao",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Haidilao/Haidilao.js",
+        "pattern": "^https:\\/\\/superapp\\.kiwa-tech\\.com\\/app\\/coupon\\/customerLevelShow",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "Haidilao",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Haidilao/Haidilao.js",
+        "pattern": "^https:\\/\\/activity-1\\.m\\.duiba\\.com\\.cn\\/signactivity\\/getSignInfo",
+        "phase": "request"
+      },
+      {
+        "name": "彩云天气",
+        "script_path": "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Tasks/caiyun.js",
+        "pattern": "https://weather-data.apple.com",
+        "phase": "request"
+      },
+      {
+        "name": "无忧行",
+        "script_path": "https://ooxx.be/js/jegotrip.js",
+        "pattern": "https?:\\/\\/app.*\\.jegotrip\\.com\\.cn\\/.*getUser\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "无忧行",
+        "script_path": "https://ooxx.be/js/jegotrip.js",
+        "pattern": "https?:\\/\\/task\\.jegotrip\\.com\\.cn\\:8080\\/app\\/tasks\\?(?:[^#?&]+&)*userid",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "优麦医生",
+        "script_path": "https://ooxx.be/js/umer.js",
+        "pattern": "https?:\\/\\/api\\.umer\\.com\\.cn\\/.*getCurrentUmerSign",
+        "phase": "request"
+      },
+      {
+        "name": "网易游戏会员",
+        "script_path": "https://raw.githubusercontent.com/id77/QuantumultX/master/task/163GameVip.cookie.js",
+        "pattern": "^https:\\/\\/huiyuan\\.163\\.com\\/jf\\-mall\\-api\\/api\\/sign_up\\/(lucky|normal)",
+        "phase": "request"
+      },
+      {
+        "name": "geekhub",
+        "script_path": "https://raw.githubusercontent.com/id77/QuantumultX/master/task/geekhub.cookie.js",
+        "pattern": "^https:\\/\\/geekhub\\.com\\/checkins\\/start",
+        "phase": "request"
+      },
+      {
+        "name": "太好购",
+        "script_path": "https://raw.githubusercontent.com/id77/QuantumultX/master/task/thg.cookie.js",
+        "pattern": "^https:\\/\\/cxdng\\.cpic\\.com\\.cn\\/taieshop\\/api\\/CustomerFansInfo\\/GetFansInfo",
+        "phase": "request"
+      },
+      {
+        "name": "小木虫论坛cookie",
+        "script_path": "https://raw.githubusercontent.com/toulanboy/scripts/master/muchong/muchong.js",
+        "pattern": "^https?:\\/\\/mapi.xmcimg.com\\/bbs\\/memcp.php\\?(?:[^#?&]+&)*action",
+        "phase": "request"
+      },
+      {
+        "name": "京东价格提醒cookie获取",
+        "script_path": "https://raw.githubusercontent.com/toulanboy/scripts/master/jd_price_detect/jd_price_detect.js",
+        "pattern": "https:\\/\\/apapia-history\\.manmanbuy\\.com\\/ChromeWidgetServices\\/WidgetServices\\.ashx",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "微博超话cookie",
+        "script_path": "https://raw.githubusercontent.com/toulanboy/scripts/master/weibo/weibotalk.cookie.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/(cardlist|page\\/button)",
+        "phase": "request"
+      },
+      {
+        "name": "qq会员成长值cookie",
+        "script_path": "https://raw.githubusercontent.com/lowking/Scripts/master/QQVip/qqVipCheckIn.js",
+        "pattern": "^https:\\/\\/proxy.vac.qq.com\\/cgi-bin\\/srfentry.fcgi",
+        "phase": "request"
+      },
+      {
+        "name": "哔哩哔哩番剧监控cookie",
+        "script_path": "https://raw.githubusercontent.com/lowking/Scripts/master/bilibili/bangumiMonitor.js",
+        "pattern": "https?:\\/\\/app.bilibili.com\\/x\\/v2\\/space\\/bangumi",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "斗鱼鱼吧获取cookie",
+        "script_path": "https://raw.githubusercontent.com/lowking/Scripts/master/douyu/yubaSign.js",
+        "pattern": "^https://yuba.douyu.com/wbapi/web/group/myFollow",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "QQ萌宠cookie",
+        "script_path": "https://raw.githubusercontent.com/lowking/Scripts/master/QQPet/lkQQPet.js",
+        "pattern": "https:\\/\\/qqpet.jwetech.com\\/api\\/authorizations",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "宠汪汪助力更新Token",
+        "script_path": "https://raw.githubusercontent.com/lxk0301/jd_scripts/master/jd_joy_run.js",
+        "pattern": "^https:\\/\\/draw\\.jdfcloud\\.com(\\/mirror)?\\/\\/api\\/user\\/addUser\\?(?:[^#?&]+&)*code=\\w+&",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "宠汪汪助力获取Token",
+        "script_path": "https://raw.githubusercontent.com/lxk0301/jd_scripts/master/jd_joy_run.js",
+        "pattern": "^https:\\/\\/draw\\.jdfcloud\\.com(\\/mirror)?\\/\\/api\\/user\\/user\\/detail\\?(?:[^#?&]+&)*openId=\\w+&",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "聚宝盆投狗粮辅助",
+        "script_path": "https://raw.githubusercontent.com/lxk0301/jd_scripts/master/jd_petTreasureBox.js",
+        "pattern": "^https:\\/\\/jdjoy\\.jd\\.com\\/pet\\/getPetTreasureBox|^https:\\/\\/draw\\.jdfcloud\\.com\\/\\/pet\\/getPetTreasureBox",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "喜马拉雅极速版Cookie",
+        "script_path": "https://raw.githubusercontent.com/lxk0301/jd_scripts/master/backUp/xmly_speed_ccokie.js",
+        "pattern": "https:\\/\\/m\\.ximalaya\\.com\\/speed\\/task-center\\/account\\/coin",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "小米有品",
+        "script_path": "https://raw.githubusercontent.com/dompling/Script/master/xiaomiyp/xiaomiyp.cookie.js",
+        "pattern": "^https:\\/\\/m\\.xiaomiyoupin\\.com\\/api\\/auth\\/login\\/isloggedin",
+        "phase": "request"
+      },
+      {
+        "name": "CU 云加速",
+        "script_path": "https://raw.githubusercontent.com/dompling/Script/master/cuuc/cuuc.cookie.js",
+        "pattern": "^https:\\/\\/www\\.cuuc\\.club\\/user\\/checkin",
+        "phase": "request"
+      },
+      {
+        "name": "yamatou",
+        "script_path": "https://raw.githubusercontent.com/dompling/Script/master/ymatou/ymatou.cookie.js",
+        "pattern": "^https:\\/\\/app\\.ymatou\\.com\\/api\\/trading\\/scartprodnum",
+        "phase": "response"
+      },
+      {
+        "name": "ZXTrains",
+        "script_path": "https://raw.githubusercontent.com/dompling/Script/master/ZXTrians/update.trians.js",
+        "pattern": "^https:\\/\\/m.ctrip.com\\/restapi\\/soa2\\/17644\\/json\\/getWaitTravelOrders*",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "JD_extra_cookie",
+        "script_path": "https://raw.githubusercontent.com/dompling/Script/master/jd/JD_extra_cookie.js",
+        "pattern": "https:\\/\\/wq\\.jd\\.com\\/user_new\\/info\\/GetJDUserInfoUnion",
+        "phase": "request"
+      },
+      {
+        "name": "柚子快报",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/yzkbSign.js",
+        "pattern": "^http?:\\/\\/hongbao\\.youzikuaibao\\.com\\/youzi\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "京东读书签到",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/jddsSign.js",
+        "pattern": "^https:\\/\\/jdread-api\\.jd\\.com\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "知音漫客",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/zymkSign.js",
+        "pattern": "^https:\\/\\/getconfig-globalapi\\.zymk\\.cn\\/app_api\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "海德汇一城",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/hdhycSign.js",
+        "pattern": "^https:\\/\\/wox2019\\.woxshare\\.com\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "民盈国贸城",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/mygmcSign.js",
+        "pattern": "^https:\\/\\/appsmall\\.rtmap\\.com\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "趣客有礼小程序",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/qkylck.js",
+        "pattern": "^https:\\/\\/choujiang-server\\.deering\\.cn\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "微商星球",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/wsxqSign.js",
+        "pattern": "^https:\\/\\/api\\.momosyb\\.com\\/(v6|v1)\\/(fans|user)\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "追书畅读版",
+        "script_path": "https://raw.githubusercontent.com/XidNDD/2020scripts/master/zscdbSign.js",
+        "pattern": "^https:\\/\\/.+zhuishushenqi\\.com\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "梨涡签到领现金Cookie",
+        "script_path": "https://raw.githubusercontent.com/iisams/Scripts/master/liwo/7dayscookie.js",
+        "pattern": "https:\\/\\/api\\.m\\.jd\\.com\\/api\\/v1\\/sign\\/doSign",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "iklear_cookie",
+        "script_path": "https://raw.githubusercontent.com/LJJJia/script/master/iklear/iklear_cookie.js",
+        "pattern": "^https:\\/\\/shop42867343\\.youzan\\.com\\/wscump\\/checkin\\/checkin\\.json",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "微博超话",
+        "script_path": "https://raw.githubusercontent.com/NavePnow/Profiles/master/Scripts/weibo/get_cookie_surge.js",
+        "pattern": "https:\\/\\/weibo\\.com\\/p\\/aj\\/general\\/button\\?(?:[^#?&]+&)*ajwvr=6&api=http:\\/\\/i\\.huati\\.weibo\\.com\\/aj\\/super\\/checkin",
+        "phase": "request"
+      },
+      {
+        "name": "elem",
+        "script_path": "https://raw.githubusercontent.com/songyangzz/QuantumultX/master/elem/elemGetCookies.js",
+        "pattern": "^https:\\/\\/h5\\.ele\\.me\\/restapi\\/eus\\/v\\d\\/current_user$",
+        "phase": "request"
+      },
+      {
+        "name": "中青body(用此脚本需关闭其他四条中青）",
+        "script_path": "https://raw.githubusercontent.com/songyangzz/QuantumultX/master/zqgetbody.js",
+        "pattern": "https://ios.baertt.com/v5/article/complete.json",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "斗鱼鱼吧",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/yubaSign.js",
+        "pattern": "https://yuba.douyu.com/wbapi/web/group/myFollow",
+        "phase": "request"
+      },
+      {
+        "name": "趣走签到",
+        "script_path": "https://raw.githubusercontent.com/wangdelu2020/hongliyu/master/quwalk2.2.js",
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/mobile01\\.91quzou\\.com\\/rebate\\/qz\\/task\\/homeTaskView\\.do",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "惠头条cookie",
+        "script_path": "https://raw.githubusercontent.com/wangdelu2020/hongliyu/master/htt_task_4.js",
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/api\\.cashtoutiao\\.com",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "趣看天下cookie",
+        "script_path": "https://raw.githubusercontent.com/wangdelu2020/hongliyu/master/qktx_task3.js",
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/(appv8\\.qukantianxia|appv7\\.qukantx)\\.com",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "特仑苏cookie",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/tls_task.js",
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/xwsh\\.javamall\\.cn",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "联通流量话费提醒",
+        "script_path": "https://raw.githubusercontent.com/wangdelu2020/hongliyu/master/liantongnotice.js",
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/m.client\\.10010\\.com\\/mobileService\\/home\\/queryUserInfoSeven\\.htm?",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "新浪微博超话签到",
+        "script_path": "https://raw.githubusercontent.com/wangdelu2020/hongliyu/master/newsinachaohua.js",
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/m\\.weibo\\.cn\\/api\\/config",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "叮咚农场cookie",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/dingdong/index.js",
+        "pattern": "^https:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/user\\/checkLogin",
+        "phase": "request"
+      },
+      {
+        "name": "go 语言中文网",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/studygolang/index.js",
+        "pattern": "https:\\/\\/studygolang\\.com\\/account\\/edit",
+        "phase": "request"
+      },
+      {
+        "name": "携程旅行",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/ctrip/index.js",
+        "pattern": "https:\\/\\/m\\.ctrip\\.com\\/restapi\\/soa2\\/14946\\/json\\/userBaseInfo",
+        "phase": "request"
+      },
+      {
+        "name": "lxhealth",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/lxhealth/index.js",
+        "pattern": "^https:\\/\\/sports\\.lifesense\\.com\\/sport_service\\/sport\\/sport\\/uploadMobileStepV2",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "今日头条极速版-任务",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/jrtt/index.js",
+        "pattern": "^https:\\/\\/is\\.snssdk\\.com\\/score_task\\/v1\\/task\\/(sign_in|get_read_bonus)",
+        "phase": "request"
+      },
+      {
+        "name": "今日头条极速版-游戏",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/jrtt/index.js",
+        "pattern": "^https:\\/\\/i\\.snssdk\\.com\\/ttgame\\/game_farm\\/home_info",
+        "phase": "request"
+      },
+      {
+        "name": "360扫地机",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/360.js",
+        "pattern": "^https://app.jf.360.cn/signin/index/index",
+        "phase": "request"
+      },
+      {
+        "name": "微信喜马拉雅",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/xmly_wc.js",
+        "pattern": "https://m.ximalaya.com/wechat/",
+        "phase": "request"
+      },
+      {
+        "name": "楼兰小说论坛",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/loulancheck.js",
+        "pattern": "^https:\\/\\/www\\.lltxt\\.com/hack\\.php\\?(?:[^#?&]+&)*H_name=qiandao&action=qiandao",
+        "phase": "request"
+      },
+      {
+        "name": "招行信用卡公众号",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/cmbchina.js",
+        "pattern": "https://weclub\\.ccc\\.cmbchina.com/SCRMCustomActivityFront/checkin/request/get-home-data\\.json\\?(?:[^#?&]+&)*activityCode=checkin",
+        "phase": "request"
+      },
+      {
+        "name": "时代天使",
+        "script_path": "https://raw.githubusercontent.com/chouchoui/QuanX/master/Scripts/angelalign/angelalign.cookie.js",
+        "pattern": "^https:\\/\\/exp.angelalign.com\\/api\\/v1\\/mini_program\\/get_plan_list",
+        "phase": "request"
+      },
+      {
+        "name": "nga刮墙",
+        "script_path": "https://raw.githubusercontent.com/chouchoui/QuanX/master/Scripts/nga/nga.cookie.js",
+        "pattern": "^https:\\/\\/ngabbs.com\\/nuke.php\\??",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "携程旅行",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/ctrip/ctrip_cookie.js",
+        "pattern": "https:\\/\\/m\\.ctrip\\.com\\/restapi\\/soa2\\/14946\\/json\\/userBaseInfo",
+        "phase": "request"
+      },
+      {
+        "name": "京东成长分",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/jdczfcookie.js",
+        "pattern": "^https:\\/\\/ms\\.jr\\.jd\\.com\\/gw\\/generic\\/bt\\/h5\\/m\\/queryUserSignFlow",
+        "phase": "request"
+      },
+      {
+        "name": "工银e生活",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/icbc/icbc_cookie.js",
+        "pattern": "^https:\\/\\/icbc1\\.wlphp\\.com:8444\\/js\\/api\\/index\\/signIn",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "微信小程序-同程艺龙",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/tongc/tongc_cookie.js",
+        "pattern": "^https:\\/\\/wx\\.17u\\.cn\\/wcsign\\/sign\\/GetSignInfo",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "非常准",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/fcz/fcz_cookie.js",
+        "pattern": "^https:\\/\\/activity\\.m\\.duiba\\.com\\.cn\\/signactivity\\/getSignInfo?",
+        "phase": "request"
+      },
+      {
+        "name": "elong",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/elong/elong_draw_cookis.js",
+        "pattern": "^https:\\/\\/m\\.elong\\.com\\/my\\/rafflemileagejson\\/getRaffleMileageTodayCount",
+        "phase": "request"
+      },
+      {
+        "name": "微信小程序-携程",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/ctrip_wx/ct_cookie.js",
+        "pattern": "^https:\\/\\/m\\.ctrip\\.com\\/restapi\\/soa2\\/16575\\/signin",
+        "phase": "request"
+      },
+      {
+        "name": "京东到家",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/jddj/jddj_cookie.js",
+        "pattern": "^https:\\/\\/daojia\\.jd\\.com\\/client?",
+        "phase": "request"
+      },
+      {
+        "name": "京东金额提额",
+        "script_path": "https://raw.githubusercontent.com/barrym-chen/Script/master/tie/tie_cookie.js",
+        "pattern": "^https:\\/\\/ms\\.jr\\.jd\\.com\\/gw\\/generic\\/base\\/h5\\/m\\/recommendGetWay",
+        "phase": "request"
+      },
+      {
+        "name": "途虎养车",
+        "script_path": "https://raw.githubusercontent.com/photonmang/quantumultX/master/tuhu/tuhu.Cookie.js",
+        "pattern": "https://api.tuhu.cn/User/GetUserCurrentAndNextGradeInfo",
+        "phase": "request"
+      },
+      {
+        "name": "天天挖矿",
+        "script_path": "https://raw.githubusercontent.com/yangtingxiao/QuantumultX/master/scripts/ttwk/ttwk.js",
+        "pattern": "^https:\\/\\/operation-api\\.jimistore\\.com\\/*",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "电信金豆换话费",
+        "script_path": "https://raw.githubusercontent.com/elecV2/QuantumultX-Tools/master/dianx/dianx.js",
+        "pattern": "^https:\\/\\/wapside.189.cn:9001\\/api\\/exchange\\/consume",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "京东小窝cookie",
+        "script_path": "https://raw.githubusercontent.com/whyour/hundun/master/quanx/ddxw.cookie.js",
+        "pattern": "^https\\:\\/\\/lkyl\\.dianpusoft\\.cn\\/api\\/user\\-info\\/login",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "云闪付签到",
+        "script_path": "https://gitee.com/passerby-b/javascript/raw/master/unipay.js",
+        "pattern": "https://youhui.95516.com/newsign/public/app/index.html",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "企鹅读书获取 Cookie",
+        "script_path": "https://raw.githubusercontent.com/ziye12/JavaScript/master/Task/qqreads.js",
+        "pattern": "^https?:\\/\\/mqqapi\\.reader\\.qq\\.com\\/log\\/v4\\/mqq\\/track",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "企鹅读书获取时长 Cookie",
+        "script_path": "https://raw.githubusercontent.com/ziye12/JavaScript/master/Task/qqreads.js",
+        "pattern": "^https?:\\/\\/mqqapi\\.reader\\.qq\\.com\\/mqq\\/addReadTimeWithBid\\?",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

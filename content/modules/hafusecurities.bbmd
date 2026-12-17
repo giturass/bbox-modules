@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "哈富证券",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "emisdatacenteraws.hafoo.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/emisdatacenteraws\\.hafoo\\.com\\/ad\\/api\\/v2\\/appMarket",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

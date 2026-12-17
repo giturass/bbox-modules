@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "汇付天下",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mcsp.cloudpnr.com",
+      "saas-ad.cloudpnr.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "汇付天下",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/huifutianxia_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/mcsp\\.cloudpnr\\.com\\/api\\/miniapp\\/popular\\/T_MINIAPP$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "汇付天下",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/huifutianxia_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/saas-ad\\.cloudpnr\\.com\\/huifuad-base-api\\/api\\/tactics\\/ad",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

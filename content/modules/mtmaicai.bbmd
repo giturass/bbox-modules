@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "美团买菜",
+  "description": "美团买菜",
+  "mitm": {
+    "hosts": [
+      "mall.meituan.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "获取CK",
+        "script_path": "https://raw.githubusercontent.com/JoJoJotarou/myScript/master/script/meituan/mall.meituan.cookie.js",
+        "pattern": "^https?:\\/\\/mall\\.meituan\\.com\\/api\\/c\\/mallcoin\\/checkIn\\/queryTaskListInfoV.\\?",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "买菜币",
+        "script_path": "https://raw.githubusercontent.com/JoJoJotarou/myScript/master/script/meituan/mall.meituan.mallcoin.task.js",
+        "script_update_interval": 0,
+        "cron": "0 6,8 * * *"
+      }
+    ]
+  }
+}

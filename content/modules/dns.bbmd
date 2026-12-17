@@ -1,0 +1,18 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "DNS",
+  "description": "Override system DNS settings and add local DNS mapping records.",
+  "dns": {
+    "rules": [
+      {
+        "domain": "mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "mtalk.google.com. 60 IN A 108.177.125.188"
+        ]
+      }
+    ]
+  }
+}

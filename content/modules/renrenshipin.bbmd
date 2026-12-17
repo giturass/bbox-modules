@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "人人视频",
+  "description": "人人视频解锁VIP",
+  "mitm": {
+    "hosts": [
+      "api.hujuvod.com",
+      "api.qwapp.top"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "人人视频",
+        "script_path": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/renrenshipin.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.(hujuvod\\.com|qwapp\\.top)\\/(user\\/personal\\/information|app\\/drama\\/page)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷我音乐",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-kuwomusic-reject",
+        "rules": [
+          {
+            "domain": [
+              "mobilead.kuwo.cn",
+              "rich.kuwo.cn"
+            ],
+            "domain_suffix": [
+              "c.kuwo.cn",
+              "deliver.kuwo.cn",
+              "game.kuwo.cn",
+              "kuwoyy.com",
+              "kwmsg.kuwo.cn",
+              "msclick2.kuwo.cn",
+              "msphoneclick.kuwo.cn",
+              "updatepage.kuwo.cn",
+              "wa.kuwo.cn",
+              "webstat.kuwo.cn",
+              "mobilead.kuwo.cn",
+              "rich.kuwo.cn",
+              "ad.kuwo.cn"
+            ],
+            "domain_keyword": [
+              "rich.kuwo.cn",
+              "mobilead.kuwo.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-kuwomusic-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "audiobookpay.kuwo.cn",
+      "mgxhtj.kuwo.cn",
+      "nmobi.kuwo.cn",
+      "searchrecterm.kuwo.cn",
+      "musicpay.kuwo.cn",
+      "vip1.kuwo.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/audiobookpay\\.kuwo\\.cn\\/a\\.p\\?op=get_advertright_endtime",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "酷我音乐",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(mgxhtj|nmobi|searchrecterm)\\.kuwo\\.cn\\/(mgxh|mobi|recterm)\\.s",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "酷我音乐",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/audiobookpay\\.kuwo\\.cn\\/a\\.p",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "酷我音乐",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/musicpay\\.kuwo\\.cn\\/music\\.pay",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "酷我音乐",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/vip1\\.kuwo\\.cn\\/vip\\/(enc\\/user\\/vip\\?op=ui|v\\d\\/theme\\?op=gd)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "酷我音乐",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/kuwo/kuwo.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/vip1\\.kuwo\\.cn\\/vip\\/v\\d\\/user\\/vip\\?op=ui",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

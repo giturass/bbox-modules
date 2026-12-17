@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "cloud.189.cn Cookie 提取器",
+  "description": "仅在访问 https://h5.cloud.189.cn/main.html#/my 时提取 Cookie，确保登录状态",
+  "mitm": {
+    "hosts": [
+      "h5.cloud.189.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "提取 cloud.189.cn Cookie",
+        "script_path": "https://github.com/androidcn/userscripts/raw/refs/heads/main/cloud189_cookie.js",
+        "pattern": "^https:\\/\\/api\\.cloud\\.189\\.cn\\/open\\/user\\/getUserInfo\\.action",
+        "phase": "request"
+      }
+    ]
+  }
+}

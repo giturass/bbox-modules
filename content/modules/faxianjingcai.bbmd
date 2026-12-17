@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "发现精彩",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "static.95508.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/static\\.95508\\.com\\/mmg\\/images\\/ads\\/.+\\/(.+1125?.+2436|.+%.+%|.+_.+_)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/static\\.95508\\.com\\/mmg\\/ciop\\/sysabbr\\/cmep\\/images\\/(apppopupads|popupads)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "一点资讯",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-yidiannews-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "imagelx.yidianzixun.com",
+              "l.yidianzixun.com",
+              "lx-upload-log.yidianzixun.com",
+              "oppo.yidianzixun.com",
+              "s.yidianzixun.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-yidiannews-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "贴吧部分去广告",
+  "description": "1.开屏页广告 2.帖子看图模式广告去除 3.首页/帖子详情页右下角悬浮广告去除",
+  "mitm": {
+    "hosts": [
+      "tiebac.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "贴吧json",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json2.js",
+        "script_update_interval": 0,
+        "pattern": "^http(s:\\/\\/tiebac|:\\/\\/c\\.tieba)\\.baidu\\.com\\/(c\\/(s\\/sync|f\\/(frs\\/(page|threadlist|generalTabList)|pb\\/(pic)?page|excellent\\/personalized))$|tiebaads\\/commonbatch\\?)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

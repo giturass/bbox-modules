@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国电信@${env}",
+  "description": "中国电信@author=gsonhub @version=${version}",
+  "scripts": {
+    "http": [
+      {
+        "name": "telecom-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/telecom.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/10000\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "telecom-for-cron",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/telecom.js?v=${version}",
+        "timeout_ms": 10000,
+        "cron": "*/5 * * * *"
+      }
+    ]
+  }
+}

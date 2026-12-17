@@ -1,0 +1,45 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: Netflix",
+  "description": "(BETA) Netflix Mod",
+  "mitm": {
+    "hosts": [
+      "www.netflix.com",
+      "*.prod.ftl.netflix.com",
+      "*.prod.cloud.netflix.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "🍟 Netflix Web",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/Netflix.beta.js",
+        "pattern": "^https?:\\/\\/www\\.netflix\\.com\\/(api\\/ftl\\/probe)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍟 Netflix iOS",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/Netflix.beta.js",
+        "pattern": "^https?:\\/\\/(ios|ios-anycast|ios-prefix)\\.prod\\.(ftl|cloud|http1)\\.netflix\\.com\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍟 Netflix Android",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/Netflix.beta.js",
+        "pattern": "^https?:\\/\\/(android|android-anycast|android-prefix)\\.prod\\.(ftl|cloud)\\.netflix\\.com\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🍟 Netflix Chromecast",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/beta/js/Netflix.beta.js",
+        "pattern": "^https?:\\/\\/(cast|cast-uiboot|android-prefix)\\.prod\\.(http1)\\.netflix\\.com\\/",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

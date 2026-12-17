@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "动画疯",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.gamer.com.tw"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.gamer\\.com\\.tw\\/mobile_app\\/anime\\/v\\d\\/anime_get_question\\.php",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "动画疯",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bahamut/BahamutAnimeAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.gamer\\.com\\.tw\\/mobile_app\\/anime\\/v\\d/(token|m3u8).php\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "User-Agent for Edge",
+  "description": "4 Bing with ChatGPT",
+  "mitm": {
+    "hosts": [
+      "*.bing.com",
+      "bing.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "script",
+        "script_path": "https://raw.githubusercontent.com/ppproxy/4surge/main/Scripts/UA4Edge.js",
+        "pattern": "^http(s)?:\\/\\/(?:.*\\.)?bing\\.com",
+        "phase": "request"
+      }
+    ]
+  }
+}

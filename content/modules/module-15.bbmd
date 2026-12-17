@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "麦当劳去广告",
+  "description": "移除开屏广告，弹窗广告和首页热门活动",
+  "mitm": {
+    "hosts": [
+      "api.mcd.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.mcd\\.cn\\/bff\\/portal\\/home\\/splash",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.mcd\\.cn\\/bff\\/portal\\/richpop",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.mcd\\.cn\\/bff\\/portal\\/home\\/hotActivity",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

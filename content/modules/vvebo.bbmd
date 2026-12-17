@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " VVebo",
+  "description": "修复 VVebo 用户主页时间线显示和粉丝列表",
+  "mitm": {
+    "hosts": [
+      "api.weibo.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "fix-vvebo-user-timeline",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/remind\\/unread_count\\?",
+        "phase": "request"
+      },
+      {
+        "name": "fix-vvebo-user-timeline2",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/statuses\\/user_timeline\\?",
+        "phase": "request"
+      },
+      {
+        "name": "fix-vvebo-user-timeline3",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/profile\\/statuses\\/tab\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "fix-vvebo-fans",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-fans.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/cardlist\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

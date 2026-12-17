@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小小影视",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-xiaoxiaoyingshi-reject",
+        "rules": [
+          {
+            "domain": [
+              "39d83s.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-xiaoxiaoyingshi-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

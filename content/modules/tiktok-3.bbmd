@@ -1,0 +1,14 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TikTok Unlock",
+  "description": "Remove TikTok's regional restrictions.",
+  "mitm": {
+    "hosts": [
+      "*.tiktokv.com",
+      "*.byteoversea.com",
+      "*.musical.ly",
+      "*.snssdk.com"
+    ]
+  }
+}

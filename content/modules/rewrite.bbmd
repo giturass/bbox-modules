@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "重定向",
+  "description": "谷歌搜索重定向",
+  "mitm": {
+    "hosts": [
+      "*.google.com.hk",
+      "*.g.cn",
+      "*.google.cn",
+      "*.google.co.jp"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(www.)?(g|google)\\.cn",
+        "action": "302",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.google\\.co\\.jp",
+        "action": "302",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.google\\.com\\.hk\\/",
+        "action": "302",
+        "replacement": "https://www.google.com/ncr"
+      }
+    ]
+  }
+}

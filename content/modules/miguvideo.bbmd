@@ -1,0 +1,142 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "咪咕视频",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-miguvideo-reject",
+        "rules": [
+          {
+            "domain": [
+              "ggc.cmvideo.cn",
+              "ggv.cmvideo.cn",
+              "ggx.cmvideo.cn",
+              "ggx03.miguvideo.com",
+              "ggic03.miguvideo.com",
+              "ggmk.miguvideo.com",
+              "ggadoffline.miguvideo.com"
+            ],
+            "domain_suffix": [
+              "ad.cmvideo.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-miguvideo-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "ggc.miguvideo.com",
+      "public-deliver9.miguvideo.com",
+      "display*-sc.miguvideo.com",
+      "recommend-dy.miguvideo.com",
+      "app-sc.miguvideo.com",
+      "common-sc.miguvideo.com",
+      "ggx*.miguvideo.com",
+      "ggic*.miguvideo.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/ggc\\.miguvideo\\.com\\/v1\\/iflyad\\/deliverysystem\\/direct\\/",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/public-deliver9\\.miguvideo\\.com\\/deliver\\/site\\/batchMatch\\/mergeSpot\\/miguvideo\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/recommend-dy\\.miguvideo\\.com\\/recommend-dynamic\\/dataSource\\/v1\\/recommend\\/merge",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/app-sc\\.miguvideo\\.com\\/app-management\\/v1\\/staticcache\\/settings\\/miguvideo\\/SHARE_PIC",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/common-sc\\.miguvideo\\.com\\/videoActivity\\/activityList\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ggx.+\\.miguvideo\\.com\\/request\\/sdk.+[^?]*$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ggic\\d+.miguvideo\\.com\\/ad\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "咪咕视频个人中心去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Scripts/miguvideo/miguvideo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/display-sc\\.miguvideo\\.com\\/display\\/v3\\/static\\/PERSONAL_CENTER$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

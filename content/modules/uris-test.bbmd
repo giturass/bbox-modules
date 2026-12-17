@@ -1,0 +1,17 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "URIs",
+  "description": "(test)",
+  "scripts": {
+    "http": [
+      {
+        "name": "URISearch",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/function/URI/URIs.embedded.test.js",
+        "timeout_ms": 5000,
+        "pattern": "^https?:\\/\\/(.*)",
+        "phase": "request"
+      }
+    ]
+  }
+}

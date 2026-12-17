@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度网盘直链@${env}",
+  "description": "百度网盘直链@author=gsonhub @version=${version}",
+  "mitm": {
+    "hosts": [
+      "*.baidupcs.com",
+      "passport.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "baiduwp-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/baiduwp.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/baiduwp\\.log",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "baiduwp-request-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/baiduwp.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/([0-9a-zA-Z-_]+)\\.baidupcs\\.com\\/file",
+        "phase": "request"
+      },
+      {
+        "name": "baiduwp-qrcode-login",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/baiduwp.js?v=${version}",
+        "timeout_ms": 100000,
+        "pattern": "^https?:\\/\\/passport\\.baidu\\.com\\/v2\\/api\\/qrcode",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 1310720
+      }
+    ]
+  }
+}

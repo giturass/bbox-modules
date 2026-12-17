@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "每日精选",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "http:\\/\\/dili.sqcosmos.com\\/jiekou\\/endpage\\/ad",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

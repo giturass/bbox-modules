@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " iRingo: 🗺️ MapKit (Rewrite)",
+  "description": "自定义 Maps app\\n添加国际版功能\\n自定义服务版本",
+  "mitm": {
+    "hosts": [
+      "configuration.ls.apple.com",
+      "gspe35-ssl.ls.apple.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/configuration\\.ls\\.apple\\.com\\/config\\/defaults",
+        "action": "header",
+        "replacement": "https://mapkit.pages.dev/config/defaults"
+      },
+      {
+        "pattern": "^https?:\\/\\/gspe35-ssl\\.ls\\.apple\\.com\\/config\\/announcements",
+        "action": "header",
+        "replacement": "https://mapkit.pages.dev/config/announcements"
+      },
+      {
+        "pattern": "^https?:\\/\\/gspe35-ssl\\.ls\\.apple\\.com\\/geo_manifest\\/dynamic\\/config",
+        "action": "header",
+        "replacement": "https://mapkit.pages.dev/geo_manifest/dynamic/config"
+      }
+    ]
+  }
+}

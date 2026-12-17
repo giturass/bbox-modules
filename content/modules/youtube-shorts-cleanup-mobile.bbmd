@@ -1,0 +1,44 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube Shorts Cleanup (iOS app)",
+  "description": "Intended for the YouTube iOS app only; the desktop web version is a separate module. Removes the Shorts shelf from the home feed and search results. The app asks InnerTube for protobuf rather than JSON, so the filter edits the wire format directly: it locates the section list, drops the sections that are Shorts, and copies every other byte through unchanged. The watch page is not filtered.",
+  "mitm": {
+    "hosts": [
+      "youtubei.googleapis.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(?:browse|search)",
+        "phase": "request",
+        "operation": "replace",
+        "header": "accept-encoding",
+        "value": "identity"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "youtube-mobile-browse-cleanup",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/youtube_shorts_cleanup_mobile.js",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/browse(?:[?#]|$)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "youtube-mobile-search-cleanup",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/youtube_shorts_cleanup_mobile.js",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/search(?:[?#]|$)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "喜马拉雅",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-ximalaya-2-reject",
+        "rules": [
+          {
+            "domain": [
+              "adsehera.ximalaya.com",
+              "adse.wsa.ximalaya.com",
+              "adbehavior.ximalaya.com",
+              "adbehavior.wsa.ximalaya.com"
+            ],
+            "domain_suffix": [
+              "ad.ximalaya.com",
+              "adse.ximalaya.com",
+              "adse-v2.ximalaya.com",
+              "open.ximalaya.com",
+              "upos-app.ximalaya.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-ximalaya-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "gslbali.ximalaya.com",
+      "search.ximalaya.com",
+      "searchwsa.ximalaya.com",
+      "mobile.ximalaya.com",
+      "mobilehera.ximalaya.com",
+      "mobwsa.ximalaya.com",
+      "m.ximalaya.com",
+      "mwsa.ximalaya.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/(search|searchwsa)\\.ximalaya\\.com\\/hub\\/(guideWord|hotWord)V\\d\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/discovery-feed\\/v\\d\\/scene\\/listen\\/refresh\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(m|mwsa)\\.ximalaya\\.com\\/x-web-activity\\/signIn\\/getHomePageSignInInfo\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/subscribe\\/v\\d\\/subscribe\\/tagAlbumList$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/track-feed\\/v\\d\\/chase\\/recommend\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/social-web\\/follow-stream\\/category\\/\\d+$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/mobile-playpage\\/playpage\\/recommendContentV\\d\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/mobile-playpage\\/playpage\\/recommend\\/resource\\/allocation\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/firework-portal\\/v\\d+\\/sync\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/business-sale-promotion-guide-mobile-web\\/popup\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/app-skin-service\\/skin\\/setting\\/info\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(live|livewsa)\\.ximalaya\\.com\\/lamia\\/v1\\/subscribe\\/status$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/subscribe\\/v\\d\\/subscribe\\/recommend\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/mobile-user\\/v\\d\\/purchased\\/recommend\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(m|mwsa)\\.ximalaya\\.com\\/community\\/square\\/v\\d\\/stream\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"data\":{\"cards\":[{\"content\":{},\"type\":\"RECOMMENDS\"}]},\"ret\":0}"
+      }
+    ]
+  }
+}

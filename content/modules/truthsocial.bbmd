@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TruthSocial",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "truthsocial.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/truthsocial\\.com\\/api\\/v\\d\\/truth\\/ads",
+        "action": "reject"
+      }
+    ]
+  }
+}

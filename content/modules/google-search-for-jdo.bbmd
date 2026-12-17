@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for jdo: order.jd.com",
+  "description": "Prefix search query with \"jdo \" to search https://order.jd.com/center/search.action",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=jdo(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://order.jd.com/center/search.action?keyword=$1"
+      }
+    ]
+  }
+}

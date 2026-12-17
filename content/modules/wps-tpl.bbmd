@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WPS@${env}",
+  "description": "WPS@author=gsonhub @version=${version}",
+  "mitm": {
+    "hosts": [
+      "vaf.wps.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "wps-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/wps.js?v=${version}",
+        "pattern": "^https?:\\/\\/vaf\\.wps\\.cn\\/proxy\\/msg-sender\\/api\\/v1\\/masshelper\\/c\\/detail",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "wps-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/wps.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/wps\\.log",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

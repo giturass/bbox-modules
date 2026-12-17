@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯体育",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "news.ssp.qq.com",
+      "sports3.gtimg.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/news\\.ssp\\.qq\\.com\\/app",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sports3\\.gtimg\\.com\\/community\\/20cf93884470434eaf38b2e77ab7796a\\.png",
+        "action": "reject"
+      }
+    ]
+  }
+}

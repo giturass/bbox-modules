@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Simplify URL",
+  "description": "简化 Google 搜索结果链接，方便分享。",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "google-simplify-url.js",
+        "script_path": "https://raw.githubusercontent.com/bit-kitchen/sgmodule/main/Library/Application%20Support/Surge/Profiles/modules/modules/google-simplify-url.js",
+        "pattern": "^https://www.google.com/search\\?",
+        "phase": "request"
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度网盘",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "pan.baidu.com",
+      "ndstatic.cdn.bcebos.com",
+      "staticsns.cdn.bcebos.com",
+      "issuecdn.baidupcs.com",
+      "update.pan.baidu.com",
+      "fc-video.cdn.bcebos.com",
+      "rp.hpplay.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/rest\\/\\d\\.\\d\\/pcs\\/adx",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/rest\\/2\\.0\\/pcs\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/v\\d\\/(bchannel|welfare)\\/list",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/api\\/activityentry",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/pmall\\/order\\/privilege\\/info",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/rest\\/.+\\/pcs\\/adx",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/api\\/useractivity\\/activity",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/.+\\/bchannel\\/list",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/api\\/certuser\\/get",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/component\\/view\\/(1510|1130)\\?vip",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ndstatic\\.cdn\\.bcebos\\.com\\/activity\\/welfare\\/js\\/.+\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ndstatic\\.cdn\\.bcebos\\.com\\/activity\\/welfare\\/index\\.html",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/staticsns\\.cdn\\.bcebos\\.com\\/amis\\/.+/banner.png",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/issuecdn\\.baidupcs\\.com\\/issue\\/netdisk\\/guanggao",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/update\\.pan\\.baidu\\.com\\/statistics",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fc-video\\.cdn\\.bcebos\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/rp\\.hpplay\\.cn\\/logouts",
+        "action": "reject"
+      }
+    ]
+  }
+}

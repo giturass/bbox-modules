@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "叮咚买菜",
+  "description": "叮咚买菜每日自动签到&养鱼",
+  "mitm": {
+    "hosts": [
+      "www.flyert.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "flyertea.cookie",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/flyertea/flyertea.cookie.js",
+        "pattern": "^https:\\/\\/www\\.flyert\\.com\\/source\\/plugin\\/mobile\\/mobile\\.php\\?(?:[^#?&]+&)*module=getdata&.*",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "flyertea",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/flyertea/flyertea.js",
+        "cron": "10 0 0 * * *"
+      }
+    ]
+  }
+}

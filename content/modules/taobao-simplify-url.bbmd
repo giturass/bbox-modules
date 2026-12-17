@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Taobao/Tmall Simplify URL",
+  "description": "简化淘宝/天猫商品链接，方便分享。",
+  "mitm": {
+    "hosts": [
+      "item.taobao.com",
+      "detail.tmall.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https://item\\.taobao\\.com/item\\.htm\\?.*&id=([^&]+).*?&skuId=([^&]+).*",
+        "action": "302",
+        "replacement": "https://item.taobao.com/item.htm?id=$1&skuId=$2"
+      },
+      {
+        "pattern": "^https://detail\\.tmall\\.com/item\\.htm\\?.*&id=([^&]+).*?&skuId=([^&]+).*",
+        "action": "302",
+        "replacement": "https://detail.tmall.com/item.htm?id=$1&skuId=$2"
+      },
+      {
+        "pattern": "^https://item\\.taobao\\.com/item\\.htm\\?.*&id=([^&]+).*",
+        "action": "302",
+        "replacement": "https://item.taobao.com/item.htm?id=$1"
+      },
+      {
+        "pattern": "^https://detail\\.tmall\\.com/item\\.htm\\?.*&id=([^&]+).*",
+        "action": "302",
+        "replacement": "https://detail.tmall.com/item.htm?id=$1"
+      }
+    ]
+  }
+}

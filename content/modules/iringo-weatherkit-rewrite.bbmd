@@ -1,0 +1,60 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " iRingo: 🌤 WeatherKit (Rewrite)",
+  "description": "iOS 18 & macOS 15 & watchOS 11\\n1.解锁全部天气功能\\n2.修改空气质量数据\\n3.修改下一小时降水数据\\n4.修改天气数据\\n5.修改天气预警数据",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-iringo-weatherkit-rewrite-reject",
+        "rules": [
+          {
+            "domain": [
+              "weather-analytics-events.apple.com",
+              "tether.edge.apple"
+            ],
+            "domain_suffix": [
+              "tthr.apple.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-iringo-weatherkit-rewrite-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "weatherkit.apple.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/weatherkit\\.apple\\.com\\/api\\/v1\\/availability\\/",
+        "action": "header",
+        "replacement": "https://weatherkit.pages.dev/api/v1/availability/"
+      },
+      {
+        "pattern": "^https?:\\/\\/weatherkit\\.apple\\.com\\/api\\/v2\\/weather\\/",
+        "action": "header",
+        "replacement": "https://weatherkit.pages.dev/api/v2/weather/"
+      },
+      {
+        "pattern": "^https?:\\/\\/weatherkit\\.apple\\.com\\/api\\/v1\\/weatherAlerts\\?([^#]*&ids=[^&#]*-[0-9]{9}(?:&[^#]*)?)$",
+        "action": "header",
+        "replacement": "https://weatherkit.pages.dev/api/v1/weatherAlerts?$1"
+      },
+      {
+        "pattern": "^https?:\\/\\/weatherkit\\.apple\\.com\\/api\\/v1\\/weatherAlerts\\?([^#]*&ids=-?[0-9]+(?:\\.[0-9]+)?,-?[0-9]+(?:\\.[0-9]+)?(?:&[^#]*)?)$",
+        "action": "header",
+        "replacement": "https://weatherkit.pages.dev/api/v1/weatherAlerts?$1"
+      }
+    ]
+  }
+}

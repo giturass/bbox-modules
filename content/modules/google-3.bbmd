@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google重定向",
+  "description": "将google.cn/google.com.hk重定向回google.com",
+  "mitm": {
+    "hosts": [
+      "www.g.cn",
+      "www.google.cn",
+      "www.google.com.hk"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/www\\.g(oogle)?\\.cn",
+        "action": "307",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.g(oogle)?\\.com.hk",
+        "action": "307",
+        "replacement": "https://www.google.com"
+      }
+    ]
+  }
+}

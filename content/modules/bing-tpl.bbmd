@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "必应@${env}",
+  "description": "必应@author=gsonhub @version=${version}",
+  "scripts": {
+    "http": [
+      {
+        "name": "bing-request-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/bing.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/www\\.bing\\.com",
+        "phase": "request"
+      },
+      {
+        "name": "bing-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/bing.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/bing\\.log",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

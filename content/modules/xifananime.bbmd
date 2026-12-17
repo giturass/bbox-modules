@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "稀饭动漫",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "pzoap.moedot.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/pzoap\\.moedot\\.net\\/xgapp\\.php\\/v2\\/top_notice",
+        "action": "reject"
+      }
+    ]
+  }
+}

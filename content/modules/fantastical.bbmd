@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Fantastical",
+  "description": "IPA Trial",
+  "mitm": {
+    "hosts": [
+      "api.flexibits.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "fantastical.js",
+        "script_path": "https://raw.githubusercontent.com/yxjxx/Maintaining-Scripts/master/js_bkp/fantastical.js",
+        "pattern": "^https:\\/\\/api\\.flexibits\\.com\\/v1\\/(auth|account)\\/(device|details|appstore-receipt)\\/$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

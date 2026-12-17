@@ -1,0 +1,146 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: 🌐 DNS enhanced (Optimized)",
+  "description": "精簡版：移除冗余的中國廠商 DNS 映射（主配置已含中國 DNS），保留 IPv6/FCM/路由器/Apple DoH",
+  "dns": {
+    "rules": [
+      {
+        "domain": "ip6-localhost",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-localhost. 60 IN AAAA ::1"
+        ]
+      },
+      {
+        "domain": "ip6-loopback",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-loopback. 60 IN AAAA ::1"
+        ]
+      },
+      {
+        "domain": "ip6-localnet",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-localnet. 60 IN AAAA fe00::0"
+        ]
+      },
+      {
+        "domain": "ip6-mcastprefix",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-mcastprefix. 60 IN AAAA ff00::0"
+        ]
+      },
+      {
+        "domain": "ip6-allnodes",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-allnodes. 60 IN AAAA ff02::1"
+        ]
+      },
+      {
+        "domain": "ip6-allrouters",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-allrouters. 60 IN AAAA ff02::2"
+        ]
+      },
+      {
+        "domain": "ip6-allhosts",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-allhosts. 60 IN AAAA ff02::3"
+        ]
+      },
+      {
+        "domain": "talk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "talk.google.com. 60 IN A 108.177.125.188"
+        ]
+      },
+      {
+        "domain": "mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "mtalk.google.com. 60 IN A 108.177.125.188"
+        ]
+      },
+      {
+        "domain": "alt1-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt1-mtalk.google.com. 60 IN A 3.3.3.3"
+        ]
+      },
+      {
+        "domain": "alt2-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt2-mtalk.google.com. 60 IN A 3.3.3.3"
+        ]
+      },
+      {
+        "domain": "alt3-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt3-mtalk.google.com. 60 IN A 74.125.200.188"
+        ]
+      },
+      {
+        "domain": "alt4-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt4-mtalk.google.com. 60 IN A 74.125.200.188"
+        ]
+      },
+      {
+        "domain": "alt5-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt5-mtalk.google.com. 60 IN A 3.3.3.3"
+        ]
+      },
+      {
+        "domain": "alt6-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt6-mtalk.google.com. 60 IN A 3.3.3.3"
+        ]
+      },
+      {
+        "domain": "alt7-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt7-mtalk.google.com. 60 IN A 74.125.200.188"
+        ]
+      },
+      {
+        "domain": "alt8-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt8-mtalk.google.com. 60 IN A 3.3.3.3"
+        ]
+      }
+    ]
+  }
+}

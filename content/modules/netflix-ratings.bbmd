@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Netflix-Ratings",
+  "description": "提供Netflix显示豆瓣/IMDB/烂番茄评分功能",
+  "mitm": {
+    "hosts": [
+      "ios-*.prod.ftl.netflix.com",
+      "ios.prod.ftl.netflix.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "nf_rating.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "pattern": "^https?:\\/\\/ios(-.*)?\\.prod\\.ftl\\.netflix\\.com\\/iosui\\/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "request"
+      },
+      {
+        "name": "nf_rating.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "pattern": "^https?:\\/\\/ios(-.*)?\\.prod\\.ftl\\.netflix\\.com\\/iosui\\/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "nf_rating_season.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating_season.js",
+        "pattern": "^https?:\\/\\/ios(-.*)?\\.prod\\.ftl\\.netflix\\.com\\/iosui\\/warmer/.+type=show-ath",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

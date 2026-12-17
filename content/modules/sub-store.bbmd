@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Sub-Store",
+  "description": "高级订阅管理工具 @Peng-YM  带 ability 参数版本",
+  "mitm": {
+    "hosts": [
+      "sub.store"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Sub-Store Core",
+        "script_path": "https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js",
+        "timeout_ms": 120000,
+        "pattern": "^https?:\\/\\/sub\\.store\\/((download)|api\\/(preview|sync|(utils\\/node-info)))",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "Sub-Store Simple",
+        "script_path": "https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js",
+        "pattern": "^https?:\\/\\/sub\\.store",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

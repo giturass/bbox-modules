@@ -1,0 +1,35 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Go.com",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-go-com-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.go.com",
+              "adimages.go.com",
+              "ngads.go.com",
+              "w88.go.com",
+              "verdict.abc.go.com",
+              "oascentral.abclocal.go.com",
+              "dcapps.disney.go.com",
+              "adsatt.espn.go.com",
+              "seavideo-ak.espn.go.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-go-com-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

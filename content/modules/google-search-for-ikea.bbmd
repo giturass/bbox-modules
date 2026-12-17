@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for ikea: www.ikea.cn",
+  "description": "Prefix search query with \"ikea \" to search https://www.ikea.cn/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=ikea(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.ikea.cn/cn/zh/search/products/?q=$1&qtype=search_keywords"
+      }
+    ]
+  }
+}

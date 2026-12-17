@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "U净",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api-marketing.zhinengxiyifang.cn",
+      "adsoss.zhinengxiyifang.cn",
+      "ads.zhinengxiyifang.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api-marketing\\.zhinengxiyifang\\.cn\\/api\\/v2\\/cloudcode\\/wechat\\/bid",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adsoss\\.zhinengxiyifang\\.cn\\/ads",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/ads\\.zhinengxiyifang\\.cn\\/api\\/v1\\.1\\/ads\\/*",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

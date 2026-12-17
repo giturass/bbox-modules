@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "购物党",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-gouwudang-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "browser.gwdang.com",
+              "router.gwdang.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-gouwudang-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

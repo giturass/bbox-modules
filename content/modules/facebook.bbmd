@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Facebook",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-facebook-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "facebookma.cn",
+              "atdmt.com",
+              "staticxx.facebook.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-facebook-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

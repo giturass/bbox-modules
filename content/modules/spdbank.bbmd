@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "浦发银行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "lban.spdb.com.cn",
+      "wap.spdb.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/lban\\.spdb\\.com\\.cn\\/mspmk-web-component\\/getAdvList\\.ah$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/lban\\.spdb\\.com\\.cn\\/mspmk-web-component\\/getAdvertisementList\\.ah",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/lban\\.spdb\\.com\\.cn\\/mspmk-web-component\\/prefetchAdvList\\.ah",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wap\\.spdb\\.com\\.cn\\/mspmk-web-homeassist\\/OpenScreenAdv\\.ah$",
+        "action": "reject"
+      }
+    ]
+  }
+}

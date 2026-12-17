@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "咪咕视频 · 广告域名补充",
+  "description": "0.1.0 测试版。精确拦截 6 个域名；无需 MITM 或脚本。不保证移除品牌画面、倒计时及所有广告，异常时停用。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-miguvideo-adblock-lite-reject",
+        "rules": [
+          {
+            "domain": [
+              "ggc.cmvideo.cn",
+              "ggv.cmvideo.cn",
+              "ggic03.miguvideo.com",
+              "ggmk.miguvideo.com",
+              "ggadoffline.miguvideo.com",
+              "ggx05.miguvideo.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-miguvideo-adblock-lite-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

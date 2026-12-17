@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯新闻App去广告",
+  "description": "开屏页广告有缓存,需要全新应用",
+  "mitm": {
+    "hosts": [
+      "news.ssp.qq.com",
+      "r.inews.qq.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "腾讯新闻json",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/qq-news.js",
+        "pattern": "^https:\\/\\/(news\\.ssp\\.qq\\.com\\/app|r\\.inews\\.qq\\.com\\/(get(QQNewsUnreadList|TagFeedList)|gw\\/page\\/(channel_feed|event_detail)|news_feed\\/hot_module_list))",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

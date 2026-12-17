@@ -1,0 +1,181 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "哔哩哔哩",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-bilibili-4-reject",
+        "rules": [
+          {
+            "domain": [
+              "api.biliapi.com",
+              "app.biliapi.com",
+              "api.biliapi.net",
+              "app.biliapi.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-bilibili-4-reject",
+        "action": "reject"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "chat.bilibili.com",
+        "domain_keyword": [
+          "stun",
+          "tracker"
+        ]
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "grpc.biliapi.net",
+      "app.bilibili.com",
+      "api.bilibili.com",
+      "api.live.bilibili.com",
+      "line3-h5-mobile-api.biligame.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(interface\\.v1\\.(Teenagers\\/ModeStatus|Search\\/DefaultWords)|view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/ViewEndPage)$",
+        "phase": "response",
+        "operation": "add",
+        "header": "grpc-status",
+        "value": "0"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/e-commerce-interface\\/v1\\/ecommerce-user\\/get_shopping_info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/line3-h5-mobile-api\\.biligame\\.com\\/game\\/live\\/large_card_material\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/ap[ip]\\.bilibili\\.com\\/x\\/(resource\\/(top\\/activity|patch\\/tab(\\/v2)?)|v2\\/search\\/square|vip\\/ads\\/materials)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":-404,\"message\":\"-404\",\"ttl\":1,\"data\":null}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.bilibili\\.com\\/pgc\\/activity\\/deliver\\/material\\/receive\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":0,\"data\":{\"closeType\":\"close_win\",\"container\":[],\"showTime\":\"\"},\"message\":\"success\"}"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.interface\\.v1\\.Teenagers\\/ModeStatus$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.interface\\.v1\\.Search\\/DefaultWords$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE="
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/ViewEndPage)$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAAAA="
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "bilibili.airborne",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js",
+        "timeout_ms": 10000,
+        "argument": "[error]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "bilibili.request",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js",
+        "timeout_ms": 10000,
+        "argument": "[{purifyComment}, error]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "bilibili.live",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.json.js",
+        "pattern": "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/(app-interface\\/v2\\/index\\/feed|app-room\\/v1\\/index\\/getInfoBy(Room|User))\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bilibili.protobuf",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.response.js",
+        "argument": "[{displayUpList}, {purifyComment}, true, error]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

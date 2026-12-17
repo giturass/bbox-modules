@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "卫岗天天订签到",
+  "description": "微信公众号搜索卫岗天天订小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
+  "mitm": {
+    "hosts": [
+      "ttdprod-mp.4008618618.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "卫岗天天订Cookie",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/wgttd.js",
+        "pattern": "^https:\\/\\/ttdprod-mp\\.4008618618\\.com\\/mallbusiness\\/ums\\/common\\/getMemberInfo",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "卫岗天天订签到",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/wgttd.js",
+        "cron": "0 0 * * *"
+      }
+    ]
+  }
+}

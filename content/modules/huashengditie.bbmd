@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "花生地铁",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "cmsapi.wifi8.com",
+      "cmsfile.wifi8.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/cmsapi\\.wifi8\\.com\\/v\\d\\/(emptyAd|adNew)\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/cmsfile\\.wifi8\\.com\\/uploads\\/png\\/",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

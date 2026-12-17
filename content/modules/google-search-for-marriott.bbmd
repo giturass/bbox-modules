@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for marriott: www.marriott.com",
+  "description": "Prefix search query with \"marriott \" to search www.marriott.com",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=marriott(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.marriott.com/search/findHotels.mi?destinationAddress.destination=$1"
+      }
+    ]
+  }
+}

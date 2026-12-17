@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AdGuard DNS",
+  "description": "AdGuard DNS,过滤广告",
+  "dns": {
+    "servers": [
+      {
+        "tag": "bbox-adguard-dns-dns-1",
+        "type": "udp",
+        "server": "94.140.14.14"
+      },
+      {
+        "tag": "bbox-adguard-dns-dns-2",
+        "type": "udp",
+        "server": "94.140.14.15"
+      }
+    ]
+  }
+}

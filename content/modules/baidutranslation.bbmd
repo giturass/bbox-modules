@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度翻译",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mime.baidu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/v\\d\\/IosStart\\/getStartInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/v\\d\\/activity\\/advertisement",
+        "action": "reject"
+      }
+    ]
+  }
+}

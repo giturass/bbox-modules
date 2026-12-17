@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国联通 去广告",
+  "description": "去开屏",
+  "mitm": {
+    "hosts": [
+      "m.client.10010.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/m\\.client\\.10010\\.com\\/mobileService\\/customer\\/accountListData\\.htm",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"imgIndex\":\"0\",\"adv\":{\"startup_adv\":{\"advCntList\":[],\"buttonList\":[]}},\"respCode\":\"0000\"}"
+      }
+    ]
+  }
+}

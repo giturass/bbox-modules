@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "优书",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "gongdu.youshu.cc"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/gongdu\\.youshu\\.cc\\/m\\/open_screen\\/list_by_udid",
+        "action": "reject"
+      }
+    ]
+  }
+}

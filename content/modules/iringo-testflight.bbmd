@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " iRingo: ✈ TestFlight",
+  "description": "1.自定义TestFlight登录商店地区\\n2.多账户保存及切换(需配置BoxJs使用)\\n3.让通用应用在任意苹果处理器设备上可安装",
+  "mitm": {
+    "hosts": [
+      "testflight.apple.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "✈ TestFlight.request",
+        "script_path": "https://github.com/NSRingo/TestFlight/releases/download/v3.4.0/request.bundle.js",
+        "argument": "CountryCode=\"US\"&MultiAccount=\"false\"&Universal=\"true\"&AlwaysShowInstall=\"false\"&MergeNotifications=\"false\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/testflight\\.apple\\.com\\/",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "✈ TestFlight.response",
+        "script_path": "https://github.com/NSRingo/TestFlight/releases/download/v3.4.0/response.bundle.js",
+        "argument": "CountryCode=\"US\"&MultiAccount=\"false\"&Universal=\"true\"&AlwaysShowInstall=\"false\"&MergeNotifications=\"false\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/testflight\\.apple\\.com\\/",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

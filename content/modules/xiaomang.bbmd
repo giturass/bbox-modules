@@ -1,0 +1,76 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小芒",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mgesq.api.mgtv.com",
+      "*.hitv.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/mgesq\\.api\\.mgtv\\.com\\/v2\\/goods\\/guess_you_like",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "https://mgesq.api.mgtv.com/v2/user/center/icon",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mgesq\\.api\\.mgtv\\.com\\/search\\/goods\\/rank",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mgesq\\.api\\.mgtv\\.com\\/user\\/center\\/config",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "小芒APP主页广告",
+        "script_path": "https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/AdBlock/xmApp/xmApp.js",
+        "timeout_ms": 60000,
+        "pattern": "https://mgesq.api.mgtv.com/dsl/index.+",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

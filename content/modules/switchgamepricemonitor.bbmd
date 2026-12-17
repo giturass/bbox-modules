@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "switch游戏价格监控 @zqzess",
+  "description": "boxjs添加游戏",
+  "scripts": {
+    "cron": [
+      {
+        "name": "switch游戏价格监控",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/switchPriceMonitor/PriceMonitor.js",
+        "cron": "10 0,10,15,20 * * *"
+      }
+    ]
+  }
+}

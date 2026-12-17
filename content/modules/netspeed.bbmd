@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "NetSpeed",
+  "description": "花里胡哨才是生产力 测试网络下载速度、延迟并根据速度和延迟改变图标和颜色，乌龟、兔子还是闪电？",
+  "scripts": {
+    "generic": [
+      {
+        "name": "NetSpeed",
+        "script_path": "https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed.js",
+        "argument": "title=NetSpeed&iconfast=bolt&iconmid=hare&iconslow=tortoise&colorlow=#06D6A0&colormid=#FFD166&colorhigh=#EF476F&mb=3"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "NetSpeed",
+      "script": "NetSpeed"
+    }
+  ]
+}

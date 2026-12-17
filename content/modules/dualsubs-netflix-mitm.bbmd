@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍿️ DualSubs: 🇳 Netflix 🔓",
+  "description": "(🔓 MitM) Netflix字幕增强及双语模块",
+  "mitm": {
+    "hosts": [
+      "www.bing.com",
+      "cn.bing.com",
+      "translate.google.com",
+      "translate.googleapis.com",
+      "translation.googleapis.com",
+      "api-free.deepl.com",
+      "api.deepl.com",
+      "*.deepl.com",
+      "*.netflix.com",
+      "*.nflxvideo.net"
+    ]
+  }
+}

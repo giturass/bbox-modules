@@ -1,0 +1,120 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "漫画人",
+  "description": "漫画人去广告",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-manhuaren-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "hkadsapi.manhuaren.com",
+              "adsapi.manhuaren.com",
+              "videoapi.manhuaren.com",
+              "bi.manhuaren.com",
+              "clubapi.manhuaren.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-manhuaren-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mangaapi.manhuaren.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getShelfActivity",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getUpgradeInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getBanner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getUserLocation",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getStartUpMessage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getAditem",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getVendor",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getMultiAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getGiftActivity",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getStartPageAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getStartPageAds2",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getMangaHideDetail",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getMangaPromotion",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getRecommendedGame",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getNoticeConfig",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getMangaPromotionActivity",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/getHome",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/\\w+\\/recommend",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/ad",
+        "action": "reject"
+      }
+    ]
+  }
+}

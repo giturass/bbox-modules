@@ -1,0 +1,330 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "302 Rewrite",
+  "description": "General rules for Http and Header Rewrite",
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?(g|google)\\.cn",
+        "action": "302",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(ditu|maps).google\\.cn",
+        "action": "302",
+        "replacement": "https://maps.google.com"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?taobao\\.com\\/",
+        "action": "302",
+        "replacement": "https://taobao.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?jd\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.jd.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?mi\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.mi.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/you\\.163\\.com\\/",
+        "action": "302",
+        "replacement": "https://you.163.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?suning\\.com\\/",
+        "action": "302",
+        "replacement": "https://suning.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?yhd\\.com\\/",
+        "action": "302",
+        "replacement": "https://yhd.com/"
+      },
+      {
+        "pattern": "^http:\\/\\/t\\.cn",
+        "action": "302",
+        "replacement": "https://sinaurl.cn"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?ign\\.xn--fiqs8s\\/",
+        "action": "302",
+        "replacement": "http://cn.ign.com/ccpref/us"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?abbyychina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.abbyy.cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?bartender\\.cc\\/",
+        "action": "302",
+        "replacement": "https://www.macbartender.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?(betterzipcn|betterzip)\\.(com|net)\\/",
+        "action": "302",
+        "replacement": "https://macitbetter.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?beyondcompare\\.cc\\/",
+        "action": "302",
+        "replacement": "https://www.scootersoftware.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?bingdianhuanyuan\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.faronics.com/zh-hans/products/deep-freeze"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?chemdraw\\.com\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.perkinelmer.com.cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?codesoftchina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.teklynx.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?coreldrawchina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.coreldraw.com/cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?crossoverchina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.codeweavers.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?dongmansoft\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.udongman.cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?earmasterchina\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.earmaster.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?easyrecoverychina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.ontrack.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?ediuschina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.grassvalley.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?flstudiochina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.image-line.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?formysql\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.navicat.com.cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?guitarpro\\.cc\\/",
+        "action": "302",
+        "replacement": "https://www.guitar-pro.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?huishenghuiying\\.com\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.coreldraw.com/cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/hypersnap\\.mairuan\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.hyperionics.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?iconworkshop\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.axialis.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?idmchina\\.net\\/",
+        "action": "302",
+        "replacement": "https://www.internetdownloadmanager.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?imindmap\\.cc\\/",
+        "action": "302",
+        "replacement": "https://www.ayoa.com/previously-imindmap/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?jihehuaban\\.com\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.chartwellyorke.com/sketchpad/x24795.html"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/hypersnap\\.mairuan\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.keyshot.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?kingdeecn\\.cn\\/",
+        "action": "302",
+        "replacement": "http://www.kingdee.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?logoshejishi\\.com",
+        "action": "302",
+        "replacement": "https://www.sothink.com/product/logo-design-software/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/logoshejishi\\.mairuan\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.sothink.com/product/logo-design-software/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?luping\\.net\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.techsmith.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?mathtype\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.dessci.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?mindmanager\\.(cc|cn)\\/",
+        "action": "302",
+        "replacement": "https://www.mindjet.com/cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?mindmapper\\.cc\\/",
+        "action": "302",
+        "replacement": "https://www.mindmapper.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?(mycleanmymac|xitongqingli)\\.com\\/",
+        "action": "302",
+        "replacement": "https://macpaw.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?nicelabel\\.cc\\/",
+        "action": "302",
+        "replacement": "https://www.nicelabel.com/zh/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?ntfsformac\\.cc\\/",
+        "action": "302",
+        "replacement": "https://www.tuxera.com/products/tuxera-ntfs-for-mac-cn/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?ntfsformac\\.cn\\/",
+        "action": "302",
+        "replacement": "https://china.paragon-software.com/home-mac/ntfs-for-mac/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?overturechina\\.com\\/",
+        "action": "302",
+        "replacement": "https://sonicscores.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?passwordrecovery\\.cn\\/",
+        "action": "302",
+        "replacement": "https://cn.elcomsoft.com/aopr.html"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?pdfexpert\\.cc\\/",
+        "action": "302",
+        "replacement": "https://pdfexpert.com/zh"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?photozoomchina\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.benvista.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?shankejingling\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.sothink.com/product/flashdecompiler/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/cn\\.ultraiso\\.net\\/",
+        "action": "302",
+        "replacement": "https://cn.ezbsystems.com/ultraiso/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?vegaschina\\.cn\\/",
+        "action": "302",
+        "replacement": "https://www.vegascreativesoftware.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?xshellcn\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.netsarang.com/zh/xshell/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?yuanchengxiezuo\\.com\\/",
+        "action": "302",
+        "replacement": "https://www.teamviewer.com/"
+      },
+      {
+        "pattern": "^(http|https):\\/\\/(www.)?zbrushcn.com/",
+        "action": "302",
+        "replacement": "https://pixologic.com/"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "pattern": "^https?://[^/]*\\.bdimg\\.com",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https?://[^/]*\\.qpic\\.cn",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https?://[^/]*\\.ph\\.126\\.net",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https?://[^/]*\\.zhimg\\.com",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https?://[^/]*\\.cnbetacdn\\.com",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https?://[^/]*\\.zhiding\\.cn",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https?://[^/]*\\.c114\\.com\\.cn",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https?://www.biquge.com.tw",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Cookie"
+      }
+    ]
+  }
+}

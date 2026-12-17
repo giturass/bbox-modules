@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "崩坏3",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-honkaiimpact3-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.bh3.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-honkaiimpact3-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

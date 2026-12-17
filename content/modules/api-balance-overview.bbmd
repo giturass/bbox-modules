@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "API余额总览",
+  "description": "汇总 OpenAI / One API / New API 风格账户的余额，面板显示各账户余额与更新时间，余额跌破阈值时通知。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "api-balance-cron",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/api-balance-overview.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 65000,
+        "argument": "-|true|-|-",
+        "cron": "0 */2 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "api-balance-panel",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/api-balance-overview.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 65000,
+        "argument": "-|true|-|-"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "API余额总览",
+      "title": "API余额总览",
+      "content": "尚未配置 API 账户\\n\\n打开模块 → 参数 → 账户列表\\n格式：名称~BaseURL~密钥~接口~倍率~货币\\n首次成功只建立余额基线",
+      "style": "info",
+      "script": "api-balance-panel",
+      "update_interval": 7200
+    }
+  ]
+}

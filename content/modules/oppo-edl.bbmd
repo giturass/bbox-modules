@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Oppo EDL API Mock",
+  "description": "Credits to dekefake and oppo_edl_hacker at XDA.",
+  "mitm": {
+    "hosts": [
+      "*.allawnfs.com",
+      "*.allawntech.com",
+      "diagnostic-tool.coloros.com",
+      "*.realmeservice.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Oppo_EDL",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/oppo_edl.js",
+        "pattern": "^https?:\\/\\/(.*?)\\.allawntech\\.com(.*)",
+        "phase": "request"
+      },
+      {
+        "name": "Oppo_EDL2",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/oppo_edl.js",
+        "pattern": "^https?:\\/\\/(.*?)\\.coloros\\.com(.*)",
+        "phase": "request"
+      },
+      {
+        "name": "Oppo_EDL3",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/oppo_edl.js",
+        "pattern": "^https?:\\/\\/(.*?)\\.realmeservice\\.com(.*)",
+        "phase": "request"
+      }
+    ]
+  }
+}

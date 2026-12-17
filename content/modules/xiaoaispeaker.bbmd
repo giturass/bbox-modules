@@ -1,0 +1,59 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小爱音箱",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-xiaoaispeaker-reject",
+        "rules": [
+          {
+            "domain": [
+              "mistat.xiaomi.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-xiaoaispeaker-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "info.mina.xiaoaisound.com",
+      "marketing-aibox.v.mitvos.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(info\\.mina\\.xiaoaisound|marketing-aibox\\.v\\.mitvos)\\.com\\/advertise(?!\\/banner)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(info\\.mina\\.xiaoaisound|marketing-aibox\\.v\\.mitvos)\\.com\\/payGuide\\/userCenter",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/(info\\.mina\\.xiaoaisound|marketing-aibox\\.v\\.mitvos)\\.com\\/popup",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "国美电器",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-gomeappliances-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "prom.gome.com.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-gomeappliances-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "prom.mobile.gome.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/prom\\.mobile\\.gome\\.com\\.cn\\/mobile\\/promotion\\/promscms\\/\\w+\\.jsp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/prom\\.mobile\\.gome\\.com\\.cn\\/mobile\\/promotion\\/promscms\\/sale\\w+\\.jsp",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "深圳通",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-shenzhentong-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "wxsnsdythumb.wxs.qq.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-shenzhentong-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "ecard.shenzhentong.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/ecard\\.shenzhentong\\.com\\/wxweb\\/bwxppub2\\/QryAdvertList\\.do",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "黄历面板",
+  "description": "显示今日宜忌、节日等信息, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/wnCalendar",
+  "scripts": {
+    "generic": [
+      {
+        "name": "wnCalendar",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/wnCalendar/wnCalendar.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "wnCalendar",
+      "title": "今日黄历",
+      "content": "请刷新",
+      "style": "info",
+      "script": "wnCalendar",
+      "update_interval": 28800
+    }
+  ]
+}

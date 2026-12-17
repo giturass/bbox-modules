@@ -1,0 +1,50 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "PingMe 签到整合版",
+  "description": "🔄 整合 PingMe 抓Cookie + 签到 + 视频奖励，支持策略组参数，一个模块搞定\\n更新时间：2026.11.03 15:46｜面板不显示失败文本",
+  "mitm": {
+    "hosts": [
+      "api.pingmeapp.net"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PingMe获取签到参数",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/PingMe/pingme_capture.js?v=20261002",
+        "script_update_interval": 86400,
+        "timeout_ms": 60000,
+        "argument": "capture=true",
+        "pattern": "^https:\\/\\/api\\.pingmeapp\\.net\\/app\\/queryBalanceAndBonus",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "PingMe签到",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/PingMe/SigninRetry_v3.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 300000,
+        "cron": "0 */3 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "PingMe签到面板v4",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/PingMe/PanelSigninRetry_v4.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 180000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "PingMe签到面板v4",
+      "title": "🔄 PingMe 签到",
+      "content": "运行签到",
+      "style": "info",
+      "script": "PingMe签到面板v4"
+    }
+  ]
+}

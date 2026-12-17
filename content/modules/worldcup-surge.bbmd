@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "世界杯赛程",
+  "description": "ESPN FIFA World Cup 赛程面板，显示北京时间昨天、今天、明天赛程。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "world-cup-schedule-panel",
+        "script_path": "https://raw.githubusercontent.com/vfelix7/rule_module_script/refs/heads/master/surge/scripts/WorldCup_Surge_Panel.js?v=team-cn",
+        "timeout_ms": 20000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "世界杯赛程",
+      "script": "world-cup-schedule-panel",
+      "update_interval": 600
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "动画疯",
+  "description": "屏蔽播放广告 (黑屏25秒自动播放)",
+  "mitm": {
+    "hosts": [
+      "api.gamer.com.tw"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "动画疯(屏蔽广告)",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bahamut/BahamutAnimeAds.js",
+        "timeout_ms": 40000,
+        "pattern": "^https:\\/\\/api\\.gamer\\.com\\.tw(\\/mobile_app|)\\/anime\\/v\\d/(token|m3u8|video_src).php\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

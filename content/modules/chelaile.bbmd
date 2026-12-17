@@ -1,0 +1,78 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "车来了",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-chelaile-reject",
+        "rules": [
+          {
+            "domain": [
+              "logs.chelaile.net.cn",
+              "ad.chelaile.net.cn"
+            ],
+            "domain_suffix": [
+              "atrace.chelaile.net.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-chelaile-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "pic1.chelaile.net.cn",
+      "api.chelaile.net.cn",
+      "atrace.chelaile.net.cn",
+      "web.chelaile.net.cn",
+      "cdn.*.chelaileapp.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/pic1\\.chelaile\\.net\\.cn\\/adv\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(api|atrace)\\.chelaile\\.net\\.cn\\/adpub\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.chelaile\\.net\\.cn\\/goocity\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/web\\.chelaile\\.net\\.cn\\/api\\/adpub\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.\\w{3}\\.chelaileapp\\.cn\\/(api\\/)?adpub",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/atrace\\.chelaile\\.net\\.cn\\/adpub\\/",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/atrace\\.chelaile\\.net\\.cn\\/exhibit\\?&adv_image",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Reddit",
+  "description": "过滤推广关 NSFW 提示",
+  "mitm": {
+    "hosts": [
+      "gql.reddit.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Reddit",
+        "script_path": "https://github.com/androidcn/userscripts/raw/main/reddit.js",
+        "timeout_ms": 30000,
+        "pattern": "^https?:\\/\\/gql\\.reddit\\.com",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

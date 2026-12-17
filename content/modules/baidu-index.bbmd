@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Baidu 首页",
+  "description": "纯净搜索 @key",
+  "mitm": {
+    "hosts": [
+      "m.baidu.com",
+      "www.baidu.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/(?:www|m)\\.baidu\\.com(?:\\/|\\/\\?(tn=&)?from=\\w+)?$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/html; charset=utf-8"
+          }
+        ],
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/Keywos/rule/master/script/baidu_index/html/index.html"
+      }
+    ]
+  }
+}

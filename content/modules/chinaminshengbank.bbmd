@@ -1,0 +1,55 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "民生银行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-chinaminshengbank-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "sdk.open.talk.igexin.com"
+            ],
+            "domain_keyword": [
+              "cm-10-134.getui.com",
+              "sdk.open.talk.getui.com",
+              "cm-10-35.getui.com",
+              "c-hzgt2.getui.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-chinaminshengbank-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "www.cmbc.com.cn",
+      "rs.creditcard.cmbc.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/www\\.cmbc\\.com\\.cn\\/m\\/image\\/loadingpage\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.cmbc\\.com\\.cn\\/m\\/image\\/banner\\/.*.png",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

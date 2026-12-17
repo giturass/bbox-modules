@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "会声会影",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-corelvideostudio-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "huishenghuiying.com.cn",
+              "huishenghuiying.com",
+              "xia.huishenghuiying.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-corelvideostudio-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

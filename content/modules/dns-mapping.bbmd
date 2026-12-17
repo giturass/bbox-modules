@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ASurge: DNS Mapping",
+  "description": "DNS Mapping",
+  "dns": {
+    "rules": [
+      {
+        "domain": "ip6-localhost",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-localhost. 60 IN AAAA ::1"
+        ]
+      },
+      {
+        "domain": "ip6-loopback",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-loopback. 60 IN AAAA ::1"
+        ]
+      }
+    ]
+  }
+}

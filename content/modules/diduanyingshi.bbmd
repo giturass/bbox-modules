@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "低端影视",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "img.ddrk.me",
+      "ddrk.me"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/img\\.ddrk\\.me\\/ad190824",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.ddrk\\.me\\/cover\\.png",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/ddrk\\.me\\/image\\/logo_footer\\.png",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/ddrk\\.me\\/wp-content\\/plugins\\/advanced-floating-content-lite\\/public\\/images\\/close\\.png",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

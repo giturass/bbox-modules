@@ -1,0 +1,79 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "七猫小说",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-qimaonovel-reject",
+        "rules": [
+          {
+            "domain": [
+              "cdn-new-ad.wtzw.com",
+              "a-remad.qm989.com",
+              "mobads.baidu.com",
+              "qzs.gdtimg.com",
+              "mobads-pre-config.cdn.bcebos.com",
+              "pgdt.ugdtimg.com"
+            ],
+            "domain_suffix": [
+              "gdt.qq.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-qimaonovel-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "open.e.kuaishou.cn",
+      "api-access.pangolin-sdk-toutiao-b.com",
+      "api-access.pangolin-sdk-toutiao.com",
+      "api-access.pangolin-sdk-toutiao1.com",
+      "dsp-x.jd.com",
+      "api-cfg.wtzw.com",
+      "p1-lm.adukwai.com",
+      "lf-cdn-tos.bytescm.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/open\\.e\\.kuaishou\\.cn\\/rest\\/e\\/v3\\/open\\/univ",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-access\\.pangolin-sdk-toutiao-b\\.com\\/api\\/ad\\/union\\/sdk\\/get_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-access\\.(pangolin-sdk-toutiao|pangolin-sdk-toutiao1)\\.com\\/api\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dsp\\-x\\.jd\\.com\\/adx\\/sdk",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\-cfg\\.wtzw\\.com\\/v1\\/(adv|reward|operation)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p1\\-lm\\.adukwai\\.com\\/bs2\\/adUnionVideo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/lf\\-cdn\\-tos\\.bytescm\\.com\\/obj\\/static\\/ad",
+        "action": "reject"
+      }
+    ]
+  }
+}

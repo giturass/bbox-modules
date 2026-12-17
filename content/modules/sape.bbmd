@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Sape",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-sape-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "sape.ru",
+              "cdn-rtb.sape.ru",
+              "dispenser-rtb.sape.ru",
+              "ssp-rtb.sape.ru"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-sape-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

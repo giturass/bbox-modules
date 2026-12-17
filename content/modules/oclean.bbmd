@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "oclean",
+  "description": "oclean",
+  "mitm": {
+    "hosts": [
+      "mall.oclean.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "欧可林商城Cookie",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Oclean/Oclean_mini.js",
+        "pattern": "^https:\\/\\/mall\\.oclean\\.com\\/API\\/VshopProcess\\.ashx\\?(?:[^#?&]+&)*action=TaskHome&clientType=5&client=5&openId=",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "欧可林商城",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/Oclean/Oclean_mini.js",
+        "cron": "6 0 * * *"
+      }
+    ]
+  }
+}

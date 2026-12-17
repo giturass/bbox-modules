@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网络信息面板",
+  "description": "",
+  "scripts": {
+    "generic": [
+      {
+        "name": "网络信息",
+        "script_path": "https://raw.githubusercontent.com/IBL3ND/MK/refs/heads/main/netinfo.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "网络信息",
+      "style": "info",
+      "script": "网络信息",
+      "update_interval": 1
+    }
+  ]
+}

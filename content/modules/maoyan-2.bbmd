@@ -1,0 +1,60 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "猫眼票房与影讯",
+  "description": "查看实时票房、热映和待映影片；可填写活动名称、开售时间及猫眼购票链接，开启开售前提醒，并从通知直达官方页面。自动下单未接入；auto_ticket仅作默认关闭的状态标记，不会提交订单或支付。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "maoyan-reminder",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 20000,
+        "argument": "mode=remind|city_id=-|top=5|ticket_name=-|sale_time=-|ticket_url=-|lead_minutes=20|reminder=false|auto_ticket=false",
+        "cron": "*/10 * * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "maoyan-panel",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 20000,
+        "argument": "mode=box|city_id=-|top=5|ticket_name=-|sale_time=-|ticket_url=-|lead_minutes=20|reminder=false|auto_ticket=false"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "票房",
+      "title": "猫眼票房",
+      "content": "点击刷新查看实时票房",
+      "style": "info",
+      "script": "maoyan-panel",
+      "update_interval": 60
+    },
+    {
+      "name": "热映",
+      "title": "猫眼热映",
+      "content": "点击刷新查看正在热映",
+      "style": "info",
+      "script": "maoyan-panel",
+      "update_interval": 300
+    },
+    {
+      "name": "待映",
+      "title": "猫眼待映",
+      "content": "点击刷新查看即将上映",
+      "style": "info",
+      "script": "maoyan-panel",
+      "update_interval": 900
+    },
+    {
+      "name": "开售提醒",
+      "title": "猫眼开售提醒",
+      "content": "填写活动、开售时间与购票链接后使用",
+      "style": "info",
+      "script": "maoyan-panel"
+    }
+  ]
+}

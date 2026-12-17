@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "欧莱雅会员俱乐部签到",
+  "description": "微信公众号搜索欧莱雅会员俱乐部小程序 自动完成签到任务",
+  "mitm": {
+    "hosts": [
+      "membercenter.lorealparis.com.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "欧莱雅获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/oly.js",
+        "pattern": "^https:\\/\\/membercenter\\.lorealparis\\.com\\.cn\\/api\\/member-portal\\/store\\/lrl\\/",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "欧莱雅会员俱乐部签到",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/oly.js",
+        "cron": "0 0 * * *"
+      }
+    ]
+  }
+}

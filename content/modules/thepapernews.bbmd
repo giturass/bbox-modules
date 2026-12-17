@@ -1,0 +1,46 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "澎湃新闻",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-thepapernews-reject",
+        "rules": [
+          {
+            "domain": [
+              "admonitor.thepaper.cn",
+              "adpai.thepaper.cn",
+              "imgadpai.thepaper.cn"
+            ],
+            "domain_suffix": [
+              "ad.thepaper.cn",
+              "imgad.thepaper.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-thepapernews-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "adpai.thepaper.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/adpai\\.thepaper\\.cn\\/.+&ad=",
+        "action": "reject"
+      }
+    ]
+  }
+}

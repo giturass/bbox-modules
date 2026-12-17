@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "IP纯净度",
+  "description": "出口风险面板：显示 IP、位置、ASN、风险分与 VPN/代理/Tor/机房标签，可点击刷新，每 30 分钟自动刷新。风险分不是纯净度百分比，未匹配不代表安全。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "IP纯净度",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ippurity-panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 22000,
+        "argument": "AUTO"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "IP纯净度",
+      "title": "IP 纯净度",
+      "content": "点击检测当前出口 IP 风险",
+      "style": "info",
+      "script": "IP纯净度",
+      "update_interval": 1800
+    }
+  ]
+}

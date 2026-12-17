@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "晓晓优选",
+  "description": "晓晓优选",
+  "mitm": {
+    "hosts": [
+      "xxyx-client-api.xiaoxiaoyouxuan.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "xxyx",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/991a81be1fc8cf2a1937432be68f5521/raw/xxyx.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/xxyx-client-api\\.xiaoxiaoyouxuan\\.com\\/my",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

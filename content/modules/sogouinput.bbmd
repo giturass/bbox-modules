@@ -1,0 +1,57 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "搜狗输入法",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-sogouinput-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "push-service-ios.sginput.qq.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-sogouinput-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "business-cdn.shouji.sogou.com",
+      "ios.sogou.com",
+      "android.sogou.com",
+      "h5api.sginput.qq.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://(ios|android)\\.sogou\\.com/[^/]+/sogou_input_[^/]+/[^/]+/index\\.html",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/h5api\\.sginput\\.qq\\.com\\/v1\\/gcenter\\/ios\\/homepage",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

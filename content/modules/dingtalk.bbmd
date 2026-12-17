@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "钉钉",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "gw.alicdn.com",
+      "img.alicdn.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/(gw|img)\\.alicdn\\.com\\/imgextra\\/.+\\/[\\w!]+\\d+-\\d+-.+-\\b([8-9]\\d{2,}|[1-9]\\d{3,})\\b-\\b([5-9]\\d{2,}|[1-9]\\d{3,})\\b",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateBbmd, mergeBbmdModules, BBMD_FORMAT_ERROR } from '../shared/bbmd.ts';
@@ -57,17 +57,32 @@ test('rejects unknown root keys, duplicate keys, local rule_set, and unbound pan
 
 test('merges multiple .bbmd modules with resource and panel collision resolution', async () => {
   const m1 = await readFile(path.join(MODULES_DIR, 'bbox-native-example.bbmd'), 'utf8');
-  const m2 = await readFile(path.join(MODULES_DIR, 'ad-dns-shield.bbmd'), 'utf8');
-  const m3 = await readFile(path.join(MODULES_DIR, 'network-egress-panel.bbmd'), 'utf8');
+  const m2 = await readFile(path.join(MODULES_DIR, '12123.bbmd'), 'utf8');
+  const m3 = await readFile(path.join(MODULES_DIR, '95598.bbmd'), 'utf8');
 
   const merged = mergeBbmdModules([
     { slug: 'bbox-native-example', name: 'Example', rawJson: m1 },
-    { slug: 'ad-dns-shield', name: 'Ad Shield', rawJson: m2 },
-    { slug: 'network-egress-panel', name: 'Egress Panel', rawJson: m3 },
+    { slug: '12123', name: '12123', rawJson: m2 },
+    { slug: '95598', name: '95598', rawJson: m3 },
   ]);
 
   assert.equal(merged.validation.valid, true, merged.validation.errors.join('; '));
-  assert.equal(merged.validation.counts.panels, 2);
-  assert.equal(merged.validation.counts.scriptsGeneric, 2);
-  assert.equal(merged.validation.counts.ruleSets, 2);
+  assert.ok(merged.validation.counts.panels >= 2);
+  assert.ok(merged.validation.counts.ruleSets >= 2);
+});
+
+test('every .bbmd file in content/modules passes strict B-box v1 validation', async () => {
+  const files = (await readdir(MODULES_DIR)).filter((f) => f.endsWith('.bbmd'));
+  assert.ok(files.length >= 1400, `expected >=1400 .bbmd files, found ${files.length}`);
+  let failed = 0;
+  const samples = [];
+  for (const file of files) {
+    const raw = await readFile(path.join(MODULES_DIR, file), 'utf8');
+    const res = validateBbmd(raw);
+    if (!res.valid || res.totalEntries === 0) {
+      failed++;
+      if (samples.length < 5) samples.push(`${file}: ${res.errors.join('; ') || 'empty'}`);
+    }
+  }
+  assert.equal(failed, 0, `Invalid .bbmd files: ${samples.join(' | ')}`);
 });

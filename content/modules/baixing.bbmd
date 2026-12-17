@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百姓网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-baixing-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "admx.baixing.com",
+              "tu.baixing.com",
+              "d.admx.baixing.com",
+              "bd-js.baixing.net",
+              "bd-s.baixing.net",
+              "script-bd.baixing.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-baixing-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

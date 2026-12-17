@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "美味不用等",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "capi.mwee.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/capi\\.mwee\\.cn\\/app-api\\/V\\d{2}\\/app\\/(ad|getstartad)",
+        "action": "reject"
+      }
+    ]
+  }
+}

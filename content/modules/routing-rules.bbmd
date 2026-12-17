@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Traffic Routing Rules",
+  "description": "Personal routing rules",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-routing-rules-reject",
+        "rules": [
+          {
+            "domain": [
+              "wspeed.qq.com"
+            ],
+            "domain_suffix": [
+              "dreport.meituan.net",
+              "d.meituan.net",
+              "disneyadvertising.com"
+            ],
+            "ip_cidr": [
+              "202.90.110.46/32",
+              "202.90.108.13/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-routing-rules-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

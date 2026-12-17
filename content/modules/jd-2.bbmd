@@ -1,0 +1,331 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "JD iOS Tasks&Cookies Module",
+  "description": "iOS Tasks&Cookies 模块配置",
+  "mitm": {
+    "hosts": [
+      "me-api.jd.com",
+      "draw.jdfcloud.com",
+      "jdjoy.jd.com",
+      "account.huami.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "获取多账号京东Cookie",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/JD_extra_cookie.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/me-api\\.jd\\.com\\/user_new\\/info\\/GetJDUserInfoUnion",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "宠汪汪强制为别人助力",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy_help.js",
+        "pattern": "^https:\\/\\/draw\\.jdfcloud\\.com\\/\\/common\\/pet\\/enterRoom\\/h5\\?invitePin=.*(&inviteSource=task_invite&shareSource=\\w+&inviteTimeStamp=\\d+&openId=\\w+)?&reqSource=weapp|^https:\\/\\/draw\\.jdfcloud\\.com(\\/mirror)?\\/\\/pet\\/helpFriend\\?friendPin",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "宠汪汪助力更新Token",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy_run.js",
+        "pattern": "^https:\\/\\/draw\\.jdfcloud\\.com(\\/mirror)?\\/\\/api\\/user\\/addUser\\?code=",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "宠汪汪助力获取Token",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy_run.js",
+        "pattern": "^https:\\/\\/draw\\.jdfcloud\\.com(\\/mirror)?\\/\\/api\\/user\\/user\\/detail\\?openId=",
+        "phase": "request"
+      },
+      {
+        "name": "小米运动获取Token",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/backUp/xmSports.js",
+        "pattern": "^https:\\/\\/account\\.huami\\.com\\/v2\\/client\\/login",
+        "phase": "response",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "京东资产变动通知",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_bean_change.js",
+        "timeout_ms": 3600000,
+        "cron": "2 9 * * *"
+      },
+      {
+        "name": "领京豆额外奖励",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_bean_home.js",
+        "timeout_ms": 3600000,
+        "cron": "10 7 * * *"
+      },
+      {
+        "name": "省钱大赢家之翻翻乐",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_big_winner.js",
+        "timeout_ms": 3600000,
+        "cron": "20 * * * *"
+      },
+      {
+        "name": "东东超市兑换奖品",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_blueCoin.js",
+        "timeout_ms": 3600000,
+        "cron": "0 0 0 * * *"
+      },
+      {
+        "name": "京东汽车",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_car.js",
+        "timeout_ms": 3600000,
+        "cron": "10 7 * * *"
+      },
+      {
+        "name": "京东汽车兑换",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_car_exchange.js",
+        "timeout_ms": 3600000,
+        "cron": "0 0 * * *"
+      },
+      {
+        "name": "京东手机狂欢城",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_carnivalcity.js",
+        "timeout_ms": 3600000,
+        "cron": "0 0-18/6 * * *"
+      },
+      {
+        "name": "签到领现金",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_cash.js",
+        "timeout_ms": 3600000,
+        "cron": "2 0-23/4 * * *"
+      },
+      {
+        "name": "crazyJoy任务",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_crazy_joy.js",
+        "timeout_ms": 3600000,
+        "cron": "10 9 * * *"
+      },
+      {
+        "name": "监控crazyJoy分红",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_crazy_joy_bonus.js",
+        "timeout_ms": 3600000,
+        "cron": "10 12 * * *"
+      },
+      {
+        "name": "天天提鹅",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_daily_egg.js",
+        "timeout_ms": 3600000,
+        "cron": "10 * * * *"
+      },
+      {
+        "name": "京喜工厂",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_dreamFactory.js",
+        "timeout_ms": 3600000,
+        "cron": "10 * * * *"
+      },
+      {
+        "name": "东东农场",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_fruit.js",
+        "timeout_ms": 3600000,
+        "cron": "5 6-18/6 * * *"
+      },
+      {
+        "name": "获取互助码",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_get_share_code.js",
+        "timeout_ms": 3600000,
+        "cron": "20 13 * * 6"
+      },
+      {
+        "name": "东东健康社区收集能量",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_health_collect.js",
+        "timeout_ms": 3600000,
+        "cron": "5-45/20 * * * *"
+      },
+      {
+        "name": "东东工厂",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_jdfactory.js",
+        "timeout_ms": 3600000,
+        "cron": "10 * * * *"
+      },
+      {
+        "name": "京东赚赚",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_jdzz.js",
+        "timeout_ms": 3600000,
+        "cron": "10 0 * * *"
+      },
+      {
+        "name": "领金贴",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_jin_tie.js",
+        "timeout_ms": 3600000,
+        "cron": "10 0 * * *"
+      },
+      {
+        "name": "京东宠汪汪",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy.js",
+        "timeout_ms": 3600000,
+        "cron": "15 0-23/2 * * *"
+      },
+      {
+        "name": "京东宠汪汪喂食",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy_feedPets.js",
+        "timeout_ms": 3600000,
+        "cron": "15 0-23/1 * * *"
+      },
+      {
+        "name": "宠汪汪积分兑换奖品",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy_reward.js",
+        "timeout_ms": 3600000,
+        "cron": "0 0-16/8 * * *"
+      },
+      {
+        "name": "宠汪汪邀请助力与赛跑助力",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy_run.js",
+        "timeout_ms": 3600000,
+        "cron": "15 10 * * *"
+      },
+      {
+        "name": "宠汪汪偷好友积分与狗粮",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_joy_steal.js",
+        "timeout_ms": 3600000,
+        "cron": "10 0-21/3 * * *"
+      },
+      {
+        "name": "京喜领88元红包",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_jxlhb.js",
+        "timeout_ms": 3600000,
+        "cron": "4 10 * * *"
+      },
+      {
+        "name": "惊喜牧场",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_jxmc.js",
+        "timeout_ms": 3600000,
+        "cron": "20 0-23/3 * * *"
+      },
+      {
+        "name": "京东快递签到",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_kd.js",
+        "timeout_ms": 3600000,
+        "cron": "10 0 * * *"
+      },
+      {
+        "name": "京东直播",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_live.js",
+        "timeout_ms": 3600000,
+        "cron": "10-20/5 12 * * *"
+      },
+      {
+        "name": "幸运大转盘",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_market_lottery.js",
+        "timeout_ms": 3600000,
+        "cron": "4 10 * * *"
+      },
+      {
+        "name": "新潮品牌狂欢",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_mcxhd.js",
+        "timeout_ms": 3600000,
+        "cron": "4 10 * * *"
+      },
+      {
+        "name": "京东摇钱树",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_moneyTree.js",
+        "timeout_ms": 3600000,
+        "cron": "3 0-23/2 * * *"
+      },
+      {
+        "name": "京东秒秒币",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_ms.js",
+        "timeout_ms": 200000,
+        "cron": "10 7 * * *"
+      },
+      {
+        "name": "东东萌宠",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_pet.js",
+        "timeout_ms": 3600000,
+        "cron": "15 6-18/6 * * *"
+      },
+      {
+        "name": "京东金融养猪猪",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_pigPet.js",
+        "timeout_ms": 3600000,
+        "cron": "12 0-23/6 * * *"
+      },
+      {
+        "name": "京东种豆得豆",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_plantBean.js",
+        "timeout_ms": 3600000,
+        "cron": "1 7-21/2 * * *"
+      },
+      {
+        "name": "京东保价",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_price.js",
+        "timeout_ms": 3600000,
+        "cron": "0 2 * * *"
+      },
+      {
+        "name": "闪购盲盒",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_sgmh.js",
+        "timeout_ms": 3600000,
+        "cron": "20 8 * * *"
+      },
+      {
+        "name": "进店领豆",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_shop.js",
+        "timeout_ms": 3600000,
+        "cron": "10 0 * * *"
+      },
+      {
+        "name": "东东小窝",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_small_home.js",
+        "timeout_ms": 3600000,
+        "cron": "16 22 * * *"
+      },
+      {
+        "name": "天天加速",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_speed.js",
+        "timeout_ms": 3600000,
+        "cron": "8 0-23/3 * * *"
+      },
+      {
+        "name": "京东极速版",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_speed_sign.js",
+        "timeout_ms": 33600000,
+        "cron": "0 7 * * *"
+      },
+      {
+        "name": "东东超市",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_superMarket.js",
+        "timeout_ms": 3600000,
+        "cron": "11 * * * *"
+      },
+      {
+        "name": "取关京东店铺商品",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_unsubscribe.js",
+        "timeout_ms": 3600000,
+        "cron": "55 23 * * *"
+      },
+      {
+        "name": "家电星推官",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_xtg.js",
+        "timeout_ms": 3600000,
+        "cron": "0 0 0 * * *"
+      },
+      {
+        "name": "家电星推官好友互助",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_xtg_help.js",
+        "timeout_ms": 3600000,
+        "cron": "0 0 0 * * *"
+      },
+      {
+        "name": "618动物联萌收集金币",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/jd_zooCollect.js",
+        "timeout_ms": 3600000,
+        "cron": "0-59/30 * * * *"
+      },
+      {
+        "name": "小米运动",
+        "script_path": "https://raw.githubusercontent.com/ChuheGit/1/main/Script/jd_scripts/backUp/xmSports.js",
+        "timeout_ms": 3600000,
+        "cron": "15 17 * * *"
+      }
+    ]
+  }
+}

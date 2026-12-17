@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Hey公考雷达！",
+  "description": "v5：支持公考雷达 6.8.0。主要功能：去除开屏、弹窗、右下角浮窗、我的页省考横条广告及底栏中间活动入口，去掉首页、国央企和我的页面图标角标，去除消息页底部推荐公告及新考试提醒红点；精选考试、首页推荐公告和我的页板块布局不动。",
+  "mitm": {
+    "hosts": [
+      "api.gongkaoleida.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "GKLD-Clean",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Gongkaoleida/GongkaoleidaPure.v5.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/api\\.gongkaoleida\\.com\\/api\\/(?:v2\\/ad\\/info|v5\\/getGlobalPopupInfo|v1\\/getUserOpenCreenAdStatus|v1\\/index\\/operate|home\\/v6\\/index|home\\/v1\\/enterprise\\/header|v5\\/my\\/index|v[\\d_]+\\/faq\\/remind\\/index|v6\\/remind\\/examDynamic)\\?",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      }
+    ]
+  }
+}

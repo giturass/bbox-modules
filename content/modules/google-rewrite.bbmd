@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google重定向",
+  "description": "CN谷歌重定向",
+  "mitm": {
+    "hosts": [
+      "www.g.cn",
+      "www.google.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/www\\.g(oogle)?\\.cn",
+        "action": "307",
+        "replacement": "https://www.google.com"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "埋堆堆",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "sfo.mddcloud.com.cn",
+      "mob.mddcloud.com.cn",
+      "toblog.ctobsnssdk.com",
+      "t-dsp.pinduoduo.com",
+      "mobads-pre-config.cdn.bcebos.com",
+      "sdk1xyajs.data.kuiniuca.com",
+      "conf-darwin.xycdn.com",
+      "*.ubixioe.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/tower\\.ubixioe\\.com\\/mob\\/mediation",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdk1xyajs\\.data\\.kuiniuca\\.com",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/mob\\.mddcloud\\.com\\.cn\\/adApi\\/advert\\/(first|third)part\\/advertList",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/t-dsp\\.pinduoduo\\.com",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/mobads-pre-config\\.cdn\\.bcebos\\.com\\/preload\\.php",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/sfo\\.mddcloud\\.com\\.cn\\/api\\/v\\d\\/sfo\\/popup_displays?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/toblog\\.ctobsnssdk\\.com",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/conf-darwin\\.xycdn\\.com",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

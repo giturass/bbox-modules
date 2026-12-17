@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "拼多多去广告",
+  "description": "拼多多去广告：过滤首页接口中明确标记的推广商品，开屏接口返回已观察到的空结果；未知结构与全广告页原样放行。",
+  "mitm": {
+    "hosts": [
+      "api.pinduoduo.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https://api\\.pinduoduo\\.com/api/cappuccino/splash(?:\\?|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "base64",
+        "data": "eyJzaXplIjowfQ=="
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PDD首页推广过滤",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pinduoduo-clean.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "pattern": "^https://api\\.pinduoduo\\.com/api/alexa/cells/hub/v3(?:\\?|$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "C&J Marketing",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-cjmarketing-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "alienskins.cn",
+              "anydeskchina.cn",
+              "betterzipcn.com",
+              "dongmansoft.com",
+              "earmasterchina.cn",
+              "folxchina.cn",
+              "hypeapp.cn",
+              "idmchina.net",
+              "imazingchina.com",
+              "luping.net.cn",
+              "mindmanager.cn",
+              "officesoftcn.com",
+              "photozoomchina.com",
+              "xitongqingli.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-cjmarketing-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

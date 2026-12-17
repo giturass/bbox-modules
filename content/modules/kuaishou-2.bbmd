@@ -1,0 +1,34 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "kuaishou Rewrite",
+  "description": "快手重写配置",
+  "mitm": {
+    "hosts": [
+      "nebula.kuaishou.com",
+      "activity.m.kuaishou.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "快手极速版",
+        "script_path": "https://raw.githubusercontent.com/GoodHolidays/Scripts/master/Task/kuaishou.js",
+        "pattern": "https:\\/\\/nebula\\.kuaishou\\.com\\/nebula\\/task\\/earning\\?",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "kuaishou",
+        "script_path": "https://raw.githubusercontent.com/GoodHolidays/Scripts/master/Task/kuaishou.js",
+        "cron": "5 0 * * *"
+      },
+      {
+        "name": "切换会话",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/switcher/box.switcher.js",
+        "cron": "6 0 * * *"
+      }
+    ]
+  }
+}

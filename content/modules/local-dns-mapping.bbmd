@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "[Sukka] Local DNS Mapping",
+  "description": "Last Updated: 2026-07-30T04:01:41.310Z",
+  "dns": {
+    "rules": [
+      {
+        "domain": "dns.alidns.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "dns.alidns.com. 60 IN A 223.5.5.5",
+          "dns.alidns.com. 60 IN A 223.6.6.6"
+        ]
+      },
+      {
+        "domain": "dns.alidns.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "dns.alidns.com. 60 IN AAAA 2400:3200:baba::1",
+          "dns.alidns.com. 60 IN AAAA 2400:3200::1"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Hey高德地图！",
+  "description": "v5：支持高德地图 17.06.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、打车页和我的页面；探索页和导航、打车等正常功能不动。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-amappure-reject",
+        "rules": [
+          {
+            "domain": [
+              "lnds.ossproxy.alibaba-inc.com",
+              "amdc.m.taobao.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-amappure-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "ai.amap.com",
+      "m5.amap.com",
+      "m5-zb.amap.com",
+      "amap-aos-info-nogw.amap.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "\"{\\\"result\\\":\\\"false\\\",\\\"code\\\":\\\"7\\\",\\\"message\\\":\\\"Not"
+      },
+      {
+        "pattern": "^https?:\\/\\/amap-aos-info-nogw\\.amap\\.com\\/ws\\/aos\\/alimama\\/splash_screen_rt",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/m5\\.amap\\.com\\/ws\\/(?:info_bff\\/rankingCard|shield\\/search_business\\/process\\/marketingOperationStructured|shield\\/search_poi\\/tips_adv|aos\\/activity\\/bus\\/sign\\/task)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/transportation\\/diversion\\/resource\\/(?:driving|bus_only_refresh)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ai\\.amap\\.com\\/v1\\/ai_rec\\/nav_start",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "AmapPure-Home",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/ai\\.amap\\.com\\/v1\\/ai_rec\\/home_qs(?:\\?|$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 2097152
+      },
+      {
+        "name": "AmapPure-Core",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/m5(?:-zb)?\\.amap\\.com\\/ws\\/(?:promotion-web\\/resource(?:\\/home)?|boss\\/car\\/order\\/content_info|shield\\/dsp\\/profile\\/index\\/nodefaasv3|faas\\/amap-navigation\\/main-page-(?:aiqs|assets))(?:\\?|$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      }
+    ]
+  }
+}

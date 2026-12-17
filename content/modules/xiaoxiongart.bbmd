@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小熊艺术",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "www.xiaoxiongmeishu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/www\\.xiaoxiongmeishu\\.com\\/api\\/(home\\/v1\\/config\\/appInit|s\\/v1\\/popup\\/createCouponPopup)",
+        "action": "reject"
+      }
+    ]
+  }
+}

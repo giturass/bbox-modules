@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "风行网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-funshion-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "pb.funshion.net.cn",
+              "ad.funshion.org.cn",
+              "adk.funshion.com",
+              "adm.funshion.com",
+              "conf.funshion.com",
+              "pub.funshion.com",
+              "vas.funshion.com",
+              "vs.funshion.com",
+              "aa0.pub.funshion.com",
+              "aa1.pub.funshion.com",
+              "rt.funshion.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-funshion-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

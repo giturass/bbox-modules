@@ -1,0 +1,381 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Cookie - All in one",
+  "description": "该模块适用于定时签到脚本的Cookie获取. 集成全部: NobyDa、Chavy以及个人收集常用签到脚本. 您可以在使用后手动将其禁用，以免产生不必要的MITM.",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com",
+      "music.163.com",
+      "c.tieba.baidu.com",
+      "weibo.com",
+      "*.iqiyi.com",
+      "*.smzdm.com",
+      "*.v2ex.com",
+      "www.52pojie.cn",
+      "*.bilibili.com",
+      "*.feng.com",
+      "*.video.qq.com",
+      "*.acfun.cn",
+      "*.rrys2019.com",
+      "mobwsa.ximalaya.com",
+      "*.rr.tv",
+      "www.flyertea.com",
+      "wapside.189.cn",
+      "sf-integral-sign-in.weixinjia.net",
+      "h5.ele.me",
+      "*.you.163.com",
+      "apk.tw",
+      "api.dongqiudi.com",
+      "*.m.163.com",
+      "user.qunar.com",
+      "yuba.douyu.com",
+      "ios.zmzapi.com",
+      "*.y.qq.com",
+      "*.csdn.net",
+      "m.ctrip.com",
+      "m.gdoil.cn",
+      "credits.bz.mgtv.com",
+      "api-takumi.mihoyo.com",
+      "act.10010.com",
+      "e.189.cn",
+      "www.maomicd.com",
+      "wx.10086.cn",
+      "mtrace.qq.com",
+      "www.lltxt.com",
+      "weclub.ccc.cmbchina.com",
+      "promotion.waimai.meituan.com",
+      "i.meituan.com",
+      "daojia.jd.com",
+      "api-hdcj.9w9.com",
+      "xiaoshuo.qm989.com",
+      "api.everphoto.cn",
+      "group.baicizhan.com",
+      "maicai.api.ddxq.mobi",
+      "pm.m.fenqile.com",
+      "ms.jr.jd.com",
+      "nebula.kuaishou.com",
+      "api.dushu.io",
+      "node.kg.qq.com",
+      "app.nio.com",
+      "wxprdapplet.gac-nio.com",
+      "activity-1.m.duiba.com.cn",
+      "m.client.10010.com",
+      "m-bean.kaola.com",
+      "110.43.90.61",
+      "zt.wps.cn",
+      "passport.suning.com",
+      "luckman.suning.com",
+      "sign.suning.com",
+      "gameapi.suning.com",
+      "m.ximalaya.com",
+      "iphone.myzaker.com",
+      "draw.jdfcloud.com",
+      "sapi.beingfine.cn",
+      "icbc1.wlphp.com",
+      "wx.17u.cn",
+      "frodo.douban.com",
+      "mcs-mimp-web.sf-express.com",
+      "gameapi.hellobike.com",
+      "mwegame.qq.com",
+      "api.1sapp.com",
+      "tieba.baidu.com",
+      "app.jf.360.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "JD_DailyBonus.js",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js",
+        "pattern": "https:\\/\\/api\\.m\\.jd\\.com\\/client\\.action.*functionId=signBean(Index|GroupStageIndex)",
+        "phase": "request"
+      },
+      {
+        "name": "tieba.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/tieba/tieba.cookie.js",
+        "pattern": "^https?:\\/\\/tieba\\.baidu\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "iQIYI_GetCookie.js",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/iQIYI-DailyBonus/iQIYI_GetCookie.js",
+        "pattern": "https?:\\/\\/.*\\.iqiyi\\.com\\/.*authcookie=",
+        "phase": "request"
+      },
+      {
+        "name": "Get-Cookie.js",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/52pojieDailyBonus/Get-Cookie.js",
+        "pattern": "https:\\/\\/www\\.52pojie\\.cn\\/home\\.php\\?",
+        "phase": "request"
+      },
+      {
+        "name": "tieba.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/tieba/tieba.cookie.js",
+        "pattern": "^https?:\\/\\/tieba\\.baidu\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "neteasemusic.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/neteasemusic/neteasemusic.cookie.js",
+        "pattern": "^https?:\\/\\/music\\.163\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "smzdm.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/smzdm/smzdm.cookie.js",
+        "pattern": "^https:\\/\\/www\\.smzdm\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "v2ex.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/v2ex/v2ex.cookie.js",
+        "pattern": "^https:\\/\\/www\\.v2ex\\.com\\/mission\\/daily",
+        "phase": "request"
+      },
+      {
+        "name": "bilibili.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/bilibili/bilibili.cookie.js",
+        "pattern": "^https:\\/\\/(www|live)\\.bilibili\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "feng.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/feng/feng.cookie.js",
+        "pattern": "^https:\\/\\/(www\\.)?feng\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "videoqq.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/videoqq/videoqq.cookie.js",
+        "pattern": "^https:\\/\\/access.video.qq.com\\/user\\/auth_refresh",
+        "phase": "request"
+      },
+      {
+        "name": "acfun.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/acfun/acfun.cookie.js",
+        "pattern": "^https:\\/\\/api\\-new\\.app\\.acfun\\.cn\\/rest\\/app\\/user\\/personalInfo",
+        "phase": "request"
+      },
+      {
+        "name": "zimuzu.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/zimuzu/zimuzu.cookie.js",
+        "pattern": "^https?:\\/\\/(www\\.)?rrys2019\\.com\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "zimuzu.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/zimuzu/zimuzu.cookie.js",
+        "pattern": "^http:\\/\\/ios.zmzapi.com\\/index.php.*a=(mobile_)?login",
+        "phase": "request"
+      },
+      {
+        "name": "ximalaya.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/ximalaya/ximalaya.cookie.js",
+        "pattern": "^https?:\\/\\/.*\\/mobile\\-user\\/homePage\\/.*",
+        "phase": "request"
+      },
+      {
+        "name": "rrtv.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/rrtv/rrtv.cookie.js",
+        "pattern": "^https:\\/\\/api\\.rr\\.tv\\/user\\/profile",
+        "phase": "request"
+      },
+      {
+        "name": "flyertea.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/flyertea/flyertea.cookie.js",
+        "pattern": "^https:\\/\\/www\\.flyertea\\.com\\/source\\/plugin\\/mobile\\/mobile\\.php\\?module=getdata&.*",
+        "phase": "request"
+      },
+      {
+        "name": "sfexpress.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/sfexpress/sfexpress.cookie.js",
+        "pattern": "^https:\\/\\/sf-integral-sign-in.weixinjia.net\\/app\\/index",
+        "phase": "request"
+      },
+      {
+        "name": "sfexpress.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/sfexpress/sfexpress.cookie.js",
+        "pattern": "^https:\\/\\/mcs-mimp-web.sf-express.com\\/mcs-mimp\\/share\\/(.*?)Redirect",
+        "phase": "request"
+      },
+      {
+        "name": "10000.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/10000/10000.cookie.js",
+        "pattern": "^https:\\/\\/wapside.189.cn:9001\\/api\\/home\\/homeInfo",
+        "phase": "request"
+      },
+      {
+        "name": "10000.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/10000/10000.cookie.js",
+        "pattern": "^https:\\/\\/wapside.189.cn:9001\\/api\\/home\\/homeInfo",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "dongqiudi.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/dongqiudi/dongqiudi.cookie.js",
+        "pattern": "^https:\\/\\/api\\.dongqiudi\\.com\\/v2\\/user\\/is_login",
+        "phase": "request"
+      },
+      {
+        "name": "yanxuan.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/yanxuan/yanxuan.cookie.js",
+        "pattern": "^https:\\/\\/m\\.you\\.163\\.com\\/xhr\\/points\\/index\\.json",
+        "phase": "request"
+      },
+      {
+        "name": "apktw.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/apktw/apktw.cookie.js",
+        "pattern": "^https:\\/\\/apk\\.tw\\/?.?",
+        "phase": "request"
+      },
+      {
+        "name": "qunar.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qunar/qunar.cookie.js",
+        "pattern": "^https:\\/\\/user.qunar.com\\/webapi\\/member\\/signNewIndex.htm",
+        "phase": "request"
+      },
+      {
+        "name": "10086.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/10086/10086.cookie.js",
+        "pattern": "^http:\\/\\/wx.10086.cn\\/website\\/taskCenter\\/index\\?",
+        "phase": "request"
+      },
+      {
+        "name": "10086.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/achived/10086/10086.cookie.js",
+        "pattern": "^http:\\/\\/wx.10086.cn\\/website\\/taskCenter\\/sign\\?",
+        "phase": "request"
+      },
+      {
+        "name": "wmmeituan.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wmmeituan/wmmeituan.cookie.js",
+        "pattern": "^https:\\/\\/promotion.waimai.meituan.com\\/playcenter\\/signIn\\/entry",
+        "phase": "request"
+      },
+      {
+        "name": "wmmeituan.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wmmeituan/wmmeituan.cookie.js",
+        "pattern": "^https:\\/\\/promotion.waimai.meituan.com\\/playcenter\\/signIn\\/doaction",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "neteasenews.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/neteasenews/neteasenews.cookie.js",
+        "pattern": "^https:\\/\\/c\\.m\\.163\\.com\\/uc\\/api\\/sign\\/v2\\/commit",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "qqmusic.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qqmusic/qqmusic.cookie.js",
+        "pattern": "^https:\\/\\/u.y.qq.com\\/cgi\\-bin\\/musicu.fcg",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "qqmusic.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qqmusic/qqmusic.cookie.js",
+        "pattern": "^https:\\/\\/u.y.qq.com\\/cgi\\-bin\\/musicu.fcg",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "meituan.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/meituan/meituan.cookie.js",
+        "pattern": "^https:\\/\\/i.meituan.com\\/evolve\\/signin\\/signpost\\/",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "hdl.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/haidilao/hdl.js",
+        "pattern": "^https:\\/\\/activity-1\\.m\\.duiba\\.com\\.cn\\/signactivity\\/doSign$",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "wykl.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wykl/wykl.cookie.js",
+        "pattern": "^https:\\/\\/m-bean\\.kaola\\.com/m/point/sign\\.html",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "wps.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wps/wps.cookie.js",
+        "pattern": "^https:\\/\\/zt.wps.cn\\/2018\\/ldocer_check_in\\/api\\/act_list",
+        "phase": "request"
+      },
+      {
+        "name": "wps.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/wps/wps.cookie.js",
+        "pattern": "^https:\\/\\/zt.wps.cn\\/2018\\/clock_in\\/api\\/sign_up",
+        "phase": "request"
+      },
+      {
+        "name": "qtt.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qtt/qtt.cookie.js",
+        "pattern": "^https:\\/\\/api\\.1sapp\\.com\\/sign\\/info?",
+        "phase": "request"
+      },
+      {
+        "name": "qtt.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qtt/qtt.cookie.js",
+        "pattern": "^https:\\/\\/api\\.1sapp\\.com\\/content\\/readV2?",
+        "phase": "request"
+      },
+      {
+        "name": "qtt.cookie.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/qtt/qtt.cookie.js",
+        "pattern": "^https:\\/\\/api\\.1sapp\\.com\\/x\\/feed\\/getReward?",
+        "phase": "request"
+      },
+      {
+        "name": "ctrip_cookie.js",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/ctrip_cookie.js",
+        "pattern": "https:\\/\\/m\\.ctrip\\.com\\/restapi\\/soa2\\/14946\\/json\\/userBaseInfo",
+        "phase": "request"
+      },
+      {
+        "name": "jdczfcookie.js",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/jdczfcookie.js",
+        "pattern": "^https:\\/\\/ms\\.jr\\.jd\\.com\\/gw\\/generic\\/bt\\/h5\\/m\\/queryUserSignFlow",
+        "phase": "request"
+      },
+      {
+        "name": "icbc_cookie.js",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/icbc_cookie.js",
+        "pattern": "^https:\\/\\/icbc1\\.wlphp\\.com:8444\\/js\\/api\\/index\\/signIn",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "jddj.js",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/jddj.js",
+        "pattern": "https:\\/\\/daojia\\.jd\\.com\\/client\\?_jdrandom=\\d{13}&functionId=%2Fsignin",
+        "phase": "request"
+      },
+      {
+        "name": "kuaishou.js",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/kuaishou.js",
+        "pattern": "https:\\/\\/nebula\\.kuaishou\\.com\\/rest\\/n\\/nebula\\/activity\\/earn\\/overview",
+        "phase": "request"
+      },
+      {
+        "name": "xmspeed.js",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/xmspeed.js",
+        "pattern": "https:\\/\\/m\\.ximalaya\\.com\\/speed\\/task-center\\/account\\/coin",
+        "phase": "request"
+      },
+      {
+        "name": "cmbchina.js",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Task/cmbchina.js",
+        "pattern": "https://weclub\\.ccc\\.cmbchina.com/SCRMCustomActivityFront/checkin/request/get-home-data\\.json\\?activityCode=checkin",
+        "phase": "request"
+      }
+    ]
+  }
+}

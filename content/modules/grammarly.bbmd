@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Grammarly Unlock",
+  "description": "Unlock Grammarly",
+  "mitm": {
+    "hosts": [
+      "subscription.grammarly.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "grammarly.js",
+        "script_path": "https://raw.githubusercontent.com/cpphut/surge-scripts/main/js/grammarly.js",
+        "pattern": "^https:\\/\\/subscription\\.grammarly\\.com\\/api\\/v1\\/subscription",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "178游戏网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-178game-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "market.178.com",
+              "tuiguang.178.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-178game-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

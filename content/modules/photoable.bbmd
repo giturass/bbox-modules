@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Photoable",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-photoable-reject",
+        "rules": [
+          {
+            "domain": [
+              "regist.fotoable.com",
+              "cdn.adapi.fotoable.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-photoable-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

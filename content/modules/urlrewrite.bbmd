@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "URL Rewrite",
+  "description": "Google 地址重定向",
+  "mitm": {
+    "hosts": [
+      "www.google.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(www.)?(g|google)\\.cn",
+        "action": "302",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "^https?:\\/\\/(ditu|maps).google\\.cn",
+        "action": "302",
+        "replacement": "https://maps.google.com"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "实时油价模块",
+  "description": "显示本省实时油价 请在参数内填写省份拼音与城市拼音（如：hainan / haikou）",
+  "scripts": {
+    "generic": [
+      {
+        "name": "YJ",
+        "script_path": "https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil-Price.js",
+        "timeout_ms": 5000,
+        "argument": "填写省份拼音/填写城市拼音"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "YJ",
+      "script": "YJ",
+      "update_interval": 43200
+    }
+  ]
+}

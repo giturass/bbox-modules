@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " iRingo: 📍 Location",
+  "description": "自定义「定位服务」\\n通过「基于网络的地区检测」结果始终为用户设置的地区。",
+  "mitm": {
+    "hosts": [
+      "gspe1-ssl.ls.apple.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "📍 Location.pep.gcc.response",
+        "script_path": "https://github.com/NSRingo/GeoServices/releases/latest/download/response.bundle.js",
+        "argument": "PEP.GCC=US",
+        "pattern": "^https?:\\/\\/gspe1-ssl\\.ls\\.apple\\.com\\/pep\\/gcc",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

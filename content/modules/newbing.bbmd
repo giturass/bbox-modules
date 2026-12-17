@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "New Bing for other browsers",
+  "description": "Unlock browser restrictions for new bing AI search.",
+  "mitm": {
+    "hosts": [
+      "www.bing.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/www\\.bing\\.com\\/(search|new)",
+        "phase": "request",
+        "operation": "replace_regex",
+        "header": "User-Agent",
+        "regex": "^\\w+\\/[0-9\\.\\s]+\\((\\w+);.+",
+        "replacement": "Mozilla/5.0 ($1; Intel Mac OS X 10_12_6) AppleWebKit/537.36 Chrome/110.0 Safari/537.36 Edg/110.0"
+      }
+    ]
+  }
+}

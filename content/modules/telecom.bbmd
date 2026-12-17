@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国电信@prod",
+  "description": "中国电信@author=gsonhub @version=rmup",
+  "scripts": {
+    "http": [
+      {
+        "name": "telecom-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/telecom.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/10000\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "telecom-for-cron",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/telecom.js?v=rmup",
+        "timeout_ms": 10000,
+        "cron": "*/5 * * * *"
+      }
+    ]
+  }
+}

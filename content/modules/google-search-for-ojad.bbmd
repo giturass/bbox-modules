@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for ojad: www.gavo.t.u-tokyo.ac.jp/ojad/",
+  "description": "Prefix search query with \"ojad \" to search https://www.gavo.t.u-tokyo.ac.jp/ojad/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=ojad(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:$1"
+      }
+    ]
+  }
+}

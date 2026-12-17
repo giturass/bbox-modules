@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Imgur Direct Link",
+  "description": "Imgur 图片直接链接",
+  "mitm": {
+    "hosts": [
+      "i.imgur.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https://i\\.imgur\\.com/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      },
+      {
+        "pattern": "^https://i\\.imgur\\.com/",
+        "phase": "request",
+        "operation": "add",
+        "header": "Referer",
+        "value": "https://imgur.com/"
+      }
+    ]
+  }
+}

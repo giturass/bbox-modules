@@ -1,0 +1,58 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Youtube (Music) Enhance",
+  "description": "适用于 Youtube & Youtube Music",
+  "route": {
+    "rules": [
+      {
+        "action": "reject",
+        "network": "udp",
+        "domain_suffix": "googlevideo.com"
+      },
+      {
+        "action": "reject",
+        "network": "udp",
+        "domain": "youtubei.googleapis.com"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.googlevideo.com",
+      "youtubei.googleapis.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/initplayback.+&oad",
+        "data_type": "text",
+        "data": ""
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Youtube 请求",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(browse|next|player|reel\\/reel_watch_sequence|get_watch)",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "Youtube 响应",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js",
+        "argument": "{\"lyricLang\":\"zh-Hans\",\"captionLang\":\"zh-Hans\",\"blockUpload\":true,\"blockImmersive\":true,\"debug\":false}",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(browse|next|player|search|reel\\/reel_watch_sequence|guide|account\\/get_setting|get_watch)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

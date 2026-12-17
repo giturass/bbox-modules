@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "金融界",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-jrj-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "same.jrj.com.cn",
+              "same01.jrj.com.cn",
+              "same02.jrj.com.cn",
+              "same03.jrj.com.cn",
+              "8.jrj.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-jrj-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

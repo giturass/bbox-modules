@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Block Qinlin AD",
+  "description": "Block Qinlin AD in miniApp and others",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-qinlin-reject",
+        "rules": [
+          {
+            "domain": [
+              "mallapi.qinlinkeji.com",
+              "mall-dsp.qinlinkeji.com"
+            ],
+            "domain_suffix": [
+              "qadx.qinlinad.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-qinlin-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mobileapi.qinlinkeji.com",
+      "qapp.qinlinkeji.com"
+    ]
+  }
+}

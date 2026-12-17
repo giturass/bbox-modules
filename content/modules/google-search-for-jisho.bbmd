@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for jisho: jisho.org",
+  "description": "Prefix search query with \"jisho \" to search jisho.org",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=jisho(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://jisho.org/search/$1"
+      }
+    ]
+  }
+}

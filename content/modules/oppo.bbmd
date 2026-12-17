@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "OPPO",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-oppo-reject",
+        "rules": [
+          {
+            "domain": [
+              "adsfs.oppomobile.com"
+            ],
+            "domain_suffix": [
+              "ads.oppomobile.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-oppo-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

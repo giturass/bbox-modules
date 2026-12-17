@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "完美世界电竞",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.wmpvp.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.wmpvp\\.com\\/api\\/v\\d\\/config\\/promote",
+        "action": "reject"
+      }
+    ]
+  }
+}

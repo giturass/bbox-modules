@@ -1,0 +1,223 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "国内App去广告综合包_稳定版",
+  "description": "修复断网问题：移除推送/统计SDK拦截，移除过时抖音重写，仅拦截明确广告平台，防检测不影响正常使用",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-app-2-reject",
+        "rules": [
+          {
+            "domain": [
+              "extlog.snssdk.com",
+              "mcs.snssdk.com",
+              "lf-ad-ies.bytecdn.cn",
+              "afd.baidu.com",
+              "als.baidu.com",
+              "bgg.baidu.com",
+              "cpro.baidustatic.com",
+              "mobads.baidu.com",
+              "mobads-logs.baidu.com",
+              "wn.pos.baidu.com",
+              "dig.bdurl.net",
+              "sdk.e.qq.com",
+              "tangram.e.qq.com",
+              "pgdt.gtimg.cn",
+              "pgdt.ugdtimg.com",
+              "qzs.gdtimg.com",
+              "qzs.qq.com",
+              "adsmind.gdtimg.com",
+              "adsmind.ugdtimg.com",
+              "tmead.y.qq.com",
+              "tmeadbak.y.qq.com",
+              "tmeadcomm.y.qq.com",
+              "gdfp.gifshow.com",
+              "open.e.kuaishou.com",
+              "open.e.kuaishou.cn",
+              "adtrack.e.kuaishou.com",
+              "et.tanx.com",
+              "df.tanx.com",
+              "opehs.tanx.com",
+              "beacon-api.aliyuncs.com",
+              "ossgw.alicdn.com",
+              "hudong.alicdn.com",
+              "nex.163.com",
+              "iad.g.163.com",
+              "al-log.d.meituan.net",
+              "dsp-x.jd.com",
+              "im-x.jd.com",
+              "appcloud2.zhihu.com",
+              "m-cloud.zhihu.com",
+              "un-acs.youku.com",
+              "ems.youku.com",
+              "api-163.biliapi.net"
+            ],
+            "domain_suffix": [
+              "pangle.io",
+              "byteadverts.com",
+              "ctobsnssdk.com",
+              "bds.snssdk.com",
+              "union.baidu.com",
+              "union.baidu.cn",
+              "gdt.qq.com",
+              "l.qq.com",
+              "ugdtimg.com",
+              "imtmp.net",
+              "partner.gifshow.com",
+              "adukwai.com",
+              "adkwai.com",
+              "ad.xiaomi.com",
+              "inmobi.com",
+              "inmobi.cn",
+              "applovin.com",
+              "tapjoy.com",
+              "doubleclick.net",
+              "googlesyndication-cn.com",
+              "amazon-adsystem.com",
+              "miaozhen.com",
+              "domob.cn",
+              "adwangmai.com",
+              "sigmob.cn",
+              "tradplusad.com",
+              "toponadss.com",
+              "anythinktech.com",
+              "applvn.com",
+              "moloco.com",
+              "rixengine.com"
+            ],
+            "domain_keyword": [
+              "pangle",
+              "pangolin",
+              "-ad-sign.byteimg.com",
+              "asiad.byteactivity",
+              "splashad",
+              "launchad",
+              "openad",
+              "startupad",
+              "bootad",
+              "initad",
+              "splash_screen",
+              "app_start",
+              "alimama/splash"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-app-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.uve.weibo.com",
+      "api.weibo.cn",
+      "mapi.weibo.com",
+      "aweme.snssdk.com",
+      "edith.xiaohongshu.com",
+      "*.xiaohongshu.com",
+      "mp.weixin.qq.com",
+      "video-dsp.pddpic.com",
+      "t-dsp.pinduoduo.com",
+      "images.pinduoduo.com",
+      "api-163.biliapi.net",
+      "un-acs.youku.com",
+      "ems.youku.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/video-dsp\\.pddpic\\.com\\/market-dsp-video\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/t-dsp\\.pinduoduo\\.com\\/dspcb\\/i\\/mrk_",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/images\\.pinduoduo\\.com\\/mrk\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/images\\.pinduoduo\\.com\\/marketing_api\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api-163\\.biliapi\\.net\\/cover",
+        "action": "reject-tinygif"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "微博开屏",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_launch.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博信息流",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_ad.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://m?api\\.weibo\\.c(n|om)/2/(statuses/(unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|searchall|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist)|video/tiny_stream_video_list|photo/info|remind/unread_count)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "抖音去广告",
+        "script_path": "https://Choler.github.io/Surge/Script/douyin.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/aweme\\.snssdk\\.com\\/aweme\\/v1\\/(feed|aweme\\/post|follow\\/feed|nearby\\/feed|search\\/item|general\\/search\\/single|hot\\/search\\/video\\/list)\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书开屏",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 30000,
+        "pattern": "^https?:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/system_service\\/config\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书搜索",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 30000,
+        "pattern": "^https?:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/search\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书信息流",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 30000,
+        "pattern": "^https?:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/(feed|note\\/feed|homefeed)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微信公众号",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/Wechat.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/getappmsgad",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "百度UA",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/asset/BaiduChangeUA.js",
+        "pattern": "^https?:\\/\\/(?!d\\.pcs).*(?<!map)\\.baidu\\.com",
+        "phase": "request"
+      }
+    ]
+  }
+}

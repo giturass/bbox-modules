@@ -1,0 +1,71 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "华住会",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "appapi.huazhu.com",
+      "hweb-hotel.huazhu.com",
+      "hweb-manager.huazhu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/appapi\\.huazhu\\.com:\\d+\\/client\\/app\\/getAppStartPage\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/hweb-hotel\\.huazhu\\.com\\/home\\/queryRecommond",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/hweb-manager\\.huazhu\\.com\\/notice\\/getAppPopupNotifyAlert",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/hweb-manager\\.huazhu\\.com\\/bundle\\/upgrade\\/check",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/hweb-manager\\.huazhu\\.com\\/hotels\\/ad\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "央视网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-cctv-reject",
+        "rules": [
+          {
+            "domain": [
+              "galaxy.bjcathay.com",
+              "mdrecv.app.cntvwb.cn",
+              "sdapprecv.app.cntvwb.cn",
+              "vdapprecv.app.cntvwb.cn"
+            ],
+            "domain_suffix": [
+              "a.cctv.com",
+              "ad.cctv.com",
+              "ad.cntv.cn",
+              "ad-cdn.cctv.com",
+              "ad-cdn_core.cctv.com",
+              "ad_core.cctv.com",
+              "ad_m.cctv.com",
+              "adguanggao.eee114.com",
+              "afp.qiyi.com",
+              "cctv.adsunion.com",
+              "d.cntv.cn",
+              "de.pandora.xiaomi.com",
+              "mishop.pandora.xiaomi.com",
+              "cws-cctv.conviva.com",
+              "mdrecv.app.cntvwb.cn",
+              "sdapprecv.app.cntvwb.cn",
+              "vdapprecv.app.cntvwb.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-cctv-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "www.cntv.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/www\\.cntv\\.cn\\/nettv\\/adp\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

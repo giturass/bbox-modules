@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "GoogleCN2COM",
+  "description": "Google 搜索从 google.cn 自动跳转到 google.com",
+  "mitm": {
+    "hosts": [
+      "google.cn",
+      "*.google.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(www\\.)?google\\.cn(\\/.*)?$",
+        "action": "302",
+        "replacement": "https://www.google.com$2"
+      }
+    ]
+  }
+}

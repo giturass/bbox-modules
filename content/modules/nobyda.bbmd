@@ -1,0 +1,94 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "NobyDa",
+  "description": "改写自 NobyDa Script（Quantumult X）；扫描全能王 pro / 去微博应用内广告 / Netflix评分 / VSCO会员解锁等",
+  "mitm": {
+    "hosts": [
+      "zhuanlan.zhihu.com",
+      "oia.zhihu.com",
+      "link.zhihu.com",
+      "api.weibo.cn",
+      "mapi.weibo.com",
+      "*.uve.weibo.com",
+      "www.zhihu.com",
+      "api.zhihu.com",
+      "vsco.co",
+      "api.meiease.c*",
+      "ios*.prod.ftl.netflix.com",
+      "api.revenuecat.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "https://www\\.zhihu\\.com/api/v4/questions/\\d+/related-readings",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://www\\.zhihu\\.com/api/v4/answers/\\d+/related-readings",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://www\\.zhihu\\.com/commercial_api/banners_v3/mobile_banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://zhuanlan\\.zhihu\\.com/api/articles/\\d+/recommendation",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "VSCO滤镜VIP",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/vsco.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/(api\\.revenuecat\\.com\\/v\\d\\/subscribers|vsco\\.co\\/api\\/subscriptions\\/\\d\\.\\d\\/user-subscriptions)\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "扫描全能王 pro",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/(api|api-cs)\\.intsig\\.net\\/purchase\\/cs\\/query_property\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "去微博应用内广告 (yichahucha)",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_launch.js",
+        "script_update_interval": 0,
+        "pattern": "^https?://(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "去微博应用内广告 (yichahucha)",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_ad.js",
+        "script_update_interval": 0,
+        "pattern": "^https?://m?api\\.weibo\\.c(n|om)/2/(statuses/(unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|searchall|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist)|video/tiny_stream_video_list|photo/info|remind/unread_count)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Netflix评分 (yichahucha)",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "script_update_interval": 0,
+        "pattern": "^https?://ios[-\\w]*\\.prod\\.ftl\\.netflix\\.com/iosui/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "Netflix评分 (yichahucha)",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "script_update_interval": 0,
+        "pattern": "^https?://ios[-\\w]*\\.prod\\.ftl\\.netflix\\.com/iosui/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

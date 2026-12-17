@@ -1,0 +1,17 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "地区节点综合排名",
+  "description": "检测每个地区节点的流媒体通过率和延迟，综合评分排名后自动连接最优节点",
+  "scripts": {
+    "event": [
+      {
+        "name": "region-rank-network",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/e73a6960609d44ded72ffa64caec43315c7b512b/region-streaming-rank.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 300000,
+        "event": "network-changed"
+      }
+    ]
+  }
+}

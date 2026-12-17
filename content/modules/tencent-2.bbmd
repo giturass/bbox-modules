@@ -1,0 +1,42 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯大王卡动态免流@prod",
+  "description": "腾讯大王卡动态免流@author=gsonhub @version=rmup",
+  "scripts": {
+    "http": [
+      {
+        "name": "tencent-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/tencent.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/tencent\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "tencent-for-cron1",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/tencent.js?v=rmup",
+        "timeout_ms": 30000,
+        "argument": "network-check",
+        "cron": "*/1 * * * *"
+      },
+      {
+        "name": "tencent-for-cron5",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/tencent.js?v=rmup",
+        "timeout_ms": 30000,
+        "argument": "network-token",
+        "cron": "*/10 * * * *"
+      }
+    ],
+    "event": [
+      {
+        "name": "tencent-network-changed",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/tencent.js?v=rmup",
+        "argument": "network-changed",
+        "event": "network-changed"
+      }
+    ]
+  }
+}

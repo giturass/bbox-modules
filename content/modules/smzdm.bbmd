@@ -1,0 +1,108 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "什么值得买",
+  "description": "每日自动签到+去广告",
+  "mitm": {
+    "hosts": [
+      "zhiyou.smzdm.com",
+      "app-api.smzdm.com",
+      "homepage-api.smzdm.com",
+      "haojia-api.smzdm.com",
+      "haojia.m.smzdm.com",
+      "baike-api.smzdm.com",
+      "s-api.smzdm.com",
+      "zhiyou.m.smzdm.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/other_modul",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/user_related_modul",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/wiki_related_modul",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "什么值得买_获取cookie",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_daily.js",
+        "pattern": "^https?:\\/\\/zhiyou\\.smzdm\\.com\\/user\\/?$",
+        "phase": "request"
+      },
+      {
+        "name": "什么值得买_开屏去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/app-api\\.smzdm\\.com\\/util\\/loading",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买_首页去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/homepage-api\\.smzdm\\.com\\/v3\\/home",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买_好价去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/haojia-api\\.smzdm\\.com\\/home\\/list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买_好价详情页去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/article_releated_modul",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买_百科去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/baike-api\\.smzdm\\.com\\/home_v3\\/list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买_搜索结果去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/s-api\\.smzdm\\.com\\/sou\\/list_v10",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买_搜索标签去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/s-api\\.smzdm\\.com\\/sou\\/filter\\/tags\\/hot_tags",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买_值会员权益中心banner去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_remove_ads.js",
+        "pattern": "^https?:\\/\\/zhiyou\\.m\\.smzdm\\.com\\/user\\/vip\\/ajax_get_banner",
+        "phase": "response",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "什么值得买_每日签到",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/smzdm/smzdm_daily.js",
+        "timeout_ms": 120000,
+        "cron": "5 0 * * *"
+      }
+    ]
+  }
+}

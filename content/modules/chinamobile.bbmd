@@ -1,0 +1,53 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国移动",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-chinamobile-reject",
+        "rules": [
+          {
+            "ip_cidr": [
+              "120.240.95.37/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-chinamobile-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "client.app.coc.10086.cn",
+      "app.10086.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/explorePage\\/getAdverList",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(client\\.app\\.coc|app)\\.10086\\.cn\\/biz-orange\\/DN\\/emotionMarket",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/init\\/startInit",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

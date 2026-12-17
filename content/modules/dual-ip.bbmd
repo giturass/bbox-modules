@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "双出口 IP 面板",
+  "description": "双出口面板：分别显示两路出口的 IP、IPv4/IPv6、国家省市、运营商、ASN、时区与每路查询耗时，右上角可立即刷新。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "双出口 IP 查询",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/dual-ip-panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 15000,
+        "argument": "Proxy"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "双出口 IP 面板",
+      "title": "双出口 IP · 详细",
+      "content": "DIRECT 与代理出口等待查询…\\n点右上角刷新按钮查询",
+      "style": "info",
+      "script": "双出口 IP 查询",
+      "update_interval": 600
+    }
+  ]
+}

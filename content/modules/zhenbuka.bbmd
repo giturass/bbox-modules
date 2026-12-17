@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "真不卡",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-zhenbuka-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ttayy.cn",
+              "zhengxiaoliu.top"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-zhenbuka-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

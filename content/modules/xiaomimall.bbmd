@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小米商城",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.m.mi.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "小米商城",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.m\\.mi\\.com\\/v1\\/app\\/start",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

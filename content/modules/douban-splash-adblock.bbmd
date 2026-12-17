@@ -1,0 +1,11 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "豆瓣开屏广告过滤",
+  "description": "清空豆瓣开屏预加载与展示接口的广告；需 Surge iOS 5.14.0+，开启重写与 MITM 并信任证书。只解密 api.douban.com。已缓存广告可能需要后续启动才消失。",
+  "mitm": {
+    "hosts": [
+      "api.douban.com"
+    ]
+  }
+}

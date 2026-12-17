@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿里网盘签到token获取测试",
+  "description": "阿里网盘签到token获取测试",
+  "mitm": {
+    "hosts": [
+      "auth.aliyundrive.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "阿里网盘签到cookie获取",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/debug/aDriveCheckIn/aDriveCheckin_test.js",
+        "pattern": "^https:\\/\\/auth\\.aliyundrive\\.com\\/v2\\/account\\/token",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

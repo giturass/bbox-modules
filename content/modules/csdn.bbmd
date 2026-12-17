@@ -1,0 +1,53 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "CSDN",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-csdn-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.csdn.net",
+              "counter.csdn.net",
+              "dc.csdn.net",
+              "dc2.csdn.net",
+              "medal.blog.csdn.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-csdn-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "app-gw.csdn.net",
+      "gw.csdn.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/app-gw\\.csdn\\.net\\/silkroad-api\\/api\\/v\\d\\/assemble\\/list\\/pub\\/channel\\/app_open_screen_ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app-gw\\.csdn\\.net\\/abtesting\\/v2\\/getList?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gw\\.csdn\\.net\\/cms-app\\/v\\d+\\/home_page\\/open_advertisement",
+        "action": "reject"
+      }
+    ]
+  }
+}

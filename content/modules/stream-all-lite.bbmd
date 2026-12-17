@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "流媒体解锁检测Lite",
+  "description": "信息面板",
+  "scripts": {
+    "generic": [
+      {
+        "name": "Stream-All-Lite",
+        "script_path": "https://raw.githubusercontent.com/githubdulong/Script/master/Stream-All.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "argument": "title=流媒体解锁检测&icon=play.tv.fill&color=#D22F28"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Stream-All-Lite",
+      "script": "Stream-All-Lite",
+      "update_interval": 7200
+    }
+  ]
+}

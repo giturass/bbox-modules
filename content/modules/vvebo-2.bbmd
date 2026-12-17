@@ -1,0 +1,47 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "VVebo",
+  "description": "Fix the problem that VVebo can't see other users' timeline",
+  "mitm": {
+    "hosts": [
+      "api.weibo.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "VVebo1",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/remind\\/unread_count\\?",
+        "phase": "request"
+      },
+      {
+        "name": "VVebo2",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/statuses\\/user_timeline\\?",
+        "phase": "request"
+      },
+      {
+        "name": "VVebo3",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/profile\\/statuses\\/tab\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "VVebo4",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-user-timeline.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/users\\/show\\?",
+        "phase": "request"
+      },
+      {
+        "name": "VVebo5",
+        "script_path": "https://raw.githubusercontent.com/suiyuran/stash/main/scripts/fix-vvebo-fans.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/cardlist\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

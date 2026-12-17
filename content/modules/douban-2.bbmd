@@ -1,0 +1,75 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "豆瓣",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-douban-2-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "erebor.douban.com",
+              "ad.doubanio.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-douban-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.douban.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/img\\d\\.doubanio\\.com\\/view\\/dale-online\\/dale_ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/frodo\\.douban\\.com\\/api\\/v2\\/movie\\/banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/erebor\\.douban\\.com\\/count\\/\\?ad=",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.douban\\.com\\/v\\d\\/app_ads\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.douban\\.com\\/b.*\\/common_ads\\?.*",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

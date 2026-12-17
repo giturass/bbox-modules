@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯乘车码",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "ccmsupport-sz.tenpay.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/ccmsupport-sz\\.tenpay\\.com\\/cgi-bin\\/common\\/ccm_page_element.cgi",
+        "action": "reject"
+      }
+    ]
+  }
+}

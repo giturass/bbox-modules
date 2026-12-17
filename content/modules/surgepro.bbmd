@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Surge Pro",
+  "description": "显示Surge的启动时间",
+  "scripts": {
+    "generic": [
+      {
+        "name": "SurgePro_ReloadProfile",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Surge-Pro/Moore/SurgePro.js",
+        "timeout_ms": 10000,
+        "argument": "icon=paperplane.circle&color=#f6c970"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "SurgePro_ReloadProfile",
+      "script": "SurgePro_ReloadProfile",
+      "update_interval": 1
+    }
+  ]
+}

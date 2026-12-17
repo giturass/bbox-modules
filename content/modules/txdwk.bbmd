@@ -1,0 +1,35 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯大王卡动态免流@prod",
+  "description": "腾讯大王卡动态免流@author=gsonhub @version=mvsj",
+  "scripts": {
+    "http": [
+      {
+        "name": "txdwk-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/txdwk.js?v=mvsj",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/txdwk\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "txdwk-for-cron",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/txdwk.js?v=mvsj",
+        "timeout_ms": 30000,
+        "argument": "auto",
+        "cron": "*/1 * * * *"
+      }
+    ],
+    "event": [
+      {
+        "name": "txdwk-network-changed",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/txdwk.js?v=mvsj",
+        "argument": "auto",
+        "event": "network-changed"
+      }
+    ]
+  }
+}

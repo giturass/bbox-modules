@@ -1,0 +1,102 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "书旗小说",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-shuqinovel-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ut2.shuqistat.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-shuqinovel-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "ut2.shuqistat.com",
+      "dsp.toutiao.com",
+      "sf3-be-pack.pglstatp-toutiao.com",
+      "api-access.pangolin-sdk-toutiao.com",
+      "sq.sljkj.com",
+      "ocean.shuqireader.com",
+      "img-tailor.11222.cn",
+      "message.shuqireader.com",
+      "feedback.uc.cn",
+      "*.shuqireader.com",
+      "101.91.69.26"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/ut2\\.shuqistat\\.com\\/.+\\.gif",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dsp\\.toutiao\\.com\\/api\\/xunfei\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sf3-be-pack\\.pglstatp-toutiao\\.com\\/img\\/ad\\.union\\.api",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-access\\.pangolin-sdk-toutiao\\.com\\/api\\/ad\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sq\\.sljkj\\.com\\/api\\/sdk\\/ads2",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ocean\\.shuqireader\\.com\\/api\\/ad\\/adserver\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ocean\\.shuqireader\\.com\\/api\\/route\\/iosReadPage\\/ad.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pglstatp-toutiao\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img-tailor\\.11222\\.cn\\/pm\\/app\\/.+\\.gif",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img-tailor\\.11222\\.cn\\/cms\\/upload\\/img\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/message\\.shuqireader\\.com\\/message\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/101\\.91\\.69\\.26:8080\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/feedback\\.uc\\.cn\\/feedback\\/api\\/get_unread_status",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.shuqireader\\.com\\/sapi\\/.+",
+        "action": "reject"
+      }
+    ]
+  }
+}

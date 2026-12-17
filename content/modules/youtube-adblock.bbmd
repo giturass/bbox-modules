@@ -1,0 +1,135 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube 去广告",
+  "description": "拦截 YouTube 播放与信息流接口的广告配置，提供后台播放、字幕目标语言与日志记录开关；依赖当前 YouTube 接口协议与 MITM。",
+  "route": {
+    "rules": [
+      {
+        "action": "reject",
+        "network": "udp",
+        "port": 443,
+        "domain": "youtubei.googleapis.com"
+      },
+      {
+        "action": "reject",
+        "network": "udp",
+        "port": 443,
+        "domain": "youtubei-att.googleapis.com"
+      },
+      {
+        "action": "reject",
+        "network": "udp",
+        "port": 443,
+        "domain_suffix": "googlevideo.com"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "youtubei.googleapis.com",
+      "youtubei-att.googleapis.com",
+      "*.googlevideo.com",
+      "www.youtube.com",
+      "m.youtube.com",
+      "music.youtube.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/(?:[\\w-]+\\.)*googlevideo\\.com(?::443)?\\/",
+        "phase": "request",
+        "operation": "replace",
+        "header": "Alt-Svc",
+        "value": "clear"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "YT台词语言",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "translation_enabled=false&translation_target=zh-CN",
+        "pattern": "^https:\\/\\/(?:www\\.|m\\.)?youtube\\.com\\/api\\/timedtext\\?[^#]+$",
+        "phase": "request"
+      },
+      {
+        "name": "YT播放请求",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "log_enabled=false&log_level=info&capture_budget=32&playback_region=original&background_playback=false",
+        "pattern": "^https:\\/\\/(?:youtubei(?:-att)?\\.googleapis\\.com|(?:www\\.|m\\.|music\\.)?youtube\\.com)\\/youtubei\\/v1\\/(?:player|get_watch|player\\/ad_break)(?:\\?[^#]*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "YT浏览请求",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "log_enabled=false&log_level=info&capture_budget=32&background_playback=false",
+        "pattern": "^https:\\/\\/(?:youtubei(?:-att)?\\.googleapis\\.com|(?:www\\.|m\\.|music\\.)?youtube\\.com)\\/youtubei\\/v1\\/(?:browse|next|search|reel\\/reel_watch_sequence)(?:\\?[^#]*)?$|^https:\\/\\/[\\w-]+\\.googlevideo\\.com\\/videoplayback\\?[^#]*$|^https:\\/\\/[\\w-]+\\.googlevideo\\.com\\/initplayback(?:\\?[^#]*)?$",
+        "phase": "request"
+      },
+      {
+        "name": "YT日志事件",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "log_enabled=false&log_level=info&capture_budget=32&playback_region=original",
+        "pattern": "^https:\\/\\/(?:youtubei(?:-att)?\\.googleapis\\.com|(?:www\\.|m\\.|music\\.)?youtube\\.com)\\/youtubei\\/v1\\/log_event(?:\\?[^#]*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "YT信息流响应",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "log_enabled=false&log_level=info&capture_budget=32&hide_home_shorts=false",
+        "pattern": "^https:\\/\\/(?:youtubei(?:-att)?\\.googleapis\\.com|(?:www\\.|m\\.|music\\.)?youtube\\.com)\\/youtubei\\/v1\\/(?:browse|next|search)(?:\\?[^#]*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "YT播放响应",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "log_enabled=false&log_level=info&capture_budget=32&background_playback=false",
+        "pattern": "^https:\\/\\/(?:youtubei(?:-att)?\\.googleapis\\.com|(?:www\\.|m\\.|music\\.)?youtube\\.com)\\/youtubei\\/v1\\/(?:player|get_watch)(?:\\?[^#]*)?$|^https:\\/\\/(?:youtubei(?:-att)?\\.googleapis\\.com|(?:www\\.|m\\.|music\\.)?youtube\\.com)\\/youtubei\\/v1\\/reel\\/reel_watch_sequence(?:\\?[^#]*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "YT媒体响应",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "log_enabled=false&log_level=info&capture_budget=32",
+        "pattern": "^https:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?:videoplayback|initplayback)(?:\\?[^#]*)?$",
+        "phase": "response"
+      },
+      {
+        "name": "YT配置缓存",
+        "script_path": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "log_enabled=false&log_level=info&capture_budget=32",
+        "pattern": "^https:\\/\\/(?:youtubei(?:-att)?\\.googleapis\\.com|(?:www\\.|m\\.|music\\.)?youtube\\.com)\\/youtubei\\/v1\\/(?:config|log_event)(?:\\?[^#]*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

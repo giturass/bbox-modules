@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "必应@prod",
+  "description": "必应@author=gsonhub @version=rmup",
+  "scripts": {
+    "http": [
+      {
+        "name": "bing-request-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/bing.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/www\\.bing\\.com",
+        "phase": "request"
+      },
+      {
+        "name": "bing-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/bing.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/bing\\.log",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

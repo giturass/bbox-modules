@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "机场流量信息面板",
+  "description": "直接填写订阅链接，编辑页保留 10 组参数，面板仅显示已填写的订阅",
+  "scripts": {
+    "generic": [
+      {
+        "name": "机场订阅",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/Egern-Panel/Sub-info-Enhanced.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "argument": "panel_title=机场订阅信息&hide_update_time=off&payload=机场1<<EgernPanelField>>订阅链接1<<EgernPanelField>>可选<<EgernPanelSlot>>机场2<<EgernPanelField>>订阅链接2<<EgernPanelField>>可选<<EgernPanelSlot>>机场3<<EgernPanelField>>订阅链接3<<EgernPanelField>>可选<<EgernPanelSlot>>机场4<<EgernPanelField>>订阅链接4<<EgernPanelField>>可选<<EgernPanelSlot>>机场5<<EgernPanelField>>订阅链接5<<EgernPanelField>>可选<<EgernPanelSlot>>机场6<<EgernPanelField>>订阅链接6<<EgernPanelField>>可选<<EgernPanelSlot>>机场7<<EgernPanelField>>订阅链接7<<EgernPanelField>>可选<<EgernPanelSlot>>机场8<<EgernPanelField>>订阅链接8<<EgernPanelField>>可选<<EgernPanelSlot>>机场9<<EgernPanelField>>订阅链接9<<EgernPanelField>>可选<<EgernPanelSlot>>机场10<<EgernPanelField>>订阅链接10<<EgernPanelField>>可选"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "机场订阅",
+      "script": "机场订阅",
+      "update_interval": 3600
+    }
+  ]
+}

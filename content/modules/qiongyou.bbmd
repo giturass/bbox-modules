@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "穷游",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "open.qyer.com",
+      "media.qyer.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/open\\.qyer\\.com\\/qyer\\/config\\/get",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/media\\.qyer\\.com\\/ad\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/open\\.qyer\\.com\\/qyer\\/startpage\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

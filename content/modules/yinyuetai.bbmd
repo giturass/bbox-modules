@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "音悦Tai",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-yinyuetai-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "shop.yinyuetai.com",
+              "statisticsv2.yinyuetai.com",
+              "shop.admin.yinyuetai.com",
+              "t.collect.yinyuetai.com",
+              "client.stats.yinyuetai.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-yinyuetai-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "少数派",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "ios.sspai.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "https://ios.sspai.com/api/v3/recommend/page/get\\?ad.*ios_home_modal",
+        "action": "reject"
+      }
+    ]
+  }
+}

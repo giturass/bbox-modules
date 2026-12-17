@@ -1,0 +1,66 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网易大神",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-neteasedashen-reject",
+        "rules": [
+          {
+            "domain": [
+              "httpdns.music.163.com",
+              "httpdns.n.netease.com",
+              "httpdns-sdk.n.netease.com",
+              "httpdns.yunxindns.com",
+              "lofter.httpdns.c.163.com",
+              "music.httpdns.c.163.com"
+            ],
+            "ip_cidr": [
+              "59.111.239.61/32",
+              "59.111.239.62/32",
+              "115.236.121.51/32",
+              "115.236.121.195/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-neteasedashen-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "god.gameyw.netease.com",
+      "app-conf.ds.163.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/god\\.gameyw\\.netease\\.com\\/v\\d\\/ad",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/god\\.gameyw\\.netease\\.com\\/v\\d\\/app\\/static\\/conf\\/getByModuleNameList$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

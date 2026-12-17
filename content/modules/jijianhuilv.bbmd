@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "极简汇率解锁",
+  "description": "非一次性解锁,每次使用前需要先启用此插件,无需点击[恢复购买]按钮即可解锁",
+  "mitm": {
+    "hosts": [
+      "xremit.xcurrency.com",
+      "explorer.tratao.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "极简汇率",
+        "script_path": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/jijianhuilv.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(xremit\\.xcurrency|explorer.tratao)\\.com\\/api\\/client\\/xtool\\/vip",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

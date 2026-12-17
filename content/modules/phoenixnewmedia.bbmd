@@ -1,0 +1,44 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "凤凰新媒体",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-phoenixnewmedia-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "deliver.ifeng.com",
+              "stadig.ifeng.com",
+              "stadig0.ifeng.com",
+              "exp.3g.ifeng.com",
+              "ifengad.3g.ifeng.com",
+              "dmpclick.deliver.ifeng.com",
+              "dol.deliver.ifeng.com",
+              "dolphin.deliver.ifeng.com",
+              "ids.deliver.ifeng.com",
+              "ids1.deliver.ifeng.com",
+              "iis1.deliver.ifeng.com",
+              "iis3g.deliver.ifeng.com",
+              "mfp.deliver.ifeng.com",
+              "api.iapps.ifeng.com",
+              "api.newad.ifeng.com",
+              "cz.ifeng0.com",
+              "c0.ifengimg.com",
+              "c1.ifengimg.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-phoenixnewmedia-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

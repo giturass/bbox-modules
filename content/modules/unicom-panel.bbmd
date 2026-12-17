@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国联通面板",
+  "description": "话费/语音/通用流量信息面板（含自动抓取 Cookie）。参数页可开关「抓取Cookie」与「显示已用通用流量」。",
+  "mitm": {
+    "hosts": [
+      "m.client.10010.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "unicom-capture",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/Unicom/Unicom_Capture.js?v=1",
+        "argument": "cookie_enabled=true",
+        "pattern": "^https?://m\\.client\\.10010\\.com/",
+        "phase": "request"
+      }
+    ],
+    "generic": [
+      {
+        "name": "unicom-panel",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/Unicom/Unicom_Panel.js?v=6",
+        "timeout_ms": 15000,
+        "argument": "cookie_enabled=true;show_general_flow=true"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "中国联通",
+      "title": "中国联通",
+      "content": "加载中…",
+      "script": "unicom-panel",
+      "update_interval": 600
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Sub-Store",
+  "description": "高级订阅管理工具 @Peng-YM",
+  "mitm": {
+    "hosts": [
+      "sub.store"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Sub-Store",
+        "script_path": "https://raw.githubusercontent.com/Peng-YM/Sub-Store/master/backend/sub-store.min.js",
+        "timeout_ms": 120000,
+        "pattern": "^https?:\\/\\/sub\\.store",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 131072
+      }
+    ]
+  }
+}

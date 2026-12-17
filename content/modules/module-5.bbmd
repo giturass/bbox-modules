@@ -1,0 +1,105 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "广告过滤整理",
+  "description": "Fork on Kelee。打断常用 APP 的广告",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-module-5-reject",
+        "rules": [
+          {
+            "domain": [
+              "business.msstatic.com",
+              "sdkconfig.ad.xiaomi.com",
+              "ad.21cn.com",
+              "ad.k.21cn.com",
+              "admarket.21cn.com",
+              "adshows.21cn.com"
+            ],
+            "domain_suffix": [
+              "v1d.szbdyd.com"
+            ],
+            "ip_cidr": [
+              "122.229.8.47/32",
+              "122.229.29.89/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-module-5-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "usiness.msstatic.com",
+      "sdkconfig.ad.xiaomi.com",
+      "cdn.web.chelaile.net.cn",
+      "home.mi.com",
+      "us.l.qq.com",
+      "ecard.shenzhentong.com",
+      "p0.pipi.cn",
+      "acs.m.taobao.com",
+      "ad.21cn.com",
+      "ad.k.21cn.com",
+      "admarket.21cn.com",
+      "adshows.21cn.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^http:\\/\\/cdn\\.wup\\.huya\\.com\\/launch\\/queryHttpDns$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/cdn\\.web\\.chelaile\\.net\\.cn\\/info-flow\\/index\\.html",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/home\\.mi\\.com\\/cgi-op\\/api\\/v1\\/recommendation\\/(banner|carousel\\/banners|myTab|openingBanner)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/us\\.l\\.qq\\.com\\/exapp",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/ecard\\.shenzhentong\\.com\\/wxweb\\/bwxppub2\\/QryAdvertList\\.do",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https:\\/\\/p0\\.pipi\\.cn\\/(adAdmin|mediaplus\\/maoyantong_ads_fe)\\/\\w+\\.jpg\\?imageMogr2\\/quality\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.film\\.mtopadvertiseapi\\.queryloadingbanner\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.film\\.life\\.popup\\.get\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

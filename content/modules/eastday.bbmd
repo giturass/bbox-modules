@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "东方网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-eastday-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "afpimages.eastday.com",
+              "jiaoben.eastday.com",
+              "mini.eastday.com",
+              "tt123.eastday.com",
+              "tt321.eastday.com",
+              "afpimages.eastday"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-eastday-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

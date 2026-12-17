@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "17173（网络游戏门户网站）",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-17173game-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.17173.com",
+              "cvda.17173.com",
+              "log1.17173.com",
+              "vda.17173.com",
+              "s.17173cdn.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-17173game-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

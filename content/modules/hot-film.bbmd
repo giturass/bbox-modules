@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "热映电影",
+  "description": "热映电影面板",
+  "scripts": {
+    "generic": [
+      {
+        "name": "热映电影",
+        "script_path": "https://raw.githubusercontent.com/deezertidal/Surge_Module/master/files/movie.js",
+        "argument": "icon=film&color=#d66969"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "热映电影",
+      "script": "热映电影"
+    }
+  ]
+}

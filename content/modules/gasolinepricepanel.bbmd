@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "油价面板",
+  "description": "显示今日的油价信息, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/gasoline",
+  "scripts": {
+    "generic": [
+      {
+        "name": "gasolinePrice",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/gasoline/gasolinePrice.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "gasolinePrice",
+      "title": "油价面板",
+      "content": "请刷新",
+      "style": "good",
+      "script": "gasolinePrice",
+      "update_interval": 28800
+    }
+  ]
+}

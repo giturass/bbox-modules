@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for ddg: www.duckduckgo.com",
+  "description": "Prefix search query with \"ddg \" to search www.duckduckgo.com",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=ddg(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://duckduckgo.com/?q=$1"
+      }
+    ]
+  }
+}

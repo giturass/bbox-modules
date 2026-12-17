@@ -1,0 +1,56 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "block pop ads",
+  "description": "block some pop ads",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-pop-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.12306.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-pop-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "ad.12306.cn",
+      "dss0.bdstatic.com",
+      "gw.alicdn.com",
+      "wmapi.meituan.com",
+      "api.m.jd.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/dss0\\.bdstatic\\.com\\/.+/tam-ogel\\/.+\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gw\\.alicdn\\.com\\/imgextra\\/\\w{2}\\/[\\w!]+-\\d-tps-\\d{3}-\\d{4}\\.(jpg|png)$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=start",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wmapi\\.meituan\\.com\\/api\\/v\\d+\\/loadInfo\\?",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AppRaven",
+  "description": "AppRaven 解锁",
+  "mitm": {
+    "hosts": [
+      "appraven.net"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "AppRaven",
+        "script_path": "https://raw.githubusercontent.com/BlackSpacee/Scripts/main/UnlockVip/AppRaven.js",
+        "timeout_ms": 60000,
+        "pattern": "https://appraven.net/appraven/graphql",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

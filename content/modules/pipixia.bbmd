@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "皮皮虾",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-pipixia-reject",
+        "rules": [
+          {
+            "domain_keyword": [
+              "log-api.pangolin-sdk-toutiao-b.com",
+              "log-api.pangolin-sdk-toutiao.com",
+              "api-access.pangolin-sdk-toutiao.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-pipixia-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

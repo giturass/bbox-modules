@@ -1,0 +1,65 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Zhihu Web",
+  "description": "Cleanse the Zhihu",
+  "mitm": {
+    "hosts": [
+      "www.zhihu.com",
+      "zhuanlan.zhihu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "https://www\\.zhihu\\.com/api/v4/answers/\\d+/related-readings",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://www\\.zhihu\\.com/api/v4/questions/\\d+/related-readings",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://www\\.zhihu\\.com/api/v4/hot_recommendation",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://www\\.zhihu\\.com/commercial_api/banners_v3/mobile_banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://zhuanlan\\.zhihu\\.com/api/articles/\\d+/recommendation",
+        "action": "reject"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/www\\.zhihu\\.com\\/",
+        "phase": "request",
+        "operation": "replace",
+        "header": "User-Agent",
+        "value": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1 Quark/604.1 T7/10.7 SearchCraft/2.7.7 (Baidu; P1 9.0.0)"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Zhihu",
+        "script_path": "https://raw.githubusercontent.com/id77/QuantumultX/master/Script/zhihu.js",
+        "script_update_interval": 0,
+        "pattern": "https://zhuanlan\\.zhihu\\.com/p/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Zhihu",
+        "script_path": "https://raw.githubusercontent.com/id77/QuantumultX/master/Script/zhihu.js",
+        "script_update_interval": 0,
+        "pattern": "^https://www\\.zhihu\\.com/question/",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

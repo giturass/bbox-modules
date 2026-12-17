@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for jd: search.jd.com",
+  "description": "Prefix search query with \"jd \" to search https://search.jd.com/Search",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=jd(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://search.jd.com/Search?keyword=$1"
+      }
+    ]
+  }
+}

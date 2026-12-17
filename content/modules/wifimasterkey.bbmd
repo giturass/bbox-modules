@@ -1,0 +1,71 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WiFi万能钥匙",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-wifimasterkey-reject",
+        "rules": [
+          {
+            "domain": [
+              "taichi.51y5.net"
+            ],
+            "domain_suffix": [
+              "mi.gdt.qq.com"
+            ],
+            "domain_keyword": [
+              "app.51y5.net",
+              "apiinit.amap.com",
+              "c.51y5.net",
+              "msg.push.51y5.net",
+              "a.wkanx.com",
+              "c.wkanx.com",
+              "c1.wkanx.com",
+              "ap.51y5.net",
+              "dc.51y5.net",
+              "push-dc.51y5.net",
+              "news-log.51y5.net",
+              "login.push.51y5.net",
+              "news.51y5.net",
+              "cds.51y5.net",
+              "insurance.lianwifi.com",
+              "config.51y5.net",
+              "static.wkanx.com",
+              "config.y5en.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-wifimasterkey-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "cds.wifi188.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/cds\\.wifi188\\.com\\/feeds\\.sec",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

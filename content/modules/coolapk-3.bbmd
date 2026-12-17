@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷安去广告",
+  "description": "清理酷安三个列表接口中明确标记为 sponsorCard 的推广卡片；普通推荐、热帖与未知结构原样放行，全广告页为避免分页异常保留原响应。",
+  "mitm": {
+    "hosts": [
+      "api.coolapk.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "酷安列表去广告",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/coolapk-clean.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "pattern": "^https:\\/\\/api\\.coolapk\\.com\\/v6\\/(?:main\\/(?:dataList|indexV8)|page\\/dataList)(?:\\?[^#]*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 2097152
+      }
+    ]
+  }
+}

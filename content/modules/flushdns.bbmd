@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Flush DNS",
+  "description": "Flush DNS by @zZPiglet",
+  "scripts": {
+    "generic": [
+      {
+        "name": "Flush DNS",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/asset/flushDNS.js",
+        "timeout_ms": 10000,
+        "argument": "title=DNS FLush&icon=arrow.triangle.2.circlepath.circle&color=#0089A7&server=false"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Flush DNS",
+      "script": "Flush DNS",
+      "update_interval": 600
+    }
+  ]
+}

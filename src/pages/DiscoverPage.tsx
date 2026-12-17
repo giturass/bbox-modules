@@ -24,7 +24,7 @@ import {
 type SortKey = 'updated' | 'featured' | 'name';
 type FeatureKey = '' | 'panel' | 'scripts' | 'mitm' | 'rules-only';
 
-const PER_PAGE = 12;
+const PER_PAGE = 24;
 
 export function DiscoverPage() {
   const { t } = useI18n();
@@ -33,6 +33,7 @@ export function DiscoverPage() {
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [error, setError] = useState<Error | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(true);
+  const [showAllSources, setShowAllSources] = useState(false);
 
   const q = params.get('q') ?? '';
   const category = params.get('category') ?? '';
@@ -301,9 +302,9 @@ export function DiscoverPage() {
             {sources.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
-                  {t('来源')}
+                  {t('来源')} ({sources.length})
                 </span>
-                {sources.map(([author, count]) => {
+                {(showAllSources ? sources : sources.slice(0, 10)).map(([author, count]) => {
                   const active = source === author;
                   return (
                     <button
@@ -321,6 +322,15 @@ export function DiscoverPage() {
                     </button>
                   );
                 })}
+                {sources.length > 10 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllSources((v) => !v)}
+                    className="rounded-full border border-line bg-raised px-2.5 py-1 text-[11px] text-accent-soft hover:border-line-strong"
+                  >
+                    {showAllSources ? '收起' : `+${sources.length - 10} 更多`}
+                  </button>
+                )}
               </div>
             )}
           </div>

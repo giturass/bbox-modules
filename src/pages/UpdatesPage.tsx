@@ -18,6 +18,7 @@ export function UpdatesPage() {
   const [modules, setModules] = useState<ModuleItem[]>([]);
   const [rsUpdates, setRsUpdates] = useState<RuleSetUpdateEntry[]>([]);
   const [status, setStatus] = useState<SiteStatus | null>(null);
+  const [visibleModules, setVisibleModules] = useState(40);
 
   useEffect(() => {
     document.title = `${t('更新日志')} · B-box Modules`;
@@ -122,7 +123,7 @@ export function UpdatesPage() {
             {t('模块更新')} ({modules.length})
           </h2>
           <ul className="divide-y divide-line overflow-hidden rounded-[var(--radius-lg)] border border-line bg-raised">
-            {modules.map((mod) => (
+            {modules.slice(0, visibleModules).map((mod) => (
               <li key={mod.id}>
                 <button
                   type="button"
@@ -154,6 +155,17 @@ export function UpdatesPage() {
               </li>
             ))}
           </ul>
+          {modules.length > visibleModules && (
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleModules((n) => n + 40)}
+                className="inline-flex h-9 items-center rounded-[var(--radius-sm)] border border-line bg-raised px-4 text-[12.5px] font-medium text-muted hover:border-line-strong hover:text-fg"
+              >
+                加载更多（{visibleModules} / {modules.length}）
+              </button>
+            </div>
+          )}
         </section>
 
         {/* Rule set updates */}
@@ -182,6 +194,17 @@ export function UpdatesPage() {
               </li>
             ))}
           </ul>
+          {modules.length > visibleModules && (
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleModules((n) => n + 40)}
+                className="inline-flex h-9 items-center rounded-[var(--radius-sm)] border border-line bg-raised px-4 text-[12.5px] font-medium text-muted hover:border-line-strong hover:text-fg"
+              >
+                加载更多（{visibleModules} / {modules.length}）
+              </button>
+            </div>
+          )}
         </section>
       </div>
     </Container>

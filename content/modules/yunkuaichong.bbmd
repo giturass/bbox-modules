@@ -1,0 +1,72 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "云快充",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-yunkuaichong-reject",
+        "rules": [
+          {
+            "domain": [
+              "et.ykccn.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-yunkuaichong-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "gw3.ykccn.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/gw3\\.ykccn\\.com\\/api\\/omp\\/mt\\/enterpriseWeChatConfig\\/app\\/queryCityConfig",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/gw3\\.ykccn\\.com\\/api\\/omp\\/mt\\/appAdvertising\\/queryAdvertisingByParams",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/gw3\\.ykccn\\.com\\/api\\/omp\\/mt\\/charge\\/activity\\/package\\/newest",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

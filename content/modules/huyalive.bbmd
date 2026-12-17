@@ -1,0 +1,75 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "虎牙直播",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-huyalive-reject",
+        "rules": [
+          {
+            "domain": [
+              "pp-cdnfile2pcdn.msstatic.com",
+              "livewebbs2pcdn.msstatic.com",
+              "huyafile.msstatic.com",
+              "livewebbs2.msstatic.com",
+              "business.msstatic.com"
+            ],
+            "domain_suffix": [
+              "v1d.szbdyd.com",
+              "3dm.huya.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-huyalive-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "cdn.wup.huya.com",
+      "business.msstatic.com",
+      "cdnfile1.msstatic.com",
+      "live-ads.huya.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/cdn\\.wup\\.huya\\.com\\/launch\\/queryHttpDns$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/business\\.msstatic\\.com\\/advertiser\\/material",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/cdnfile1\\.msstatic\\.com\\/cdnfile\\/appad\\/",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?://live-ads\\.huya\\.com/live/getAllEntrance.*$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

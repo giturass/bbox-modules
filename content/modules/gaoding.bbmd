@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "稿定设计",
+  "description": "去除海报保存水印等",
+  "mitm": {
+    "hosts": [
+      "qiye.gaoding.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "稿定设计",
+        "script_path": "https://raw.githubusercontent.com/BlackSpacee/Loon/main/Script/JavaScript/UnlockVip/Gaoding.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/qiye\\.gaoding\\.com\\/api\\/(structure\\/company\\/current|ccm\\/editors\\/risk_materials)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

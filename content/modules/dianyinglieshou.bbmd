@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "电影猎手",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "app-v1.ecoliving168.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "电影猎手去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/dianyinglieshou.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/app-v1\\.ecoliving168\\.com\\/api\\/v1\\/movie\\/index_recommend\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

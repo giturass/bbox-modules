@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Functionstatus",
+  "description": "Surge功能开关检测",
+  "scripts": {
+    "generic": [
+      {
+        "name": "Functionstatus",
+        "script_path": "https://raw.githubusercontent.com/smartmimi/conf/master/surge/functionstatus.js"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Functionstatus",
+      "title": "Surge",
+      "content": "请刷新",
+      "script": "Functionstatus",
+      "update_interval": 60
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search Cleanup",
+  "description": "Remove sponsored results and AI Overviews from Google Search pages",
+  "mitm": {
+    "hosts": [
+      "www.google.*",
+      "encrypted.google.*"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "google-search-cleanup",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/google_search_cleanup.js",
+        "pattern": "^https:\\/\\/(?:www|encrypted)\\.google\\.[^\\/]+\\/search(?:[?#]|$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 5242880
+      }
+    ]
+  }
+}

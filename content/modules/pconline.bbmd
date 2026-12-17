@@ -1,0 +1,69 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "太平洋电脑",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-pconline-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "iad0ssl.pcauto.com.cn",
+              "imgad0.pcauto.com.cn",
+              "ivy.pcauto.com.cn",
+              "ivy.pcbaby.com.cn",
+              "ivy.pchouse.com.cn",
+              "ivy.pclady.com.cn",
+              "ad-analysis.pconline.com.cn",
+              "count5.pconline.com.cn",
+              "count6.pconline.com.cn",
+              "iad0ssl.pconline.com.cn",
+              "imgad0.pconline.com.cn",
+              "ivy.pconline.com.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-pconline-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mrobot.pconline.com.cn",
+      "mrobot.pcauto.com.cn",
+      "agent-count.pconline.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/agent-count\\.pconline\\.com\\.cn\\/counter\\/adAnalyse\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.(pcauto|pconline)\\.com\\.cn\\/v\\d\\/ad\\dp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pcauto\\.com\\.cn\\/xsp\\/s\\/auto\\/info\\/(ad|preload)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pconline\\.com\\.cn\\/s\\/onlineinfo\\/ad\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

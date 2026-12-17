@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "平安白云@prod",
+  "description": "平安白云@author=gsonhub @version=rmup",
+  "mitm": {
+    "hosts": [
+      "www.pinganbaiyun.cn",
+      "pingan.json.cpolar.cn",
+      "pingan.json"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "pingan-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/pingan.js?v=rmup",
+        "argument": "gsonhub",
+        "pattern": "^https?:\\/\\/(www\\.|)pinganbaiyun\\.(cn|com)\\/baiyunuser\\/entranceguard\\/getList$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "pingan-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/pingan.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/pingan\\.(json|log|)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "高德地图去广告",
+  "description": "过滤高德地图广告",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-amap-reject",
+        "rules": [
+          {
+            "domain": [
+              "amap-aos-info-nogw.amap.com",
+              "free-aos-cdn-image.amap.com"
+            ],
+            "domain_suffix": [
+              "v.smtcdns.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-amap-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "m5.amap.com",
+      "m5-zb.amap.com",
+      "oss.amap.com",
+      "sns.amap.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/aos\\/main\\/page\\/product\\/list\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search\\/new_hotword\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/card-service-(car-end|route-plan)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_poi\\/tips_adv\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/oss\\.amap\\.com\\/ws\\/banner\\/lists\\/\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/(main-page-assets|main-page-location|ridewalk-end-fc)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/(mapapi\\/hint_text\\/offline_data|message\\/notice\\/list|shield\\/search\\/new_hotword)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/scene\\/recommend\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/weather\\/v2\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/sns\\.amap\\.com\\/ws\\/msgbox\\/pull_mp\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(order\\/car\\/king_toolbox_car_bubble|tips\\/onscene_visual_optimization)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/aos\\/perception\\/publicTravel\\/beforeNavi\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/bus\\/plan\\/integrate\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/c3frontend\\/af-(hotel|launch)\\/page\\/main\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/perception\\/drive\\/(routeInfo|routePlan)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search\\/(common\\/coupon\\/info|poi\\/detail)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_bff\\/hotword\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_poi\\/(?:mps|search\\/sp|sug|tips_operation_location)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除首页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/(card-service-plan-home|main-page)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除首页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/frogserver\\/aocs\\/updatable\\/1\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除我的页面推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/dsp\\/profile\\/index\\/nodefaasv3\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除附近页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search\\/nearbyrec_smart\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除开屏广告",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除打车页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(car\\/order\\/content_info|order_web\\/friendly_information)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除打车页推广",
+        "script_path": "https://raw.githubusercontent.com/luestr/ProxyResource/refs/heads/main/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/promotion-web\\/resource(\\/home)?\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

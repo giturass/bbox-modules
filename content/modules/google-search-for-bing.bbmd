@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for bing: www.bing.com",
+  "description": "Prefix search query with \"bing \" to search www.bing.com",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=bing(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.bing.com/search?q=$1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AD ByeBye+ 2.x",
+  "description": "Most Optimized Ad-free Experience presented with automated updates. | 提供最优化无广告体验，自动同步更新。\\nRepo: https://tuu.cat/repo・Update: 10/25/2026・Support: @bunizao・ Channel: @hututu00",
+  "mitm": {
+    "hosts": [
+      "oauth.secure.pixiv.net",
+      "api.mcd.cn",
+      "orders.kfc.com.cn",
+      "dynamicad.kfc.com.cn",
+      "res.kfc.com.cn",
+      "res.pizzahut.com.cn",
+      "3pp.starbucks.com.cn",
+      "htwkop.xiaojukeji.com",
+      "tm-api.pin-dao.cn",
+      "webchatapp.fcbox.com",
+      "dsp.fcbox.com",
+      "go.heytea.com",
+      "api.hellobike.com",
+      "ucmp.sf-express.com",
+      "appconf.mail.163.com",
+      "msglb.91160.com",
+      "ucdc2-upaas.uc.cn",
+      "gw-cn.jiaoliuqu.com",
+      "video-dsp.pddpic.com",
+      "t-dsp.pinduoduo.com",
+      "images.pinduoduo.com",
+      "m-cloud.zhihu.com",
+      "api.zhihu.com",
+      "www.zhihu.com",
+      "page-info.zhihu.com",
+      "zhida.zhihu.com",
+      "m5.amap.com",
+      "ai.amap.com",
+      "m5-zb.amap.com",
+      "center.amap.com",
+      "sns.amap.com",
+      "info.amap.com",
+      "as.xiaojukeji.com",
+      "conf.diditaxi.com.cn",
+      "common.diditaxi.com.cn",
+      "res.xiaojukeji.com",
+      "api.udache.com",
+      "daijia.kuaidadi.com",
+      "htwkop-st.xiaojukeji.com",
+      "freight.xiaojukeji.com",
+      "poi.map.xiaojukeji.com",
+      "ci.xiaohongshu.com",
+      "edith.xiaohongshu.com",
+      "rec.xiaohongshu.com",
+      "so.xiaohongshu.com",
+      "www.xiaohongshu.com",
+      "*.weibo.cn",
+      "*.weibo.com",
+      "weibo.com",
+      "tiebac.baidu.com",
+      "tieba.baidu.com",
+      "netflow-mtop.cainiao.com",
+      "nbcps-mtop.cainiao.com",
+      "cn-acs.m.cainiao.com",
+      "e2e-mtop.cainiao.com",
+      "longquan-mtop.cainiao.com",
+      "api.pinduoduo.com",
+      "m.pinduoduo.net",
+      "api.m.jd.com",
+      "grpc.biliapi.net",
+      "app.bilibili.com",
+      "api.bilibili.com",
+      "api.live.bilibili.com",
+      "line3-h5-mobile-api.biligame.com",
+      "ad.12306.cn",
+      "mobile.12306.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^http:\\/\\/upos-sz-static\\.bilivideo\\.com\\/ssaxcode\\/\\w{2}\\/\\w{2}\\/\\w{32}-1-SPLASH\"",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "\"^http:\\/\\/[\\d\\.]+:8000\\/v1\\/resource\\/\\w{32}-1-SPLASH\"",
+        "action": "reject-tinygif"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.mcd\\.cn\\/bff\\/portal\\/home\\/hotActivity",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/res\\.pizzahut\\.com\\.cn\\/CRM",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/orders\\.kfc\\.com\\.cn\\/preorder-portal\\/api\\/v2\\/coupon",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/dynamicad\\.kfc\\.com\\.cn\\/api",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/res\\.kfc\\.com\\.cn\\/CRM\\/kfcad\\/custom_v2\\/wxapp",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/orders\\.kfc\\.com\\.cn\\/preorder-portal\\/api\\/v2\\/activity",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/3pp\\.starbucks\\.com\\.cn\\/wxmem\\/popup",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/3pp\\.starbucks\\.com\\.cn\\/wxmem\\/index\\/banner",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/3pp\\.starbucks\\.com\\.cn\\/wxmem\\/index\\/global",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/webchatapp\\.fcbox\\.com\\/fcboxactivityweb\\/api\\/v2\\/clientPage",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/dsp\\.fcbox\\.com",
+        "status": 200,
+        "data_type": "base64",
+        "data": "5p+c6Zeo5bey5byA77yM6K+35bC95b+r5Y+W5Ye6fvCfpbM="
+      },
+      {
+        "pattern": "^https:\\/\\/tm-api\\.pin-dao\\.cn\\/home\\/api\\/index\\/activeConfig\\/v2",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/tm-api\\.pin-dao\\.cn\\/home\\/api\\/resource\\/config\\/homeBannerNodes",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/htwkop\\.xiaojukeji\\.com\\/gateway\\?api=cms\\.htw\\.delivery",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/htwkop\\.xiaojukeji\\.com\\/gateway\\?api=hm\\.fa\\.combineHomepageInfo",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/htwkop\\.xiaojukeji\\.com\\/gateway\\?api=hm\\.fa\\.mallRecommend",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.hellobike\\.com\\/api\\?adx",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ucmp\\.sf-express\\.com\\/proxy\\/operation-platform\\/info-flow-adver\\/query$",
+        "status": 200,
+        "data_type": "text",
+        "data": ""
+      }
+    ]
+  }
+}

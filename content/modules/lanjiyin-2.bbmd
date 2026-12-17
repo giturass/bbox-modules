@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "蓝基因",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-lanjiyin-2-reject",
+        "rules": [
+          {
+            "domain_keyword": [
+              "medicine.lanjiyin.com.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-lanjiyin-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "tk.lanjiyin.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/tk\\.lanjiyin\\.com\\.cn\\/ad\\/getAdList",
+        "action": "reject"
+      }
+    ]
+  }
+}

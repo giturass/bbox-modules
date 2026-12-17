@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "掌上生活",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mbasecc.bas.cmbchina.com",
+      "mbasecc.bcs.cmbchina.com",
+      "intellicc.bas.cmbchina.com",
+      "intellicc.bcs.cmbchina.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/intellicc\\.bas\\.cmbchina\\.com\\/Edge\\/api\\/mlife\\.intelli\\.render\\.api\\.render\\/getDynamicDataSec",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/mbasecc\\.(bas|bcs)\\.cmbchina\\.com\\/Edge\\/api\\/mlife\\.clientface\\.clientservice\\.api\\.advertiseService\\/preCacheAdvertiseSec",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/intellicc\\.bcs\\.cmbchina\\.com\\/Edge\\/api\\/mlife\\.intelli\\.adrender\\.api\\.AdWork\\/getAdsBySlotId",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

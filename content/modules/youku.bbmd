@@ -1,0 +1,131 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "优酷",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-youku-reject",
+        "rules": [
+          {
+            "domain": [
+              "httpdns.alicdn.com",
+              "adsmind.ugdtimg.com",
+              "amdc.m.youku.com",
+              "apiv4-iyes.youku.com",
+              "yk-ssp.ad.youku.com",
+              "ykad-data.youku.com",
+              "ad.mobile.youku.com"
+            ],
+            "domain_suffix": [
+              "partner.uc.cn",
+              "ubixioe.com",
+              "uczzd.cn",
+              "ranfenghd.com",
+              "zconfig.alibabausercontent.com",
+              "bgg.baidu.com",
+              "adx-core.youku.com",
+              "adx-open-service.youku.com",
+              "rhdc-acs.youku.com",
+              "ad.api.3g.tudou.com",
+              "ad.api.3g.youku.com",
+              "ad.api.mobile.youku.com",
+              "gamex.mobile.youku.com",
+              "p.l.youku.com",
+              "r.l.youku.com",
+              "v.l.youku.com",
+              "l.ykimg.com",
+              "p-log.ykimg.com",
+              "s.p.youku.com",
+              "tdrec.youku.com",
+              "test.ott.youku.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-youku-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "acs.youku.com",
+      "push.m.youku.com",
+      "un-acs.youku.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/acs\\.youku\\.com\\/gw\\/mtop\\.youku\\.(pisp\\.scripts\\.get|xspace\\.play\\.position\\.preload\\.query|xspace\\.poplayer\\.position\\.query)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "优酷",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/acs\\.youku\\.com\\/gw\\/mtop\\.youku\\.columbus\\.(gateway\\.new\\.execute|home\\.feed|home\\.query|uc\\.query|ycp\\.query)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "优酷底部tab",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/acs\\.youku\\.com\\/gw\\/mtop\\.youku\\.haidai\\.lantern\\.appconfig\\.get",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "优酷青少年模式弹窗",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/acs\\.youku\\.com\\/gw\\/mtop\\.youku\\.huluwa\\.dispatcher\\.youthmode\\.config2",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "优酷搜索列表",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/acs\\.youku\\.com\\/gw\\/mtop\\.youku\\.soku\\.yksearch",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "优酷热剧弹窗",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/push\\.m\\.youku\\.com\\/collect-api\\/get_push_interval_config_wx\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "优酷开屏广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/un-acs\\.youku\\.com\\/gw\\/mtop\\.youku\\.play\\.ups\\.appinfo\\.get",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

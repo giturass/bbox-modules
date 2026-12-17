@@ -1,0 +1,67 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度贴吧签到",
+  "description": "百度贴吧每日签到：自动捕获登录 Cookie，按设定时间调度签到，关闭自动签到后仍可手动运行；账号信息仅保存在本机。",
+  "mitm": {
+    "hosts": [
+      "tieba.baidu.com",
+      "passport.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "TB捕获贴吧Cookie",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 5000,
+        "argument": "capture|true|true|0 8 * * *",
+        "pattern": "^https:\\/\\/(?:tieba|passport)\\.baidu\\.com(?:\\/|\\?|$)",
+        "phase": "request"
+      },
+      {
+        "name": "TB响应抓取贴吧Cookie",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 5000,
+        "argument": "capture|true|true|0 8 * * *",
+        "pattern": "^https:\\/\\/(?:tieba|passport)\\.baidu\\.com(?:\\/|\\?|$)",
+        "phase": "response"
+      }
+    ],
+    "cron": [
+      {
+        "name": "TB自动签到",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "argument": "auto|true|true|0 8 * * *",
+        "cron": "0 8 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "TB立即签到",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "argument": "manual|true|true|0 8 * * *"
+      },
+      {
+        "name": "TB绑定贴吧会话",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "bind|true|true|0 8 * * *"
+      },
+      {
+        "name": "TB清除贴吧会话",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "forget|true|true|0 8 * * *"
+      }
+    ]
+  }
+}

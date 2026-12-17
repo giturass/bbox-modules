@@ -1,0 +1,125 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "广告屏蔽lite",
+  "description": "通用广告屏蔽lite",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-adblock-lite-reject",
+        "rules": [
+          {
+            "domain": [
+              "optimus-ads.amap.com",
+              "stats.g.doubleclick.net",
+              "pagead2.googlesyndication.com",
+              "googleads.g.doubleclick.net",
+              "app-measurement.com",
+              "ade.googlesyndication.com",
+              "googleads4.g.doubleclick.net",
+              "bymh26.com",
+              "ulogs.umengcloud.com",
+              "ulogs.umeng.com",
+              "sdk.e.qq.com",
+              "mi.gdt.qq.com",
+              "open.e.kuaishou.com",
+              "api-access.pangolin-sdk-toutiao.com",
+              "sdk.open.talk.getui.net",
+              "sdk.open.talk.getui.com",
+              "errlog.umeng.com",
+              "tnc3-aliec2.snssdk.com",
+              "sf3-fe-tos.pglstatp-toutiao.com",
+              "qzs.gdtimg.com"
+            ],
+            "domain_suffix": [
+              "mobads.baidu.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-adblock-lite-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "appconf.mail.163.com",
+      "analytics.163.com",
+      "ma-adx.ctrip.com",
+      "m.ctrip.com",
+      "api.m.jd.com",
+      "mp.weixin.qq.com",
+      "j-image.missfresh.cn",
+      "mbd.baidu.com",
+      "www.google.com.hk"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=start$",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^http:\\/\\/.*\\.cp31\\.ott\\.cibntv\\.net\\/youku\\/",
+        "action": "reject-tinygif"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.google\\.com\\.hk\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/j-image\\.missfresh\\.cn\\/img_(.+)\\.gif$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/j-image\\.missfresh\\.cn\\/img_(.+)\\.(jpg|jpeg|gif|png)\\?iopcmd=convert&dst=webp&q=85$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/ems\\.youku\\.com\\/imp\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/optimus-ads\\.amap\\.com\\/uploadimg\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/ma-adx\\.ctrip\\.com\\/_ma\\.gif",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/m\\.ctrip\\.com\\/restapi\\/.+\\/json\\/tripAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/mbd\\.baidu\\.com\\/newspage\\/api\\/getmobads\\?page\\=landingshare",
+        "action": "reject"
+      },
+      {
+        "pattern": "https:\\/\\/appconf\\.mail\\.163\\.com\\/mmad\\/get\\.do",
+        "action": "reject"
+      },
+      {
+        "pattern": "http:\\/\\/analytics\\.163\\.com\\/ntes",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "微信公众号广告屏蔽",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/Wechat.js",
+        "pattern": "^https?:\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/getappmsgad",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

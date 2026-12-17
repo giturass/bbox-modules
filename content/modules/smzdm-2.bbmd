@@ -1,0 +1,175 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "什么值得买",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-smzdm-2-reject",
+        "rules": [
+          {
+            "domain": [
+              "aaid.uyunad.com",
+              "acs4baichuan.m.taobao.com",
+              "adashxgc.ut.taobao.com",
+              "analytics-api.smzdm.com",
+              "baichuan-sdk.alicdn.com",
+              "dgstatic.jd.com",
+              "msg.umengcloud.com",
+              "sec.umeng.com",
+              "ulogs.umeng.com",
+              "ynuf.aliapp.org"
+            ],
+            "domain_suffix": [
+              "res-ga.smzdm.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-smzdm-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "homepage-api.smzdm.com",
+      "haojia-api.smzdm.com",
+      "app-api.smzdm.com",
+      "user-api.smzdm.com",
+      "article-api.smzdm.com",
+      "qianbao.smzdm.com",
+      "s-api.smzdm.com",
+      "haojia.m.smzdm.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/other_modul\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "什么值得买去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/user_related_modul\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/haojia-api\\.smzdm\\.com\\/ranking_list\\/articles\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/s-api\\.smzdm\\.com\\/sou\\/filter\\/tags\\/hot_tags\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/s-api\\.smzdm\\.com\\/sou\\/list_v10\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/user-api\\.smzdm\\.com\\/vip\\/creator_user_center",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "什么值得买去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/user-api\\.smzdm\\.com\\/vip$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Smzdm",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/app-api\\.smzdm\\.com\\/util\\/loading",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Smzdm",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/app-api\\.smzdm\\.com\\/util\\/update",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Smzdm",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/user-api\\.smzdm\\.com\\/vip\\/bottom_card_list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Smzdm",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/haojia-api\\.smzdm\\.com\\/home\\/list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Smzdm",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/homepage-api\\.smzdm\\.com\\/v3\\/home",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Smzdm",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/article-api\\.smzdm\\.com\\/publish\\/get_bubble",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Smzdm",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/qianbao\\.smzdm\\.com\\/v\\d\\/app\\/home",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

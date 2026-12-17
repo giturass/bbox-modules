@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for pkgsdl: pkgs.org/download/",
+  "description": "Prefix search query with \"pkgsdl \" to search pkgs.org/download/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=pkgsdl(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://pkgs.org/download/$1"
+      }
+    ]
+  }
+}

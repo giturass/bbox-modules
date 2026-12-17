@@ -1,0 +1,42 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "蝦皮每日自動簽到",
+  "description": "每天早上自動簽到 + 開蝦幣寶箱 + 開免運寶箱。必須先手動簽到一次。 v20231013.1",
+  "mitm": {
+    "hosts": [
+      "games-dailycheckin.shopee.tw"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "[蝦皮]取得簽到資訊",
+        "script_path": "https://kinta.ma/surge/scripts/shopee_get_checkin.js",
+        "pattern": "^https:\\/\\/games-dailycheckin\\.shopee\\.tw\\/mkt\\/coins\\/api\\/v2\\/checkin_new$",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "[蝦皮]更新token",
+        "script_path": "https://kinta.ma/surge/scripts/shopee_update_token.js",
+        "timeout_ms": 10000,
+        "cron": "10 */8 * * *"
+      },
+      {
+        "name": "[蝦皮]蝦幣寶箱",
+        "script_path": "https://kinta.ma/surge/scripts/shopee_coin_lucky_draw.js",
+        "timeout_ms": 10000,
+        "cron": "17 0 * * *"
+      },
+      {
+        "name": "[蝦皮]免運寶箱",
+        "script_path": "https://kinta.ma/surge/scripts/shopee_shipping_lucky_draw.js",
+        "timeout_ms": 10000,
+        "cron": "17 0 * * *"
+      }
+    ]
+  }
+}

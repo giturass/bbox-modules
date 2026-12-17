@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "GithubPro",
+  "description": "Ai功能不可用, 其他杂项功能正常",
+  "mitm": {
+    "hosts": [
+      "api.github.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "GithubPro",
+        "script_path": "https://raw.githubusercontent.com/BlackSpacee/Scripts/main/UnlockVip/Github.js",
+        "timeout_ms": 60000,
+        "pattern": "https://api.github.com/graphql",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

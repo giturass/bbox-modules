@@ -1,0 +1,75 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "转转",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "app.zhuanzhuan.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/app\\.zhuanzhuan\\.com\\/zzx\\/transfer\\/getConfigInfo",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.zhuanzhuan\\.com\\/zzopen\\/popwindow\\/getallpopwin\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.zhuanzhuan\\.com\\/zz\\/v2\\/zzlogic\\/getOpenScreen",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.zhuanzhuan\\.com\\/zz\\/transfer\\/userred\\?scene=homePage",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "转转",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhuanzhuan/zhuanzhuan.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/app\\.zhuanzhuan\\.com\\/zz\\/transfer\\/getmyprofilev3",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "斗鱼直播",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-douyulive-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "wan.douyu.com",
+              "g.wan.douyu.com",
+              "dotcounter.douyutv.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-douyulive-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "daoyu.sdo.com",
+      "rtbapi.douyucdn.cn",
+      "staticlive.douyucdn.cn",
+      "capi.douyucdn.cn",
+      "douyucdn.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/daoyu\\.sdo\\.com\\/api\\/userCommon\\/getAppStartAd",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/staticlive\\.douyucdn\\.cn\\/upload\\/signs\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/staticlive\\.douyucdn\\.cn\\/.+\\/getStartSend",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi\\.douyucdn\\.cn\\/lapi\\/sign\\/app(api)?\\/getinfo\\?client_sys=ios",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/douyucdn\\.cn\\/.+\\/appapi\\/getinfo",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/rtbapi\\.douyucdn\\.cn\\/japi\\/sign\\/app\\/getinfo",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/staticlive\\.douyucdn\\.cn\\/.+?\\/getStartSend",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi\\.douyucdn\\.cn\\/api\\/ios_app\\/check_update",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi\\.douyucdn\\.cn\\/api\\/v1\\/getStartSend?client_sys=ios",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/douyucdn\\.cn\\/.+?\\/appapi\\/getinfo",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

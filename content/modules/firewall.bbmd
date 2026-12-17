@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "app防火墙",
+  "description": "网络切换时打断app触发联网请求",
+  "scripts": {
+    "event": [
+      {
+        "name": "WiFi防火墙",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/firewall/WIFI防火墙.js",
+        "event": "network-changed"
+      }
+    ]
+  }
+}

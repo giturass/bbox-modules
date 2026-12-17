@@ -1,0 +1,54 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "联通余量(v4.1可编辑参数版)",
+  "description": "定时查询 与 Panel 面板,改自某大佬原脚本:https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010.sgmodule",
+  "mitm": {
+    "hosts": [
+      "10010v4.com",
+      "m.client.10010.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "10010v4-response",
+        "script_path": "https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010_capture.js",
+        "timeout_ms": 120000,
+        "pattern": "^https?:\\/\\/m\\.client\\.10010\\.com\\/mobileService\\/onLine\\.htm",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "10010v4-request",
+        "script_path": "https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010.js",
+        "timeout_ms": 120000,
+        "pattern": "^https?:\\/\\/10010v4\\.com",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "10010v4-cron",
+        "script_path": "https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010.js",
+        "timeout_ms": 120000,
+        "cron": "*/5 * * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "10010v4-panel",
+        "script_path": "https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010.js",
+        "timeout_ms": 120000,
+        "argument": "icon=arrow.up.arrow.down.circle&icon-color=#5d84f8"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "10010v4-panel",
+      "script": "10010v4-panel",
+      "update_interval": 300
+    }
+  ]
+}

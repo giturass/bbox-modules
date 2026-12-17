@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Surge 功能檢查",
+  "description": "前往 https://kinta.ma/surge，找到「功能檢查頁面」，點擊頁面觀看結果 v20220114",
+  "mitm": {
+    "hosts": [
+      "kinta.ma"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/kinta\\.ma\\/surge\\/utils\\/surge_check\\/$",
+        "phase": "request",
+        "operation": "add",
+        "header": "X-Hiraku-Rewrite",
+        "value": "1"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "[Surge功能檢查]修改請求",
+        "script_path": "https://kinta.ma/surge/scripts/surge_check.js",
+        "pattern": "^https:\\/\\/kinta\\.ma\\/surge\\/utils\\/surge_check\\/$",
+        "phase": "request"
+      },
+      {
+        "name": "[Surge功能檢查]修改回應",
+        "script_path": "https://kinta.ma/surge/scripts/surge_check.js",
+        "pattern": "^https:\\/\\/kinta\\.ma\\/surge\\/utils\\/surge_check\\/$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

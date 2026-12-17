@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google 搜索自动翻页",
+  "description": "Google 搜索自动翻页",
+  "mitm": {
+    "hosts": [
+      "www.google.*"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Google搜索自动翻页",
+        "script_path": "https://raw.githubusercontent.com/BlackSpacee/Loon/main/Script/JavaScript/Function/EndlessGoogle.js",
+        "pattern": "^https?:\\/\\/www\\.google\\..*\\/search",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

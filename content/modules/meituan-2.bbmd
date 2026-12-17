@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "美团",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-meituan-2-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "meituan.xn",
+              "meituan.yoga",
+              "meituangov.cn",
+              "report.meituan.com",
+              "analytics.meituan.net",
+              "wmlog.meituan.com",
+              "ad.e.waimai.sankuai.com",
+              "mads.meituan.com",
+              "dreport.meituan.net",
+              "d.meituan.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-meituan-2-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

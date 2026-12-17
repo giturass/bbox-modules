@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Block QUIC Protocol",
+  "description": "Forced fallback HTTP2/HTTP1.1",
+  "route": {
+    "rules": [
+      {
+        "action": "reject",
+        "network": "udp",
+        "port": 443
+      }
+    ]
+  }
+}

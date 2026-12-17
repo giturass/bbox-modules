@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度贴吧签到整合版",
+  "description": "🔄 整合百度贴吧抓Cookie + 自动签到 + 面板手动签到，一个模块搞定",
+  "mitm": {
+    "hosts": [
+      "c.tieba.baidu.com",
+      "tiebac.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "百度贴吧[Cookie]",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/TieBa/TieBa.js?v=3",
+        "timeout_ms": 60000,
+        "argument": "cookie_enabled=true",
+        "pattern": "^https?:\\/\\/(c\\.tieba|tiebac)\\.baidu\\.com\\/c\\/s\\/login",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "百度贴吧签到",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/TieBa/TieBa.js?v=3",
+        "timeout_ms": 600000,
+        "cron": "30 0/12 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "百度贴吧签到面板",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/TieBa/TieBaPanel-v4.js?v=2",
+        "timeout_ms": 600000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "百度贴吧签到面板",
+      "title": "百度贴吧签到",
+      "content": "点击签到",
+      "style": "info",
+      "script": "百度贴吧签到面板"
+    }
+  ]
+}

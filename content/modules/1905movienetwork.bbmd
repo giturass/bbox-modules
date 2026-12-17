@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "1905电影网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-1905movienetwork-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "mlog.m1905.cn",
+              "vodlog.m1905.cn",
+              "afp.m1905.com",
+              "counter.m1905.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-1905movienetwork-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

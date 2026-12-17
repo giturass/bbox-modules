@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿里网盘token获取",
+  "description": "阿里网盘签到token获取",
+  "mitm": {
+    "hosts": [
+      "auth.alipan.com",
+      "auth.aliyundrive.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "阿里网盘token获取",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/aDriveCheckIn/aDriveCheckIn.js",
+        "pattern": "^https:\\/\\/(auth|aliyundrive)\\.alipan\\.com\\/v2\\/account\\/token",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

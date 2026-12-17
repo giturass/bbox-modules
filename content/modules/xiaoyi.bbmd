@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小艺",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.xiaoyi.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://api.xiaoyi.com\\/v5\\/app\\/mobile\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?://api.xiaoyi.com\\/v5\\/app\\/config\\?userid=.*",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "团油",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-tuanyou-reject",
+        "rules": [
+          {
+            "domain_keyword": [
+              "img1.czb365.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-tuanyou-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

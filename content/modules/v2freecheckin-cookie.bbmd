@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "v2free机场签到cookie获取 @zqzess",
+  "description": "v2free机场签到领流量cookie获取",
+  "mitm": {
+    "hosts": [
+      "w1.v2free.top"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "阿里网盘token获取",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/v2freeCheckIn/v2freeCheckIn.js",
+        "pattern": "^https:\\/\\/w1\\.v2free\\.top\\/user",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

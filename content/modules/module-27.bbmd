@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "节点测速推荐",
+  "description": "全策略组节点推荐：地区节点排名+应用策略最优推荐",
+  "scripts": {
+    "generic": [
+      {
+        "name": "node-recommend",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/main/node-recommend.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 60000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "节点测速推荐",
+      "script": "node-recommend"
+    }
+  ]
+}

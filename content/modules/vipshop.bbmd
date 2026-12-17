@@ -1,0 +1,67 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "唯品会",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-vipshop-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "n-st.vip.com",
+              "api.union.vip.com",
+              "ms.vipstatic.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-vipshop-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "b.appsimg.com",
+      "mapi.appvipshop.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/b\\.appsimg\\.com\\/upload\\/momin",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.appvipshop\\.com\\/vips-mobile\\/rest\\/iosAdInfo\\/report",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/mapi\\.appvipshop\\.com\\/vips-mobile\\/rest\\/activity\\/advertisement\\/get",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.appvipshop\\.com\\/vips-mobile\\/rest\\/layout\\/productList\\/eventData\\/v",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.appvipshop\\.com\\/vips-mobile\\/rest\\/activity\\/coupon\\/float_entrance\\/get\\?api_key",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

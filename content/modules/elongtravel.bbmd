@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "艺龙旅行网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mobile-api2011.elong.com",
+      "webboot.zhangyue.com",
+      "saad.ms.zhangyue.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/webboot\\.zhangyue\\.com\\/zycl\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/saad\\.ms\\.zhangyue\\.net\\/ad",
+        "action": "reject"
+      }
+    ]
+  }
+}

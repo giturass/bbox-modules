@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🐻 爱奇艺 [会员签到]",
+  "description": "每日定时签到，模块参数可调整签到时间。\\n登陆爱奇艺网页版 https://m.ctrip.com/ 使用密码登录可获取签到Cookie.",
+  "mitm": {
+    "hosts": [
+      "passport.iqiyi.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "爱奇艺[Cookie]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/iQIYI-DailyBonus/iQIYI.js",
+        "pattern": "^https:\\/\\/passport\\.iqiyi\\.com\\/apis\\/user\\/",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "爱奇艺[会员签到]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/iQIYI-DailyBonus/iQIYI.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "cron": "10 9 * * *"
+      }
+    ]
+  }
+}

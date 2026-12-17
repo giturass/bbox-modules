@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "流媒体解锁检测",
+  "description": "Netflix, Disney+, YouTube Unlock Detection",
+  "scripts": {
+    "generic": [
+      {
+        "name": "stream-all",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Stream-All/Moore/Stream-All.js",
+        "timeout_ms": 15000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "stream-all",
+      "title": "流媒体解锁检测",
+      "content": "请刷新面板",
+      "script": "stream-all"
+    }
+  ]
+}

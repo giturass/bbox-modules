@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "携程",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "m.ctrip.com",
+      "ma-adx.ctrip.com",
+      "mbd.baidu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/ma-adx\\.ctrip\\.com\\/_ma\\.gif",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mbd\\.baidu\\.com\\/newspage\\/api\\/getmobads\\?page\\=landingshare",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/m\\.ctrip\\.com\\/restapi\\/soa2\\/[0-9]{5}\\/json\\/getTimeZoneServerIpList\\?__gw_os=IOS",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.ctrip\\.com\\/restapi\\/soa2\\/13916\\/json\\/tripAds",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

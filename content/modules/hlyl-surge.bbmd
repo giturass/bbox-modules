@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "活力伊利签到",
+  "description": "微信公众号搜索活力伊利小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
+  "mitm": {
+    "hosts": [
+      "msmarket.msx.digitalyili.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "活力伊利token",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/hlyl.js",
+        "pattern": "^https:\\/\\/msmarket\\.msx\\.digitalyili\\.com\\/gateway\\/api\\/auth\\/account\\/user\\/info",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "活力伊利签到",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/hlyl.js",
+        "cron": "0 0 * * *"
+      }
+    ]
+  }
+}

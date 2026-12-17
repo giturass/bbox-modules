@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TaoBao Price",
+  "description": "Price History of TaoBao Mall.",
+  "mitm": {
+    "hosts": [
+      "trade-acs.m.taobao.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "tb_price.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/tb_price.js",
+        "pattern": "^https?://amdc\\.m\\.taobao\\.com/amdc/mobileDispatch",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "tb_price.js",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/tb_price.js",
+        "pattern": "^https://trade-acs\\.m\\.taobao\\.com/gw/mtop\\.taobao\\.detail\\.getdetail",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

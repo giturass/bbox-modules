@@ -1,0 +1,54 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "宝宝树孕育",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "aimg.babytreeimg.com",
+      "plough.babytree.com",
+      "mapiweb.babytree.com",
+      "go.babytree.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/aimg\\.babytreeimg\\.com\\/group1\\/M00\\/*\\/*\\/.*.jpg",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/plough\\.babytree\\.com\\/plough\\.do",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/mapiweb\\.babytree\\.com\\/newapi\\/luban\\/behavior\\/receive",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/go\\.babytree\\.com\\/go_pregnancy\\/api\\/index_activity\\/get_app_index_activity",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/go\\.babytree\\.com\\/go_tool\\/api\\/feeding_record\\/get_home_banner_info",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

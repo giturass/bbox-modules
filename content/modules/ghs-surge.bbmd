@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "av杀手-看脚本内注释",
+  "description": "ghs",
+  "scripts": {
+    "http": [
+      {
+        "name": "ghs",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/beta/ghs.js",
+        "timeout_ms": 60000,
+        "pattern": "https?:\\/\\/.*\\.*\\.com\\/.*\\/[a-f0-9]+\\/[a-f0-9]+\\.m3u8",
+        "phase": "request"
+      },
+      {
+        "name": "ghs",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/beta/ghs.js",
+        "timeout_ms": 60000,
+        "pattern": "https?:\\/\\/.*\\.*\\.cn\\/.*\\/[a-f0-9]+\\/[a-f0-9]+\\.m3u8",
+        "phase": "request"
+      }
+    ]
+  }
+}

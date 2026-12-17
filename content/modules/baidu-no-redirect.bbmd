@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度搜索防跳转AppStore",
+  "description": "使用网页版百度搜索,在搜索结果中点击关键词时防跳转AppStore",
+  "mitm": {
+    "hosts": [
+      "boxer.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "百度防跳转",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/baidu-no-redirect.js",
+        "pattern": "^https:\\/\\/boxer\\.baidu\\.com\\/scheme\\?scheme",
+        "phase": "response"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "知乎",
+  "description": "知乎去广告",
+  "mitm": {
+    "hosts": [
+      "www.zhihu.com",
+      "api.zhihu.com",
+      "zhuanlan.zhihu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "知乎_处理用户信息",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zhihu/zhihu_plus.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/people\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_信息流去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zhihu/zhihu_plus.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(moments|topstory)(\\/|\\?)?(recommend|action=|feed_type=)(?!\\/people)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_回答列表去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zhihu/zhihu_plus.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/v4\\/questions",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎_预置关键词去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zhihu/zhihu_plus.js",
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/preset_words\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

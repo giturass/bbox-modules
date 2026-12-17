@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Crypto",
+  "description": "获取标记价格(USDT)",
+  "scripts": {
+    "generic": [
+      {
+        "name": "Crypto Panel",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/crypto/crypto.js",
+        "timeout_ms": 120000,
+        "argument": "icon=bitcoinsign.circle&icon-color=#EF8F1C&TIMEOUT=5&RETRIES=1&RETRY_DELAY=1&SWAP=BTC&API=okx"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Crypto Panel",
+      "script": "Crypto Panel"
+    }
+  ]
+}

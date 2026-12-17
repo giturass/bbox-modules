@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "面板-节点信息",
+  "description": "展示节点的IP/运营商/所在地",
+  "scripts": {
+    "generic": [
+      {
+        "name": "IP-info",
+        "script_path": "https://raw.githubusercontent.com/cc63/Surge/main/Module/Panel/IP-info/Moore/IP-1.js",
+        "timeout_ms": 5000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "IP-info",
+      "title": "节点信息",
+      "content": "请刷新",
+      "style": "info",
+      "script": "IP-info",
+      "update_interval": 1
+    }
+  ]
+}

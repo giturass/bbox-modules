@@ -1,0 +1,67 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Hey小蚕霸王餐！",
+  "description": "v3：支持小蚕霸王餐 3.23.5。主要功能：去除各类弹窗广告，修好每次打开都要重新登录，精简首页、会员页和我的页面。自定义：模块参数「去掉首页金刚区」。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-xiaocanpure-reject",
+        "rules": [
+          {
+            "domain": [
+              "sensorsdata.xiaocanapp.com",
+              "analytics.oceanengine.com"
+            ],
+            "domain_suffix": [
+              "baihemob.com",
+              "shunchangzhixing.com",
+              "bwton.com"
+            ],
+            "ip_cidr": [
+              "119.3.254.92/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-xiaocanpure-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "gw.xiaocantech.com",
+      "web.xinyifm.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/web\\.xinyifm\\.cn\\/oss\\/xc-app-assets\\/images\\/lynx\\/shopping-rebate\\/tab_shopping_rebate_guide\\.svga",
+        "status": 404,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "XiaocanPure-Core",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xiaocan/XiaocanPure.v3.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 8000,
+        "argument": "kk=1",
+        "pattern": "^https?:\\/\\/gw\\.xiaocantech\\.com\\/rpc(?:\\?|$)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      }
+    ]
+  }
+}

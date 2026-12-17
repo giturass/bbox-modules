@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "爱奇艺每日签到",
+  "description": "最后更新时间 2021-07-23 09:43:11",
+  "mitm": {
+    "hosts": [
+      "ifac*.iqiyi.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "爱奇艺_获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/source/script/3d0d9ad1242119a64a06d278129a7dc8.js",
+        "pattern": "^https?:\\/\\/iface(\\d)?\\.iqiyi\\.com\\/",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "爱奇艺_每日自动签到",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/source/script/3d0d9ad1242119a64a06d278129a7dc8.js",
+        "timeout_ms": 60000,
+        "cron": "20 0 * * *"
+      }
+    ]
+  }
+}

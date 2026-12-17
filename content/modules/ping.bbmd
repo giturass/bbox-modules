@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Ping CN CF 二合一面板",
+  "description": "根据网络延迟生成柱状图",
+  "scripts": {
+    "generic": [
+      {
+        "name": "ProPing",
+        "script_path": "https://raw.githubusercontent.com/Keywos/rule/main/script/ping/js/pingt.js",
+        "timeout_ms": 6000,
+        "argument": "Size=7&cnUrl=&usUrl=&icons=barometer&icolor=#80A0BF"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "ProPing",
+      "script": "ProPing",
+      "update_interval": 10
+    }
+  ]
+}

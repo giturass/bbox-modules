@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Lycos",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-lycos-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "adbuyer3.lycos.com",
+              "cm8.lycos.com",
+              "oascentral.lycos.com",
+              "ratings.lycos.com",
+              "client.sidesearch.lycos.com",
+              "install.sidesearch.lycos.com",
+              "guestworld.tripod.lycos.com",
+              "titan.guestworld.tripod.lycos.com",
+              "fe.lea.lycos.co.uk",
+              "hit.webcentre.lycos.co.uk"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-lycos-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

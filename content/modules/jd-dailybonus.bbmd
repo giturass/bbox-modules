@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "JD DailyBonus",
+  "description": "Jingdong Daily Check-In.",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "JD_DailyBonus.js",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js",
+        "pattern": "https:\\/\\/api\\.m\\.jd\\.com\\/client\\.action.*functionId=signBean(Index|GroupStageIndex)",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "JD_DailyBonus.js",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/JD-DailyBonus/JD_DailyBonus.js",
+        "script_update_interval": 0,
+        "cron": "10 6 * * *"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "HiFini签到",
+  "description": "HiFini签到@lowking",
+  "mitm": {
+    "hosts": [
+      "*.hifini.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "hifini签到cookie",
+        "script_path": "https://raw.githubusercontent.com/lowking/Scripts/master/hifini/hifiniSign.js",
+        "pattern": "https:\\/\\/www.hifini.com\\/my.htm",
+        "phase": "request"
+      }
+    ]
+  }
+}

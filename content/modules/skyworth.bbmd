@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "创维",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-skyworth-reject",
+        "rules": [
+          {
+            "domain": [
+              "data-hoisin.coocaa.com"
+            ],
+            "domain_suffix": [
+              "hoisin.coocaa.com",
+              "hoisin.coocaatv.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-skyworth-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

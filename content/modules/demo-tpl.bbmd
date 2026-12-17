@@ -1,0 +1,18 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "开发示例@${env}",
+  "description": "开发示例@author=gsonhub @version=${version}",
+  "scripts": {
+    "http": [
+      {
+        "name": "bing-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/demo.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/demo\\.log",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

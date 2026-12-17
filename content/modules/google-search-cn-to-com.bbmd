@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search redirect CN to COM",
+  "description": "Redirect www.google.cn/search to www.google.com/search",
+  "mitm": {
+    "hosts": [
+      "www.google.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.cn/search\\?",
+        "action": "302",
+        "replacement": "https://www.google.com/search?"
+      }
+    ]
+  }
+}

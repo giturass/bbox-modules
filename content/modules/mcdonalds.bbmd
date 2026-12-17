@@ -1,0 +1,34 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "麥當勞自動簽到",
+  "description": "每天早上自動簽到 + 參加活動。 v20220722",
+  "scripts": {
+    "cron": [
+      {
+        "name": "mcdonalds_checkin",
+        "script_path": "https://kinta.ma/surge/scripts/mcdonalds_checkin.js",
+        "timeout_ms": 5000,
+        "cron": "13 0 * * *"
+      },
+      {
+        "name": "mcdonalds_luckydraw",
+        "script_path": "https://kinta.ma/surge/scripts/mcdonalds_luckydraw.js",
+        "timeout_ms": 10000,
+        "cron": "14 0 * * *"
+      },
+      {
+        "name": "mcdonalds_question",
+        "script_path": "https://kinta.ma/surge/scripts/mcdonalds_question.js",
+        "timeout_ms": 10000,
+        "cron": "14 0 * * 3,6"
+      },
+      {
+        "name": "mcdonalds_media_checkin",
+        "script_path": "https://kinta.ma/surge/scripts/mcdonalds_media_checkin.js",
+        "timeout_ms": 30000,
+        "cron": "15 0 * * 3,6"
+      }
+    ]
+  }
+}

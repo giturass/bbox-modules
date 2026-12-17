@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网页使用优化",
+  "description": "部分网站使用优化",
+  "mitm": {
+    "hosts": [
+      "static.zhihu.com",
+      "www.zhihu.com",
+      "zhidao.baidu.com",
+      "jump2.bdimg.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/static\\.zhihu\\.com\\/[^\\/]+\\/(main|column)\\.signflow\\.[^.]+.js",
+        "action": "reject"
+      }
+    ]
+  }
+}

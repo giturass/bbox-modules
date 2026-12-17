@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "GitHub Private Access",
+  "description": "GitHub 访问私有仓库",
+  "mitm": {
+    "hosts": [
+      "raw.githubusercontent.com",
+      "gist.githubusercontent.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Github 私库",
+        "script_path": "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js",
+        "pattern": "^https?:\\/\\/(raw|gist)\\.githubusercontent\\.com\\/BlackSpacee\\/Scripts\\/",
+        "phase": "request"
+      }
+    ]
+  }
+}

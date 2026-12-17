@@ -1,0 +1,53 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "富途牛牛",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api*.futunn.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\d\\.futunn\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.futunn\\.com\\/v\\d\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.futunn\\.com\\/treasure-chest\\/box-data",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.futunn\\.com\\/v2\\/optimus\\/my-homepage-config",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.futunn\\.com\\/v2\\/config\\/promote-config",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

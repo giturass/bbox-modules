@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "当当阅读",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "e.dangdang.com",
+      "api.dangdang.com",
+      "mapi.dangdang.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/e\\.dangdang\\.com\\/media\\/api.+\\?action=getDeviceStartPage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/e\\.dangdang\\.com\\/.+?getDeviceStartPage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.dangdang\\.com\\/mapi\\d\\/mobile\\/init",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.dangdang\\.com\\/index\\.php\\?action=init",
+        "action": "reject"
+      }
+    ]
+  }
+}

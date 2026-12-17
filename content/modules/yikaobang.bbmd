@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "医考帮",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.yikaobang.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.yikaobang\\.com\\.cn\\/client\\/main\\/homePageSmallAd",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.yikaobang\\.com\\.cn\\/index\\.php\\/Client\\/main\\/startPage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.yikaobang\\.com\\.cn\\/index\\.php\\/version\\/version\\/check",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🐻 签到脚本Cookie获取",
+  "description": "该模块适用于NobyDa定时签到脚本的Cookie获取. 集成: 爱奇艺, 哔哩哔哩漫画, 百度贴吧, 快看漫画, 携程旅行。",
+  "mitm": {
+    "hosts": [
+      "passport.iqiyi.com",
+      "app.bilibili.com",
+      "c.tieba.baidu.com",
+      "tiebac.baidu.com",
+      "api.kkmh.com",
+      "m.ctrip.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "爱奇艺Cookie",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/iQIYI-DailyBonus/iQIYI.js",
+        "pattern": "^https:\\/\\/passport\\.iqiyi\\.com\\/apis\\/user\\/",
+        "phase": "request"
+      },
+      {
+        "name": "哔哩漫画Cookie",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bilibili-DailyBonus/Manga.js",
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v\\d\\/account\\/myinfo",
+        "phase": "request"
+      },
+      {
+        "name": "百度贴吧Cookie",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js",
+        "pattern": "^https?:\\/\\/(c\\.tieba|tiebac)\\.baidu\\.com\\/c\\/s\\/login",
+        "phase": "request"
+      },
+      {
+        "name": "快看漫画Cookie",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/KuaiKan-DailyBonus/KKMH.js",
+        "pattern": "^https:\\/\\/api\\.kkmh\\.com\\/v\\d\\/passport\\/user",
+        "phase": "request"
+      },
+      {
+        "name": "携程旅行Cookie",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Ctrip-DailyBonus/Ctrip.js",
+        "pattern": "^https:\\/\\/m\\.ctrip\\.com\\/restapi\\/soa2\\/\\d+\\/[a-zA-Z]+Login(?:$|\\?)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

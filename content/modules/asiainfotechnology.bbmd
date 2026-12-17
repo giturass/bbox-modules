@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "亚信科技",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-asiainfotechnology-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.asiainfo.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-asiainfotechnology-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

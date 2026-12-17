@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "SHEIN 每日自動簽到",
+  "description": "每天自動簽到，第一次使用請先手動簽到一次以取得token。 v20221126",
+  "mitm": {
+    "hosts": [
+      "api-shein.shein.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "[SHEIN]取得token",
+        "script_path": "https://kinta.ma/surge/scripts/shein_token.js",
+        "pattern": "^https:\\/\\/api\\-shein\\.shein\\.com\\/h5\\/check_in\\?.*",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "[SHEIN]每日簽到",
+        "script_path": "https://kinta.ma/surge/scripts/shein_checkin.js",
+        "timeout_ms": 5000,
+        "cron": "22 0 * * *"
+      }
+    ]
+  }
+}

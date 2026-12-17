@@ -1,0 +1,61 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "游民星空",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-gamersky-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ja.gamersky.com",
+              "ja1.gamersky.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-gamersky-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.gamersky.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^http:\\/\\/.+\\.gamersky\\.com\\/.+\\/adSystem\\/ad\\/.+",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "https://.+\\.gamersky.com/v1/statisticAd",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

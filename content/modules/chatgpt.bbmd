@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ChatGPT Panel",
+  "description": "Chatgpt可用区域检测随可用性更换ICON",
+  "scripts": {
+    "generic": [
+      {
+        "name": "CFGPT",
+        "script_path": "https://raw.githubusercontent.com/MCdasheng/Surge/main/Scripts/ChatGPT_check.js",
+        "timeout_ms": 6000,
+        "argument": "icon=lasso.and.sparkles&iconerr=xmark.seal.fill&icon-color=#336FA9&iconerr-color=#D65C51"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "CFGPT",
+      "script": "CFGPT",
+      "update_interval": 1
+    }
+  ]
+}

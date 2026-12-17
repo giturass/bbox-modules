@@ -1,0 +1,56 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国电信",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-chinatelecom-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad.21cn.com",
+              "ad.k.21cn.com",
+              "admarket.21cn.com",
+              "adshows.21cn.com"
+            ],
+            "ip_cidr": [
+              "122.229.8.47/32",
+              "122.229.29.89/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-chinatelecom-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "cloud.189.cn",
+      "zt-app.go189.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/cloud\\.189\\.cn\\/include\\/splash\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/zt-app\\.go189\\.cn\\/zt-app\\/welcome\\/.*?Animation",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

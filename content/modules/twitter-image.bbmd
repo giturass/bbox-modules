@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Twitter Image Fix",
+  "description": "解決 Twitter 圖片無法開啟或開啟緩慢的問題 v20230829",
+  "dns": {
+    "rules": [
+      {
+        "domain": "pbs.twimg.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "pbs.twimg.com. 60 IN A 146.75.112.159"
+        ]
+      },
+      {
+        "domain": "abs.twimg.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "abs.twimg.com. 60 IN A 146.75.112.159"
+        ]
+      }
+    ]
+  }
+}

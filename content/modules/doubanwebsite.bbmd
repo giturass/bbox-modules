@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "豆瓣电影移动版网页优化",
+  "description": "支持跳转豆瓣APP",
+  "mitm": {
+    "hosts": [
+      "m.douban.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "豆瓣跳转",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/douban.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m\\.douban\\.com\\/(home_guide|movie|tv|book|group|music)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

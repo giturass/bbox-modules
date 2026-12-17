@@ -1,0 +1,38 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中华万年历",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-zhonghuawannianli-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ad.51wnl.com",
+              "ad-android.51wnl.com",
+              "ad.51wnl-cq.com",
+              "adextra.51wnl-cq.com"
+            ],
+            "domain_keyword": [
+              "lkme.cc",
+              "api.freed.so",
+              "log-dmp.suishenyun.cn",
+              "client-dmp.suishenyun.cn",
+              "pc.suishenyun.net",
+              "v0-client-lz.rili.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-zhonghuawannianli-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

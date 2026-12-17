@@ -1,0 +1,177 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Line",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "a.line.me",
+      "ad.line-scdn.net",
+      "w.line.me",
+      "gw.line.naver.jp",
+      "lan.line.me",
+      "buy.line.me",
+      "crs-event.line.me",
+      "obs.line-scdn.net",
+      "d.line-scdn.net",
+      "scdn.line-apps.com",
+      "sch.line.me",
+      "static.line-scdn.net",
+      "nelo2-col.linecorp.com",
+      "uts-front.line-apps.com",
+      "cix.line-apps.com",
+      "legy.line-apps.com",
+      "ec-bot-obs.line-scdn.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^https:\\/\\/a\\.line\\.me\\/lass\\/api\\/v\\d\\/ads$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/a\\.line\\.me\\/oa\\/v\\d\\/e$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/a\\.line\\.me\\/cs\\/v\\d\\/oa$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/w\\.line\\.me\\/adp\\/api\\/ad\\/v\\d\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/crs-event\\.line\\.me\\/v\\d\\/imp\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/obs\\.line-scdn\\.net\\/0h.+\\/(o|m)\\d+x\\d+$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/obs\\.line-scdn\\.net\\/0hGH\\d\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/obs\\.line-scdn\\.net\\/0h.+\\/\\d+p\\.mp4$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/scdn\\.line-apps\\.com\\/lan\\/image\\/line\\/bannerImageEvent\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/scdn\\.line-apps\\.com\\/lan\\/document\\/pageEvent\\/line\\/ios\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/sch\\.line\\.me\\/api\\/v\\d\\/ads$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/uts-front\\.line-apps\\.com\\/event$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/uts-front\\.line-apps\\.com\\/settings$\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/ad\\.line-scdn\\.net\\/0h",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/gw\\.line\\.naver\\.jp\\/ext\\/lgfp\\/lad\\/v1$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/gw\\.line\\.naver\\.jp\\/lass\\/api\\/v1\\/ads$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/gw\\.line\\.naver\\.jp\\/tr\\/event$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/lan\\.line\\.me\\/v1\\/line\\/ios",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/legy\\.line-apps\\.com:443\\/ext\\/lgfp\\/lad\\/v1$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/legy\\.line-apps\\.com:443\\/ext\\/smartch\\/banner\\/sch\\/v1$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/legy\\.line-apps\\.com\\/line\\.gcs\\.GcsModuleService\\/GetModulesByModuleIds$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/legy\\.line-apps\\.com:443\\/tr\\/event$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/buy\\.line\\.me\\/api\\/graphql\\?variables",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/cix\\.line-apps\\.com\\/R4\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/scdn\\.line-apps\\.com\\/appresources\\/moretab\\/list\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/static\\.line-scdn\\.net\\/ad-sdk\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/nelo2-col\\.linecorp\\.com\\/_store$",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/a\\.line\\.me\\/er\\/lads\\/v\\d\\/ei\\?",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https:\\/\\/a\\.line\\.me\\/er\\/l.*\\/v\\d\\/event\\/image",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https:\\/\\/ec-bot-obs\\.line-scdn\\.net\\/0h[-0-9a-zA-Z_]{50,}",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https:\\/\\/web-mmap-pay\\.line-apps\\.com\\/tw\\/liff\\/campaign\\/v1\\/aggregate\\/ad\\/banner\\/",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https:\\/\\/obs\\.line-scdn\\.net\\/r\\/linecrs\\/.+\\/m180x180$",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https:\\/\\/d\\.line-scdn\\.net\\/lcp-prod-photo\\/20.+\\.(jpg|jpeg|png)",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

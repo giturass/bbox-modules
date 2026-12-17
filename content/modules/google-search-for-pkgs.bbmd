@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for pkgs: pkgs.org/search/",
+  "description": "Prefix search query with \"pkgs \" to search pkgs.org/search/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=pkgs(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://pkgs.org/search/?q=$1"
+      }
+    ]
+  }
+}

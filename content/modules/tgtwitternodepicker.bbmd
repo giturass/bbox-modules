@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TG/X节点测速",
+  "description": "自动测试所有节点访问Telegram和Twitter的延迟，综合排名推荐最优节点",
+  "scripts": {
+    "generic": [
+      {
+        "name": "tgx-picker",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/main/TgTwitterNodePicker.js",
+        "timeout_ms": 120000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "TGX面板",
+      "title": "TG/X节点推荐",
+      "content": "点击刷新开始测速",
+      "script": "tgx-picker",
+      "update_interval": 600
+    }
+  ]
+}

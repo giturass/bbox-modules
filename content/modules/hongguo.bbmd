@@ -1,0 +1,219 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "红果短剧去广告",
+  "description": "红果短剧去广告：域名与广告 SDK 规则，并对正常业务域内的 /api/ad/ 请求返回空 JSON。接口内下发的广告需该响应改写才能拦截，需开启 MITM；若遇证书固定导致异常可停用本模块。",
+  "dns": {
+    "rules": [
+      {
+        "domain": "ads3-normal-lf.zijieapi.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ads3-normal-lf.zijieapi.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "ads3-normal-hl.zijieapi.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ads3-normal-hl.zijieapi.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "ads3-normal-lq.zijieapi.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ads3-normal-lq.zijieapi.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "ads5-normal-lf.zijieapi.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ads5-normal-lf.zijieapi.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "ads5-normal-hl.zijieapi.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ads5-normal-hl.zijieapi.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "ads5-normal-lq.zijieapi.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ads5-normal-lq.zijieapi.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "webcast-open.douyin.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "webcast-open.douyin.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "content-open.douyin.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "content-open.douyin.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "zlink.ugsdk.cn",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "zlink.ugsdk.cn. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "praisewindow.ugsdk.cn",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "praisewindow.ugsdk.cn. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "dig.bdurl.net",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "dig.bdurl.net. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "activity-ag.awemeughun.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "activity-ag.awemeughun.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "hongguoapp.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "hongguoapp.com. 60 IN A 127.0.0.1"
+        ]
+      },
+      {
+        "domain": "hongguosdk.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "hongguosdk.com. 60 IN A 127.0.0.1"
+        ]
+      }
+    ]
+  },
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-hongguo-reject",
+        "rules": [
+          {
+            "domain": [
+              "tnc.snssdk.com",
+              "zlink.ugsdk.cn",
+              "activity-ag.awemeughun.com",
+              "dig.bdurl.net",
+              "dig.zjurl.cn",
+              "sf3-ttcdn-tos.pstatp.com",
+              "l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com",
+              "mon.toutiaocloud.net",
+              "mon.toutiaocloud.com",
+              "mon.zijieapi.com",
+              "applog.zijieapi.com"
+            ],
+            "domain_suffix": [
+              "pangolin-sdk-toutiao.com",
+              "pangle.io",
+              "ad.pangle.cn",
+              "ad.pangolin.cn",
+              "i18n-pglstatp.com",
+              "hongguoapp.com",
+              "hongguosdk.com",
+              "ad.zijieapi.com",
+              "ads.zijieapi.com",
+              "ad.toutiao.com",
+              "praisewindow.ugsdk.cn",
+              "chengzijianzhan.com",
+              "comfylink.com",
+              "ndcpp.com",
+              "ydycdn.com",
+              "qrstuvwxyzab.com",
+              "wuchuyun.com",
+              "xinqiucc.com",
+              "jomoxc.com",
+              "wmzfylgdsz.com"
+            ],
+            "domain_keyword": [
+              "pangolin",
+              "pglstatp-toutiao",
+              "ad-union-sdk",
+              "hongguo.ad",
+              "live-player-log.zijieapi.com",
+              "be-pack"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-hongguo-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.snssdk.com",
+      "*.pangolin-sdk-toutiao.com",
+      "*.pangolin-sdk-toutiao-b.com",
+      "*.pangolin-sdk-toutiao1.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/[^\\/]*\\.snssdk\\.com\\/api\\/ad\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/[^\\/]*pangolin-sdk-toutiao[^\\/]*\\/api\\/ad\\/union\\/sdk\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

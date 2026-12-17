@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "温尼伯站",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "vue3-api.zhixiny.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "温尼伯站",
+        "script_path": "https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/AdBlock/xmApp/wnbz.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/vue3-api\\.zhixiny\\.cn\\/v1\\/initui\\?key=index",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

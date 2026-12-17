@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "预览 QX 资源",
+  "description": "复制 QX URL Scheme 链接到浏览器打开\\n作者：@chengkongyiban",
+  "mitm": {
+    "hosts": [
+      "quantumult.app"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "QX资源预览",
+        "script_path": "https://github.com/chengkongyiban/shadowrocket/raw/main/scripts/qx-resource-preview.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/quantumult\\.app\\/x\\/open-app\\/add-resource\\?remote-resource=",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

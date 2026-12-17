@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小兔充充",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "ad.xiaotucc.com",
+      "mapi.xiaotucc.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/ad\\.xiaotucc\\.com\\/advert",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "小兔充充",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/xiaotucc.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/mapi\\.xiaotucc\\.com\\/(mall\\/main|main_page\\/index\\/getActivity)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

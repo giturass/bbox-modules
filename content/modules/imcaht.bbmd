@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "imChat test",
+  "description": "Funny funny funny",
+  "mitm": {
+    "hosts": [
+      "api.5iwp.top"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "imchat01",
+        "script_path": "https://raw.githubusercontent.com/ppproxy/4surge/main/Scripts/imchat01.js",
+        "pattern": "^https://api\\.5iwp\\.top/user/check$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

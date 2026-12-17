@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "DisneyPlus",
+  "description": "DisneyPlus Check",
+  "scripts": {
+    "generic": [
+      {
+        "name": "disney_check",
+        "script_path": "https://gist.githubusercontent.com/Hyseen/729fc4c3ac28c3f2e7c4a832d81780f3/raw/disney_check.js"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "disney_check",
+      "title": "Disney+ 解锁检测",
+      "content": "请刷新面板",
+      "style": "alert",
+      "script": "disney_check",
+      "update_interval": 1800
+    }
+  ]
+}

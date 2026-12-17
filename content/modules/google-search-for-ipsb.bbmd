@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for IP.SB",
+  "description": "Prefix search query with \"ip.sb \" to search https://ip.sb/ip/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=ipsb(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://ip.sb/ip/$1"
+      }
+    ]
+  }
+}

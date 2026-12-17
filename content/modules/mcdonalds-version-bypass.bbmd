@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "麥當勞繞過版本檢查",
+  "description": "僅限 3.1.0 以下使用。 v20220728",
+  "mitm": {
+    "hosts": [
+      "mcdapi.mcddailyapp.com.tw"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "mcdonalds_version_bypass.js",
+        "script_path": "https://kinta.ma/surge/scripts/mcdonalds_version_bypass.js",
+        "pattern": "^https:\\/\\/mcdapi\\.mcddailyapp\\.com\\.tw\\/McDonaldAPI\\/(.*)",
+        "phase": "request"
+      }
+    ]
+  }
+}

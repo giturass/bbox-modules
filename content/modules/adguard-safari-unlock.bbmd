@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AdGuard Safari 扩展解锁",
+  "description": "修改 AdGuard Safari 扩展收据校验响应，将产品状态设为 ACTIVE 以解锁高级功能",
+  "mitm": {
+    "hosts": [
+      "mobile-api.adguard.org"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "AdGuard解锁",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/adguard-safari.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 30000,
+        "pattern": "^https:\\/\\/mobile-api\\.adguard\\.org\\/api\\/.+\\/ios_validate_receipt\\/",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      }
+    ]
+  }
+}

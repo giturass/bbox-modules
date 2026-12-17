@@ -1,0 +1,92 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " iRingo: ⭕ Siri & Search β",
+  "description": "BETA: V1️⃣ & iOS 17.6⬇️\\n全面自定义「Siri与搜索」中的「Siri 建议」功能。\\n⚠️本模块不含自定义「Siri与搜索」中的「询问 Siri」功能。",
+  "mitm": {
+    "hosts": [
+      "api*.smoot.apple.com",
+      "api.smoot.apple.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "⭕ Siri.Bag.request",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/request.bundle.js",
+        "argument": "CountryCode=SG",
+        "pattern": "^https?:\\/\\/api2?\\.smoot\\.apple\\.(com|cn)\\/bag",
+        "phase": "request"
+      },
+      {
+        "name": "⭕ Siri.Bag.response",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/response.bundle.js",
+        "argument": "CountryCode=SG",
+        "pattern": "^https?:\\/\\/api2?\\.smoot\\.apple\\.(com|cn)\\/bag",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🔍 Siri.Search.request",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/request.bundle.js",
+        "argument": "CountryCode=SG",
+        "debug": true,
+        "pattern": "^https?:\\/\\/api(2|-.+)\\.smoot\\.apple\\.com\\/search",
+        "phase": "request"
+      },
+      {
+        "name": "🔍 Siri.Search.response",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/response.bundle.js",
+        "argument": "CountryCode=SG",
+        "debug": true,
+        "pattern": "^https?:\\/\\/api(2|-.+)\\.smoot\\.apple\\.com\\/search",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🛫 Siri.Flight.request",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/request.bundle.js",
+        "argument": "CountryCode=SG",
+        "debug": true,
+        "pattern": "^https?:\\/\\/api(2|-.+)\\.smoot\\.apple\\.com\\/flight",
+        "phase": "request"
+      },
+      {
+        "name": "⭕ Siri.Warm.request",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/request.bundle.js",
+        "argument": "CountryCode=SG",
+        "debug": true,
+        "pattern": "^https?:\\/\\/api(2|-.+)\\.smoot\\.apple\\.com\\/warm",
+        "phase": "request"
+      },
+      {
+        "name": "⭕ Siri.Render.request",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/request.bundle.js",
+        "argument": "CountryCode=SG",
+        "debug": true,
+        "pattern": "^https?:\\/\\/api(2|-.+)\\.smoot\\.apple\\.com\\/render",
+        "phase": "request"
+      },
+      {
+        "name": "🔍 Visualsearch.VisualSearch.request",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/request.bundle.js",
+        "argument": "CountryCode=SG",
+        "debug": true,
+        "pattern": "^https?:\\/\\/(api2|api-.*)\\.smoot\\.apple\\.com\\/apple\\.parsec\\.visualsearch\\.v2\\.VisualSearch\\/VisualSearch",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "🔍 Visualsearch.VisualSearch.response",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/Siri/main/debug/response.bundle.js",
+        "argument": "CountryCode=SG",
+        "debug": true,
+        "pattern": "^https?:\\/\\/(api2|api-.*)\\.smoot\\.apple\\.com\\/apple\\.parsec\\.visualsearch\\.v2\\.VisualSearch\\/VisualSearch",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

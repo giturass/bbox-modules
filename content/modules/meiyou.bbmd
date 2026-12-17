@@ -1,0 +1,78 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "美柚",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-meiyou-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad.seeyouyima.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-meiyou-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "x.seeyouyima.com",
+      "axxd.xmseeyouyima.com",
+      "config-service.seeyouyima.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/x\\.seeyouyima\\.com\\/adx\\/staticstics\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/axxd\\.xmseeyouyima\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/axxd\\.xmseeyouyima\\.com\\/ad_statistics\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/axxd\\.xmseeyouyima\\.com\\/v1\\/getad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/axxd\\.xmseeyouyima\\.com\\/pregetad\\?",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "美柚App净化",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/meiyou/meiyou_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/config-service\\.seeyouyima\\.com\\/api\\/configs\\/batch\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "美柚App净化",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/meiyou/meiyou_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/config-service\\.seeyouyima\\.com\\/api\\/configs\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

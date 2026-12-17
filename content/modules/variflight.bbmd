@@ -1,0 +1,46 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "飞常准",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-variflight-reject",
+        "rules": [
+          {
+            "domain": [
+              "adv-adlog.variflight.com",
+              "adv-ads.variflight.com",
+              "app-ad.variflight.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-variflight-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "app.variflight.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/app\\.variflight\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.variflight\\.com\\/v\\d\\/advert\\/",
+        "action": "reject"
+      }
+    ]
+  }
+}

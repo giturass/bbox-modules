@@ -1,0 +1,11 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "盒马 · 广告与页面精简",
+  "description": "0.1.0 测试版。使用内置 JQ 与 Map Local 精简盒马首页、底栏、我的页面及推荐流；无外部脚本。采用场景白名单策略，若部分活动或搜索卡片未显示请停用。需 Surge iOS 5.14+、重写、MITM 及已信任证书。",
+  "mitm": {
+    "hosts": [
+      "acs-m.freshippo.com"
+    ]
+  }
+}

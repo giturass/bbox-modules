@@ -22,8 +22,9 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const item = MODULES[slug];
+  const formatted = JSON.stringify(JSON.parse(item.rawJson), null, 2) + '\n';
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Content-Disposition', `inline; filename="${item.slug}.bbmd"`);
   res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-  return res.status(200).send(item.rawJson);
+  return res.status(200).send(formatted);
 }

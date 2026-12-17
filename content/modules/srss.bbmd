@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "SRSS",
+  "description": "将X用户/列表转换成RSS订阅",
+  "mitm": {
+    "hosts": [
+      "api.x.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "SRSS.account",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/SRSS/dist/srss.js",
+        "pattern": "^https?:\\/\\/api\\.x\\.com\\/1\\.1\\/account\\/settings\\.json",
+        "phase": "request"
+      },
+      {
+        "name": "SRSS.handler",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/SRSS/dist/srss.js",
+        "pattern": "^http:\\/\\/s.rss\\/x\\/.*",
+        "phase": "request"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "KTV@prod",
+  "description": "KTV@author=gsonhub @version=191ml",
+  "mitm": {
+    "hosts": [
+      "app-normal-biz.y-wechat.cn",
+      "app-core-biz.y-wechat.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "bing-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/ktv.js?v=191ml",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/ktv\\.log",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "ktv1-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/ktv.js?v=191ml",
+        "argument": "gsonhub",
+        "pattern": "^https?:\\/\\/app-normal-biz\\.y-wechat\\.cn\\/public\\/mini_pro\\/user\\/get_user_info$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "ktv2-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/ktv.js?v=191ml",
+        "argument": "gsonhub",
+        "pattern": "^https?:\\/\\/app-core-biz\\.y-wechat\\.cn\\/core\\/login\\/login$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

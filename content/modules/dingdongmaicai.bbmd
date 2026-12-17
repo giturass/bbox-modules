@@ -1,0 +1,134 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "叮咚买菜",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-dingdongmaicai-reject",
+        "rules": [
+          {
+            "domain": [
+              "trackercollect.ddxq.mobi",
+              "ddfs-public.ddimg.mobi",
+              "rttrack.ddxq.mobi"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-dingdongmaicai-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "maicai.api.ddxq.mobi",
+      "gw.api.ddxq.mobi",
+      "user.api.ddxq.mobi"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/homeApi\\/getHomeAdPop",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gw\\.api\\.ddxq\\.mobi\\/vip-app-service\\/vip\\/my\\/page\\/advertising",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/vip\\/getVipAd",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/homeApi\\/queryMyPagePopup",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/homeApi\\/userLike",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/cart\\/vipGuide",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/order\\/getRecommend",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "叮咚买菜",
+        "script_path": "https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/tool\\/getConfig",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "叮咚买菜",
+        "script_path": "https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/user\\.api\\.ddxq\\.mobi\\/userportal-service\\/api\\/v\\d\\/user\\/queryMyPage",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

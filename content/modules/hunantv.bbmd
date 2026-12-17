@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "湖南卫视",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-hunantv-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "da.hunantv.com",
+              "log.hunantv.com",
+              "v2.hunantv.com",
+              "click.hunantv.com",
+              "mp4.res.hunantv.com",
+              "res.hunantv.com",
+              "x.da.hunantv.com",
+              "x1.da.hunantv.com",
+              "y.da.hunantv.com",
+              "log.v2.hunantv.com",
+              "v2.log.hunantv.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-hunantv-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

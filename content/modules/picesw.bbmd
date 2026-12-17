@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Picsew",
+  "description": "Picsew滚动截图+解锁订阅",
+  "mitm": {
+    "hosts": [
+      "buy.itunes.apple.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Picsew",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Picsew.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/buy\\.itunes\\.apple\\.com\\/verifyReceipt",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

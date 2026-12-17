@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "JD BaiTiao",
+  "description": "Jingdong BaiTiao Check-In.",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com"
+    ]
+  },
+  "scripts": {
+    "cron": [
+      {
+        "name": "JD_BaiTiao.js",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/jd/JD_BaiTiao.js",
+        "script_update_interval": 0,
+        "cron": "0 9 * * *"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Sub-Store Sync",
+  "description": "托管订阅更新",
+  "scripts": {
+    "cron": [
+      {
+        "name": "Sub-Store Sync",
+        "script_path": "https://raw.githubusercontent.com/Peng-YM/Sub-Store/master/backend/dist/cron-sync-artifacts.min.js",
+        "script_update_interval": 0,
+        "cron": "0 00/6 * * *"
+      }
+    ]
+  }
+}

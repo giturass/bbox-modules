@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "奈雪",
+  "description": "奈雪@SliverKiss",
+  "mitm": {
+    "hosts": [
+      "tm-web.pin-dao.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "奈雪点单获取token",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/4d0e9572b99530b7cb0e7298622aa2a9/raw/naixue.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/tm-web\\.pin-dao\\.cn\\/user\\/base-userinfo",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "奈雪签到",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/4d0e9572b99530b7cb0e7298622aa2a9/raw/naixue.js",
+        "timeout_ms": 300000,
+        "cron": "30 10 * * *"
+      }
+    ]
+  }
+}

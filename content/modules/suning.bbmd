@@ -1,0 +1,60 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "苏宁易购",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-suning-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "show.suning.beer",
+              "apm.suning.cn",
+              "mads.suning.com",
+              "ssac.suning.com",
+              "tad.suning.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-suning-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mpcs.suning.com",
+      "image.suning.com",
+      "luckman.suning.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/mpcs\\.suning\\.com\\/mpcs\\/dm\\/getDmInfo",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/image\\.suning\\.cn\\/uimg\\/ma\\/ad\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/luckman\\.suning\\.com\\/luck-web\\/policy\\/v\\d\\/msf\\/index\\.do",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

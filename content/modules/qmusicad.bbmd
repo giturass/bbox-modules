@@ -1,0 +1,44 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "qq音乐去广告",
+  "description": "屏蔽qq音乐开屏广告",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-qmusicad-reject",
+        "rules": [
+          {
+            "domain": [
+              "adstats.tencentmusic.com",
+              "ad.tencentmusic.com",
+              "adcdn.tencentmusic.com",
+              "adexpo.tencentmusic.com",
+              "adclick.tencentmusic.com",
+              "otheve.beacon.qq.com",
+              "monitor.music.qq.com",
+              "stat.y.qq.com",
+              "tmead.y.qq.com",
+              "oth.str.mdt.qq.com",
+              "h.trace.qq.com",
+              "sdk.e.qq.com",
+              "p.l.qq.com",
+              "us.l.qq.com",
+              "tangram.e.qq.com"
+            ],
+            "domain_suffix": [
+              "imtmp.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-qmusicad-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

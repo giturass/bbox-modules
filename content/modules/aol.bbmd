@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AOL（美国在线）",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-aol-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "adinfo.aol.com",
+              "dynamic.aol.com",
+              "free.aol.com",
+              "mads.aol.com",
+              "cdn.komentary.aol.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-aol-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

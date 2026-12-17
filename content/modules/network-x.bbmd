@@ -1,0 +1,45 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网络信息 𝕏",
+  "description": "国内外 IP, 运营商, ASN, ORG, 位置, 策略; IPv6; 入口落地; 隐私; LAN; SSID. 自己设置对应域名的分流. 支持网络变化时进行查询通知. 提供 https://net-lsp-x.com 数据接口, 参数与模块参数相同. https://t.me/zhetengsha",
+  "mitm": {
+    "hosts": [
+      "net-lsp-x.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "网络信息请求",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-info/net-lsp-x.js",
+        "timeout_ms": 120000,
+        "pattern": "^https?:\\/\\/net-lsp-x\\.com",
+        "phase": "request"
+      }
+    ],
+    "event": [
+      {
+        "name": "网络信息变化",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-info/net-lsp-x.js",
+        "timeout_ms": 120000,
+        "argument": "TYPE=EVENT&icon=globe.asia.australia&icon-color=#6699FF&LAN=0&SSID=0&IPv6=0&MASK=0&DOMESTIC_IPv4=spcn&DOMESTIC_IPv6=ddnspod&LANDING_IPv4=ipapi&LANDING_IPv6=ipsb&PRIVACY=0&FLAG=1&ENTRANCE_DELAY=0&TIMEOUT=5&EVENT_DELAY=3&RETRIES=1&RETRY_DELAY=1&ASN=0&ORG=0&DOMESTIC_IPv4_KEY=若接口需要就填这里",
+        "event": "network-changed"
+      }
+    ],
+    "generic": [
+      {
+        "name": "网络信息面板",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-info/net-lsp-x.js",
+        "timeout_ms": 120000,
+        "argument": "icon=globe.asia.australia&icon-color=#6699FF&LAN=0&SSID=0&IPv6=0&MASK=0&DOMESTIC_IPv4=spcn&DOMESTIC_IPv6=ddnspod&LANDING_IPv4=ipapi&LANDING_IPv6=ipsb&PRIVACY=0&FLAG=1&ENTRANCE_DELAY=0&TIMEOUT=5&EVENT_DELAY=3&RETRIES=1&RETRY_DELAY=1&ASN=0&ORG=0&DOMESTIC_IPv4_KEY=若接口需要就填这里"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "网络信息面板",
+      "script": "网络信息面板"
+    }
+  ]
+}

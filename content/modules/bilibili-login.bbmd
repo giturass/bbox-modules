@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bilibili签到",
+  "description": "B站自动签到",
+  "mitm": {
+    "hosts": [
+      "app.bilibili.com",
+      "m.bilibili.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "B站获取Cookie(APP)",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Task/BiliBili.js",
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/resource\\/domain\\?",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "B站每日任务",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Task/BiliBili.js",
+        "cron": "30 7 * * *"
+      }
+    ]
+  }
+}

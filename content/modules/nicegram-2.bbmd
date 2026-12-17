@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Nicegram",
+  "description": "Nicegram Premium",
+  "mitm": {
+    "hosts": [
+      "restore-access.indream.app"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Nicegram",
+        "script_path": "https://github.com/ddgksf/Scripts/raw/dev/NicegramProCrack.js",
+        "pattern": "^https?:\\/\\/restore-access\\.indream\\.app\\/restoreAccess\\?id=\\w+$",
+        "phase": "request"
+      }
+    ]
+  }
+}

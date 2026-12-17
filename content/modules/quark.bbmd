@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "夸克",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "open-cms-api.uc.cn",
+      "open-cms-api.quark.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "夸克",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/quark.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/open-cms-api\\.(uc|quark)\\.cn\\/open-cms",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

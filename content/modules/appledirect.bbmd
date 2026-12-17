@@ -1,0 +1,42 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Hey苹果直连！",
+  "description": "v8：支持 iPadOS 17.4（只给 iPad 用）。主要功能：App Store、Apple Music、图书和云上贵州 iCloud 直连提速，拦掉苹果搜索广告。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-appledirect-reject",
+        "rules": [
+          {
+            "domain": [
+              "fides-pol.apple.com",
+              "api-adservices.apple.com",
+              "qwapi.apple.com",
+              "prd-usw2-requestattribution-iad.apple.com",
+              "iadcontent.apple.com",
+              "iadmoo.apple.com",
+              "iadworkbench.apple.com",
+              "banners.itunes.apple.com",
+              "apple.comscoreresearch.com"
+            ],
+            "domain_suffix": [
+              "qwapi.com",
+              "iadsdk.apple.com",
+              "iad.apple.com",
+              "iad-apple.com",
+              "advp.apple.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-appledirect-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

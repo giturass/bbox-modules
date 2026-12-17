@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Get Cookies",
+  "description": "RCCookies",
+  "mitm": {
+    "hosts": [
+      "passport.iqiyi.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "爱奇艺获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/iQIYI-DailyBonus/iQIYI.js",
+        "pattern": "^https:\\/\\/passport\\.iqiyi\\.com\\/apis\\/user\\/info\\.action",
+        "phase": "request"
+      }
+    ]
+  }
+}

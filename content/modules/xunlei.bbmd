@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "迅雷",
+  "description": "迅雷解锁会员",
+  "mitm": {
+    "hosts": [
+      "xluser-ssl.xunlei.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "迅雷",
+        "script_path": "https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/xunlei.js",
+        "pattern": "https://xluser-ssl.xunlei.com/xluser.core.login/v3/getuserinfo",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

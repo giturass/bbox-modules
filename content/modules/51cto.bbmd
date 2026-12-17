@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "51CTO学堂",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-51cto-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "gg.51cto.com",
+              "gg2.51cto.com",
+              "gg3.51cto.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-51cto-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

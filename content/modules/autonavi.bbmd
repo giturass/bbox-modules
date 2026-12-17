@@ -1,0 +1,81 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "高德地图",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-autonavi-reject",
+        "rules": [
+          {
+            "domain": [
+              "aboard.apilocate.amap.com",
+              "apiinit.amap.com",
+              "icloud-amap.com",
+              "logs.amap.com",
+              "optimus-ads.amap.com",
+              "optimus-ads.amap.com.w.alikunlun.com",
+              "u51.me"
+            ],
+            "domain_suffix": [
+              "adiu.amap.com",
+              "dualstack-logs.amap.com",
+              "logs.amap.com",
+              "optimus-ads.amap.com",
+              "page.amap.com",
+              "shouji.sougou.com",
+              "u51.me"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-autonavi-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "m*.amap.com",
+      "optimus-ads.amap.com",
+      "amap-aos-info-nogw.amap.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/amap-aos-info-nogw\\.amap\\.com\\/ws\\/aos\\/alimama\\/splash_screen_rt",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/dsp\\/app\\/startup\\/init\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/optimus-ads\\.amap\\.com\\/uploadimg\\/[a-zA-Z0-9]+.gif",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

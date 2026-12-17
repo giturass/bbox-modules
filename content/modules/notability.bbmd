@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Notability",
+  "description": "Subscription Trial",
+  "mitm": {
+    "hosts": [
+      "notability.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "notabilityvip",
+        "script_path": "https://raw.githubusercontent.com/PoetryU/Scientist/master/Scripts/notabilityvip.js",
+        "pattern": "^https:\\/\\/notability\\.com\\/subscriptions",
+        "phase": "response"
+      }
+    ]
+  }
+}

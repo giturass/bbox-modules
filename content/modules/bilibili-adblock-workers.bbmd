@@ -1,0 +1,170 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "📺 BiliBili: 🛡️ ADBlock (Rewrite)",
+  "description": "哔哩哔哩：去广告\\n自定义去除APP内界面元素",
+  "mitm": {
+    "hosts": [
+      "manga.bilibili.com",
+      "api.live.bilibili.com",
+      "api.vc.bilibili.com",
+      "app.bilibili.com",
+      "app.biliapi.net",
+      "api.bilibili.com",
+      "api.biliapi.net",
+      "grpc.biliapi.net",
+      "grpc.bilibili.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.app\\.interface\\.v1\\.Search\\/DefaultWords$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(x\\/v2\\/(?:splash\\/(?:brand\\/list|event\\/list2|list|show)|feed\\/index(?:\\/story)?|search\\/square)(?:\\?.*)?)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.bili(bili\\.com|api\\.net)\\/(x\\/web-interface\\/wbi\\/index\\/top\\/feed\\/rcmd(?:\\?.*)?)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.bili(bili\\.com|api\\.net)\\/(pgc\\/page\\/(?:bangumi|cinema\\/tab)(?:\\?.*)?)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.live\\.bilibili\\.com\\/(xlive\\/app-room\\/v1\\/index\\/getInfoByRoom(?:\\?.*)?)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$1"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.(?:view|viewunite)\\.v1\\.View\\/(?:View|TFInfo|RelatesFeed))$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.dynamic\\.v2\\.Dynamic\\/Dyn(?:All|Video))$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.playurl\\.v1\\.PlayURL\\/PlayView)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.polymer\\.app\\.search\\.v1\\.Search\\/SearchAll)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/(?:DmView|DmSegMobile))$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.interface\\.v1\\.Teenagers\\/ModeStatus)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.main\\.community\\.reply\\.v1\\.Reply\\/MainList)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$",
+        "action": "header",
+        "replacement": "https://app.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.(?:view|viewunite)\\.v1\\.View\\/(?:View|TFInfo|RelatesFeed))$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.dynamic\\.v2\\.Dynamic\\/Dyn(?:All|Video))$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.playurl\\.v1\\.PlayURL\\/PlayView)$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.polymer\\.app\\.search\\.v1\\.Search\\/SearchAll)$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/(?:DmView|DmSegMobile))$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.app\\.interface\\.v1\\.Teenagers\\/ModeStatus)$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.main\\.community\\.reply\\.v1\\.Reply\\/MainList)$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      },
+      {
+        "pattern": "^https?:\\/\\/grpc\\.bili(bili\\.com|api\\.net)\\/(bilibili\\.pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$",
+        "action": "header",
+        "replacement": "https://grpc.nanocat.cloud/$2"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/search_svr\\/v\\d\\/Search\\/recommend_words",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/topic_svr\\/v1\\/topic_svr",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/dynamic_svr\\/v1\\/dynamic_svr\\/mix_uplist",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/Flash",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/ListFlash",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/e-commerce-interface\\/v1\\/ecommerce-user\\/get_shopping_info\\?",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.bilibili\\.com\\/pgc\\/activity\\/deliver\\/material\\/receive\\?",
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\\\"code\\\":0,\\\"data\\\":{\\\"closeType\\\":\\\"close_win\\\",\\\"container\\\":[],\\\"showTime\\\":\\\"\\\"},\\\"message\\\":\\\"success\\\"}"
+      }
+    ]
+  }
+}

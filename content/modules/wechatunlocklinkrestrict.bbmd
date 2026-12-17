@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "微信解除链接限制",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "weixin110.qq.com",
+      "security.wechat.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "UnblockURLinWeChat-解除微信链接限制",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js",
+        "timeout_ms": 60000,
+        "pattern": "^https\\:\\/\\/(weixin110\\.qq|security.wechat)\\.com\\/cgi-bin\\/mmspamsupport-bin\\/newredirectconfirmcgi\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

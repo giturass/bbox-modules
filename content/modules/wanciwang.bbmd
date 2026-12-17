@@ -1,0 +1,58 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "万词王",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "wanciwangdata.oss-cn-beijing.aliyuncs.com",
+      "recite.perfectlingo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/wanciwangdata\\.oss-cn-beijing\\.aliyuncs\\.com\\/startup\\/resource\\/content.+",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/recite\\.perfectlingo\\.com\\/api\\/recite\\/app-act\\/act-list.+",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/recite\\.perfectlingo\\.com\\/api\\/recite\\/content-recommend\\/v\\d\\/get-by-uid.+",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/recite\\.perfectlingo\\.com\\/api\\/recite\\/floating-window\\/v\\d\\/get-show.+",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

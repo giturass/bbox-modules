@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小桔科技",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "ct.xiaojukeji.com",
+      "res.xiaojukeji.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/ct\\.xiaojukeji\\.com\\/agent\\/v3\\/feeds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/get(Ruled|Preload|PasMultiNotices)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/mget",
+        "action": "reject"
+      }
+    ]
+  }
+}

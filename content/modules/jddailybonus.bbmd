@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "京东多合一签到脚本",
+  "description": "最后更新时间 2021-08-18 02:08:15",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com",
+      "me-api.jd.com",
+      "ms.jr.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "京东_获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/source/script/468f015d9da1a01bf12975782203e978.js",
+        "pattern": "^https:\\/\\/(api\\.m|me-api|ms\\.jr)\\.jd\\.com\\/(client\\.action\\?functionId=signBean|user_new\\/info\\/GetJDUserInfoUnion\\?|gw\\/generic\\/hy\\/h5\\/m\\/appSign\\?)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "京东_多合一签到",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/source/script/468f015d9da1a01bf12975782203e978.js",
+        "timeout_ms": 60000,
+        "cron": "5 0 * * *"
+      }
+    ]
+  }
+}

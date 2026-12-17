@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ASurge: Test Emby",
+  "description": "Test Emby",
+  "mitm": {
+    "hosts": [
+      "mb3admin.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "unlock_emby_premium",
+        "script_path": "https://surge.x2ox.com/Script/__emby.js",
+        "script_update_interval": 86400,
+        "pattern": "^https://mb3admin.com/.*",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "高德地图去广告",
+  "description": "amap AD block | 卸载重装生效",
+  "mitm": {
+    "hosts": [
+      "*amap.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/asa\\/ads_attribution",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/scene\\/recommend",
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/uploadimg\\/\\w+\\.gif",
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-img.gif"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "amap",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/amap.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/main-page",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "amap",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/amap.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "amap",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/amap.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/msgbox\\/pull",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "amap",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/amap.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/dsp\\/profile\\/index\\/nodefaas",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "amap",
+        "script_path": "https://github.com/ddgksf2013/Scripts/raw/master/amap.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/search\\/new_hotword",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      }
+    ]
+  }
+}

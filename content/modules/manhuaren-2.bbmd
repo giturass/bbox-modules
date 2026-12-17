@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "漫画人",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mangaapi.manhuaren.com",
+      "*mangaapi.manhuaren.*"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/public\\/getStartPageAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*mangaapi\\.manhuaren\\.\\w{2,4}\\/v\\d\\/public\\/(getStartUpMessage|getStartPageAds|getShelfActivity)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*mangaapi\\.manhuaren\\.\\w{2,4}\\/v\\d\\/ad",
+        "action": "reject"
+      }
+    ]
+  }
+}

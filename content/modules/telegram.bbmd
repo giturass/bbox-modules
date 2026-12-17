@@ -1,0 +1,12 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Telegram访问增强",
+  "description": "Telegram全流量优化：MTProto IP段+ASN+域名+进程匹配+连接加速，确保电报稳定快速",
+  "mitm": {
+    "hosts": [
+      "web.telegram.org",
+      "*.web.telegram.org"
+    ]
+  }
+}

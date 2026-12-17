@@ -1,0 +1,17 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "流媒体智能选点_优化版",
+  "description": "根据流媒体需求自动测试区域节点延迟，切换到最优区域，每天早8点执行",
+  "scripts": {
+    "cron": [
+      {
+        "name": "streaming-auto-select",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/30165879e38bdf6e5a1cb2213bdfd37ba6d8004c/streaming-auto-select.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "cron": "0 8 * * *"
+      }
+    ]
+  }
+}

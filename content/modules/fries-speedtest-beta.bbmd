@@ -1,0 +1,17 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: SpeedTest β",
+  "description": "(BETA) 1.1.1.1 by Cloudflare APP with WARP Client Config Management",
+  "mitm": {
+    "hosts": [
+      "*.speedtest.net"
+    ]
+  },
+  "panels": [
+    {
+      "name": "☁ WARP Panel",
+      "title": "☁ 𝙒𝘼𝙍𝙋 𝙄𝙣𝙛𝙤"
+    }
+  ]
+}

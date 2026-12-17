@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "有米",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-youmi-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "wumii.cn",
+              "wumii.com",
+              "app.wumii.com",
+              "youmi.net",
+              "au.youmi.net",
+              "notifiter.youmi.net",
+              "r.youmi.net",
+              "s.youmi.net",
+              "t.youmi.net",
+              "aos.wall.youmi.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-youmi-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "True Surge PRO",
+  "description": "Crack & Enhance",
+  "mitm": {
+    "hosts": [
+      "carrotweather.herokuapp.com",
+      "api-production.endel.io",
+      "mobile.flightradar24.com",
+      "security.wechat.com",
+      "weixin110.qq.com",
+      "api.revenuecat.com",
+      "api.rc-backup.com",
+      "rc.visionarytech.ltd",
+      "xremit.xcurrency.com",
+      "notability.com",
+      "api.getdailyart.com",
+      "www.google.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(www.)?(g|google)\\.cn",
+        "action": "302",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "^https://(api.revenuecat.com|api.rc-backup.com)/.+/(receipts$|subscribers/[^/]+$)",
+        "action": "header",
+        "replacement": "https://rc-backup.lovebabyforever.workers.dev"
+      },
+      {
+        "pattern": "^https://(api.revenuecat.com|api.rc-backup.com)/.+/(receipts$|subscribers/[^/]+$)",
+        "action": "header",
+        "replacement": "https://reven.lovebabyforever.workers.dev"
+      },
+      {
+        "pattern": "^https://rc.visionarytech.ltd/.+/(receipts$|subscribers/[^/]+$)",
+        "action": "header",
+        "replacement": "https://rc.lovebabyforever.workers.dev"
+      },
+      {
+        "pattern": "^https://carrotweather.herokuapp.com/parse/functions/findSubscriptionsForUserId$",
+        "action": "header",
+        "replacement": "https://carrot.lovebabyforever.workers.dev"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Flighttradar",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/flightradar24.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?://mobile.flightradar24.com/mobile/(user-session|\\w{9})",
+        "phase": "request"
+      },
+      {
+        "name": "Endel",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/Endel.js",
+        "pattern": "^https?://api-production.endel.io/v\\d/call",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Notability",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/Notability.js",
+        "pattern": "^https?://notability.com/(global|subscriptions)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "DailyArt",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/DailyArt.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https?://api.getdailyart.com/api/(subscription/verified|auth/login|check-logged)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "xCurrency",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/jijianhuilv.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https?://(xremit.xcurrency|explorer.tratao).com/api/client/xtool/vip",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "CamScanner",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/CamScanner.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https://.*.(intsig.net|camscanner.com)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      },
+      {
+        "name": "解除微信链接限制",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/UnblockURLinWeChat.js",
+        "pattern": "^https://(weixin110.qq|security.wechat).com/cgi-bin/mmspamsupport-bin/newredirectconfirmcgi?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "B站字幕繁转中",
+        "script_path": "https://github.com/bunizao/Mirrored/raw/main/Chores/js/bilibili_cc.js",
+        "script_update_interval": 0,
+        "pattern": "^https?://i..hdslb.com/bfs/subtitle/.+.json$",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      }
+    ]
+  }
+}

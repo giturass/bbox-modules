@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿里网盘签到",
+  "description": "阿里网盘签到",
+  "scripts": {
+    "cron": [
+      {
+        "name": "阿里网盘签到",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/aDriveCheckIn/aDriveCheckIn.js",
+        "cron": "15 1,9 * * *"
+      }
+    ]
+  }
+}

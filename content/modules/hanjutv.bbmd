@@ -1,0 +1,52 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "韩剧TV",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-hanjutv-reject",
+        "rules": [
+          {
+            "domain": [
+              "mi.gdt.qq.com",
+              "adsmind.ugdtimg.com",
+              "pgdt.ugdtimg.com",
+              "v2mi.gdt.qq.com",
+              "da.bridgeturbo.com",
+              "adx-os.bridgeturbo.com",
+              "adx-bj.anythinktech.com",
+              "mobads.baidu.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-hanjutv-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "gfp.veta.naver.com",
+      "api.hanju.koudaibaobao.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/gfp\\.veta\\.naver\\.com\\/adcall\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.hanju\\.koudaibaobao\\.com\\/api\\/carp\\/kp\\?",
+        "action": "reject"
+      }
+    ]
+  }
+}

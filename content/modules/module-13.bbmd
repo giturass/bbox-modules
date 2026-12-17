@@ -1,0 +1,89 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯视频净化",
+  "description": "去除开屏广告、视频播放前广告、底部的多余 tap 栏、我的页面美化、我的界面顶部广告",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-module-13-reject",
+        "rules": [
+          {
+            "domain": [
+              "iacc.stgw.qq.com",
+              "tacc.video.qq.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-module-13-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "i.video.qq.com",
+      "iacc.qq.com",
+      "config.ab.qq.com",
+      "rdelivery.qq.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "TxvideoAD-0",
+        "script_path": "https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://i\\.video\\.qq\\.com/(?:\\?.*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "TxvideoAD-1",
+        "script_path": "https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://i\\.video\\.qq\\.com/(?:\\?.*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "TxvideoAD-2",
+        "script_path": "https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://iacc\\.qq\\.com/(?:\\?.*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "TxvideoAD-3",
+        "script_path": "https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://config\\.ab\\.qq\\.com/tab/GetTabRemoteConfig(?:\\?.*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "TxvideoAD-4",
+        "script_path": "https://raw.githubusercontent.com/RoaycL/Surge/main/JS/Txvideoad.surge.js",
+        "timeout_ms": 10000,
+        "pattern": "^https://rdelivery\\.qq\\.com/v1/sdkconfig/get(?:\\?.*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "MIX",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "dispatcher.camera360.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/dispatcher\\.camera360\\.com\\/api\\/v\\d\\/list$",
+        "action": "reject"
+      }
+    ]
+  }
+}

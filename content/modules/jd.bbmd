@@ -1,0 +1,63 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "京东去广告",
+  "description": "移除京东开屏广告，精简我的页面产品推广。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-jd-reject",
+        "rules": [
+          {
+            "domain": [
+              "dns.jd.com"
+            ],
+            "ip_cidr": [
+              "101.124.19.122/32",
+              "2402:db40:5100:1011::5/128"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-jd-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/\\w{32}\\.jddebug\\.com\\/diagnose\\?",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06])",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "移除京东广告",
+        "script_path": "https://kelee.one/Resource/Script/JD/JD_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

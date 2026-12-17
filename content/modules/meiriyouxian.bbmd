@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "每日优鲜",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "j-image.missfresh.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/j-image\\.missfresh\\.cn\\/img_(.+)\\.gif$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/j-image\\.missfresh\\.cn\\/img_(.+)\\.(jpg|jpeg|gif|png)\\?iopcmd=convert&dst=webp&q=85$",
+        "action": "reject"
+      }
+    ]
+  }
+}

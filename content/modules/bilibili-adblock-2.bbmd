@@ -1,0 +1,246 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "📺 BiliBili: 🛡️ ADBlock",
+  "description": "哔哩哔哩：去广告\\n自定义去除APP内界面元素",
+  "mitm": {
+    "hosts": [
+      "biliverse.github.io",
+      "manga.bilibili.com",
+      "api.live.bilibili.com",
+      "api.vc.bilibili.com",
+      "app.bilibili.com",
+      "app.biliapi.net",
+      "app.biliapi.com",
+      "api.bilibili.com",
+      "api.biliapi.net",
+      "grpc.biliapi.net",
+      "cm.bilibili.com",
+      "adtrack.qianwen.com",
+      "tkio-redirect.solar-engine.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/(?:biliverse\\.github\\.io|app\\.bilibili\\.com)\\/api\\/ADBlock(?:\\?.*)?$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "name": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "name": "X-PreferencePanes-Version",
+            "value": "0.7.5"
+          }
+        ],
+        "data_type": "file",
+        "data": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/BiliBili.ADBlock.boxjs.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/(grpc\\.biliapi\\.net|app\\.biliapi\\.net|app\\.bilibili\\.com|app\\.biliapi\\.com)\\/bilibili\\.app\\.interface\\.v1\\.Search\\/DefaultWords$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/grpc"
+          },
+          {
+            "name": "grpc-status",
+            "value": "0"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAAAA="
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/search_svr\\/v\\d\\/Search\\/recommend_words",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/topic_svr\\/v1\\/topic_svr",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/dynamic_svr\\/v1\\/dynamic_svr\\/mix_uplist",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/Flash",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/ListFlash",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/e-commerce-interface\\/v1\\/ecommerce-user\\/get_shopping_info\\?",
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.bilibili\\.com\\/pgc\\/activity\\/deliver\\/material\\/receive\\?",
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":0,\"data\":{\"closeType\":\"close_win\",\"container\":[],\"showTime\":\"\"},\"message\":\"success\"}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "📺 BiliBili.ADBlock.feed.index.request.json",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/x\\/v2\\/feed\\/index\\?",
+        "phase": "request"
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.privacy.request",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(cm\\.bilibili\\.com\\/cm\\/api\\/(conversion\\/mobile\\/v2|fees\\/wise)|adtrack\\.qianwen\\.com\\/v3\\/ad\\/(show\\/)?bilibili|tkio-redirect\\.solar-engine\\.com\\/receive\\/turl\\/)",
+        "phase": "request"
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.dm.request.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/request.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 65536
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.response.json",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/app\\.bili(bili\\.com|api\\.net)\\/x\\/v2\\/(splash\\/(brand\\/list|event\\/list2|list|show)|feed\\/index(\\/(relate\\/)?story)?|search\\/square)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.response.json",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/api\\.bili(bili\\.com|api\\.net)\\/x\\/(web-interface\\/wbi\\/index\\/top\\/feed\\/rcmd|vip\\/ads\\/materials)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.pgc.page.response.json",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/api\\.bili(bili\\.com|api\\.net)\\/pgc\\/page\\/(bangumi|cinema\\/tab\\?)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.xlive.response.json",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/(app-room\\/v1\\/index\\/getInfoByRoom|app-interface\\/v2\\/(index\\/feed|room\\/recList))",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.view.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.app\\.(view\\.v1\\.View\\/(View|TFInfo|RelatesFeed|PlayerRelates|ViewProgress)|viewunite\\.v1\\.View\\/(View|RelatesFeed|AIRelateAsync|ViewProgress|PlayPause|ViewEndPage)|playerunite\\.v1\\.Player\\/PlayViewUnite)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 262144
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.dynamic.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.app\\.dynamic\\.v2\\.Dynamic\\/Dyn(All|Video)(Personal)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.playurl.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.app\\.playurl\\.v1\\.PlayURL\\/PlayView$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.search.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.polymer\\.app\\.search\\.v1\\.Search\\/SearchAll$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.dm.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/(DmView|DmSegMobile)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.interface.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.app\\.interface\\.v1\\.Teenagers\\/ModeStatus",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.reply.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.main\\.community\\.reply\\.v1\\.Reply\\/(MainList|DetailList|ReplyInfo)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.reply.v2.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.main\\.community\\.reply\\.v2\\.Reply\\/SubjectDescription$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "📺 BiliBili.ADBlock.pgc.response.grpc",
+        "script_path": "https://github.com/Biliverse/ADBlock/releases/download/v0.7.5/response.bundle.js",
+        "argument": "Splash=\"true\"&Feed.AD=\"true\"&Feed.Activity=\"false\"&Feed.Vertical=\"false\"&Feed.BlockUpLiveList=\"\"&Feed.Story=\"true\"&Feed.StoryCommercial=\"true\"&Search.AD=\"true\"&Search.Tracking=\"false\"&Search.HotSearch=\"true\"&PGC.AD=\"true\"&Xlive.AD=\"true\"&Xlive.RemoveTrackingCallbacks=\"false\"&Xlive.RemovePreloadTracking=\"false\"&Dynamic.HotTopics=\"true\"&Dynamic.MostVisited=\"false\"&Dynamic.MostVisitedLiveOnly=\"false\"&Dynamic.AdCard=\"true\"&Dynamic.PersonalAdCard=\"false\"&View.AD=\"true\"&DM.Command=\"false\"&DM.Colorful=\"false\"&DM.Airborne=\"false\"&Reply.AD=\"true\"&Reply.CommercialLinks=\"false\"&Reply.SubjectDescriptionCommercial=\"false\"&Privacy.Tracking=\"true\"&Privacy.BlockBiliCommercial=\"false\"&Privacy.BlockThirdParty=\"false\"&Privacy.Strict=\"false\"&Storage=\"PersistentStore\"&LogLevel=\"WARN\"",
+        "pattern": "^https:\\/\\/(grpc|app)\\.bili(bili\\.com|api\\.net)\\/bilibili\\.pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

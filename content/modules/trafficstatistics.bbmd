@@ -1,0 +1,15 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "流量统计",
+  "description": "信息面板 by @fishingworld",
+  "scripts": {
+    "generic": [
+      {
+        "name": "TrafficStatistics",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/trafficstatistics.js",
+        "timeout_ms": 10000
+      }
+    ]
+  }
+}

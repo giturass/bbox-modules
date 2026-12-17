@@ -1,0 +1,63 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TutuPanels",
+  "description": "包括重载配置、策略组面板、网络详情、流媒体解锁状态🥳",
+  "scripts": {
+    "generic": [
+      {
+        "name": "reload",
+        "script_path": "https://raw.githubusercontent.com/Onlookers-Group/Texonin-LAB-Public/main/Surge/js/js_baby/zReload.js"
+      },
+      {
+        "name": "SurgePro_ReloadProfile",
+        "script_path": "https://raw.githubusercontent.com/fishingworld/something/main/PanelScripts/surgepro_reloadprofile.js",
+        "timeout_ms": 10000,
+        "argument": "icon=crown.fill&color=#f6c970"
+      },
+      {
+        "name": "NET_info",
+        "script_path": "https://raw.githubusercontent.com/fishingworld/something/main/PanelScripts/net_info.js",
+        "timeout_ms": 10000,
+        "argument": "icon=externaldrive.connected.to.line.below&color=#9a7ff7&group=𝐀𝐮𝐭𝐨𝐦𝐚𝐭𝐢𝐜"
+      },
+      {
+        "name": "groupPanel",
+        "script_path": "https://raw.githubusercontent.com/fishingworld/something/main/groupPanel.js",
+        "timeout_ms": 10000,
+        "argument": "icon=network&color=#86abee&group=𝐀𝐮𝐭𝐨𝐦𝐚𝐭𝐢𝐜"
+      },
+      {
+        "name": "stream-all",
+        "script_path": "https://raw.githubusercontent.com/LucaLin233/Luca_Conf/main/Surge/JS/stream-all.js",
+        "timeout_ms": 15000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "reload",
+      "title": "不开心就刷新一下我的我！",
+      "content": "宝～ 今天也要开开心心的喔！",
+      "style": "info",
+      "script": "reload"
+    },
+    {
+      "name": "NET_info",
+      "script": "NET_info",
+      "update_interval": 1
+    },
+    {
+      "name": "groupPanel",
+      "script": "groupPanel",
+      "update_interval": 5
+    },
+    {
+      "name": "stream-all",
+      "title": "流媒体解锁检测",
+      "content": "请刷新面板",
+      "script": "stream-all",
+      "update_interval": 3600
+    }
+  ]
+}

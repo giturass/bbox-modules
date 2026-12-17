@@ -1,0 +1,57 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "samsclub",
+  "description": "",
+  "mitm": {
+    "hosts": [
+      "api-sams.walmartmobile.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/sams-user\\/(window\\/getGoUpPlus|screen_promotion\\/get)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/channel\\/portal\\/AdgroupData",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/configuration\\/personCenterEntrance\\/query",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/trade\\/order\\/getOftenBuyGoods",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/goods-portal\\/spu\\/searchRecommendPool",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/configuration\\/appVersionUpdate\\/getAppVersionUpdateInfo",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-sams\\.walmartmobile\\.cn\\/api\\/v\\d\\/sams\\/configuration\\/portal\\/beUpdate",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

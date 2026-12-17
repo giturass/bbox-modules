@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "叮咚买菜",
+  "description": "叮咚买菜每日自动签到&养鱼",
+  "mitm": {
+    "hosts": [
+      "maicai.api.ddxq.mobi",
+      "farm.api.ddxq.mobi"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "叮咚农场",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/dingdong/index.js",
+        "pattern": "^https:\\/\\/maicai\\.api\\.ddxq\\.mobi\\/user\\/checkLogin",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "叮咚买菜_每日签到",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/dingdong/dingdong_checkin.js",
+        "timeout_ms": 30000,
+        "cron": "10 0 * * *"
+      },
+      {
+        "name": "叮咚农场养鱼",
+        "script_path": "https://raw.githubusercontent.com/iepngs/Script/master/dingdong/index.js",
+        "timeout_ms": 600000,
+        "cron": "1 8,12,17 * * *"
+      }
+    ]
+  }
+}

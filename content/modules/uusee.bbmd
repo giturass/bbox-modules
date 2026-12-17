@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "悠视网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-uusee-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "g.uusee.com",
+              "pop.uusee.com",
+              "traffic.uusee.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-uusee-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

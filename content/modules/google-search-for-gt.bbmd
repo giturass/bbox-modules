@@ -1,0 +1,45 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for gt: translate.google.com",
+  "description": "Prefix search query with \"gt \" to search translate.google.com",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=gt(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://translate.google.com/?text=$1"
+      },
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=gten(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://translate.google.com/?sl=auto&tl=en&text=$1"
+      },
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=gtja(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://translate.google.com/?sl=auto&tl=ja&text=$1"
+      },
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=gtko(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://translate.google.com/?sl=auto&tl=ko&text=$1"
+      },
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=gttw(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://translate.google.com/?sl=auto&tl=zh-TW&text=$1"
+      },
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=gtzh(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://translate.google.com/?sl=auto&tl=zh&text=$1"
+      }
+    ]
+  }
+}

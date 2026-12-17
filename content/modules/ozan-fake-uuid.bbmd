@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Ozan 偽造 UUID",
+  "description": "在原本不能登入 Ozan 的裝置安裝此模組。複製原本裝置的 OzanUUID 後，修改「[Ozan]設定新裝置UUID」的內容，並執行腳本即可使用。 v20221129",
+  "mitm": {
+    "hosts": [
+      "op-prod-tr.ozan.com",
+      "secure.ozanlimited.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "[Ozan]偽造新裝置UUID",
+        "script_path": "https://kinta.ma/surge/scripts/ozan_fake_uuid.js",
+        "pattern": "^https://(op-prod-tr\\.ozan|secure\\.ozanlimited).com/api/.+",
+        "phase": "request"
+      }
+    ]
+  }
+}

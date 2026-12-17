@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "丁香医生",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "dxy.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/dxy\\.com\\/app\\/i\\/ask\\/biz\\/feed\\/launch",
+        "action": "reject"
+      }
+    ]
+  }
+}

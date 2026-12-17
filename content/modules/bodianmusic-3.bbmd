@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "波点音乐",
+  "description": "波点音乐短视频屏蔽",
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/bodiancdn\\.kuwo\\.cn\\/.+\\.mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/bd-api\\.kuwo\\.cn\\/api\\/service\\/resource\\/view\\?uid",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/bd-api\\.kuwo\\.cn\\/api\\/service\\/music\\/recommendList\\?uid",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/bd-api\\.kuwo\\.cn\\/api\\/service\\/resource\\/musicResource\\/.+",
+        "action": "reject"
+      }
+    ]
+  }
+}

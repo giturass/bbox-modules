@@ -1,0 +1,64 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "航旅纵横 · 去广告",
+  "description": "0.2.1 测试版。拦截统计域名与开屏接口，精简首页及我的页面推广；响应脚本锁定上游固定提交（webview 引擎）。需重写、脚本、MITM 和已信任证书；先停用其他航旅过滤模块。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-umetrip-adblock-lite-reject",
+        "rules": [
+          {
+            "domain": [
+              "sensors.umetrip.com.cn",
+              "analytics.umetrip.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-umetrip-adblock-lite-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "umerp.umetrip.com",
+      "umerp.umetrip.com.cn",
+      "home.umetrip.com",
+      "bkclient.umetrip.com.cn",
+      "discardrp.umetrip.com",
+      "startup.umetrip.com",
+      "oss.umetrip.com",
+      "umehome.umetrip.com",
+      "sns.umetrip.com",
+      "appmsg.umetrip.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://(?:discardrp|startup)\\.umetrip\\.com/gateway/api/umetrip/native(?:[/?]|$)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?://oss\\.umetrip\\.com/fs/advert/polite(?:[/?]|$)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "CF IP 优选工具",
+  "description": "Cloudflare 官方 IP 段优选：以 DIRECT 直连测速，扫描期间仅 speed.cloudflare.com 走固定地址并直连，结束后恢复；结果在网页工作台查看与调整。",
+  "mitm": {
+    "hosts": [
+      "cfoptimizer.invalid"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "cfopt-page",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/cfopt-page.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "100",
+        "pattern": "^https?://cfoptimizer\\.invalid/(?:\\?.*)?$",
+        "phase": "request"
+      },
+      {
+        "name": "cfopt-local",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/CFOptimizer.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 90000,
+        "argument": "100",
+        "pattern": "^https?://cfoptimizer\\.invalid/api/",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 4096
+      }
+    ],
+    "generic": [
+      {
+        "name": "cfopt-panel",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/CFOptimizer.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "100"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "CF IP 优选工具",
+      "title": "CF IP 优选工具",
+      "content": "Cloudflare 官方 IP 段 · 逐 IP 实测",
+      "style": "info",
+      "script": "cfopt-panel",
+      "update_interval": 5
+    }
+  ]
+}

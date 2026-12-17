@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "网络接口信息",
+  "description": "查询网络接口的网速和流量 https://t.me/zhetengsha",
+  "scripts": {
+    "generic": [
+      {
+        "name": "网络接口信息面板",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/interface-info/interface-info.js",
+        "timeout_ms": 120000,
+        "argument": "icon=wifi.router&icon-color=#6699FF&STYLE=ncompact"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "网络接口信息面板",
+      "script": "网络接口信息面板",
+      "update_interval": 1
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "历史价格",
+  "description": "京东淘宝比价",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com",
+      "trade-acs.m.taobao.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "京东比价",
+        "script_path": "https://raw.githubusercontent.com/githubdulong/Script/master/jd_price.js",
+        "pattern": "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=(wareBusiness|serverConfig|basicConfig)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "淘宝比价",
+        "script_path": "https://raw.githubusercontent.com/githubdulong/Script/master/tb_price.js",
+        "pattern": "^http:\\/\\/.+\\/amdc\\/mobileDispatch",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "淘宝比价",
+        "script_path": "https://raw.githubusercontent.com/githubdulong/Script/master/tb_price.js",
+        "pattern": "^https?:\\/\\/trade-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.detail\\.getdetail",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

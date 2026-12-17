@@ -1,0 +1,356 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: 🌐 DNS enhanced β",
+  "description": "(BETA)1.域名按所属DNS进行分流解析 2.路由器地址使用系统DNS进行解析 3.特殊地址使用规范DNS进行解析",
+  "dns": {
+    "rules": [
+      {
+        "domain": "ip6-localhost",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-localhost. 60 IN AAAA ::1"
+        ]
+      },
+      {
+        "domain": "ip6-loopback",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-loopback. 60 IN AAAA ::1"
+        ]
+      },
+      {
+        "domain": "ip6-localnet",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-localnet. 60 IN AAAA fe00::0"
+        ]
+      },
+      {
+        "domain": "ip6-mcastprefix",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-mcastprefix. 60 IN AAAA ff00::0"
+        ]
+      },
+      {
+        "domain": "ip6-allnodes",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-allnodes. 60 IN AAAA ff02::1"
+        ]
+      },
+      {
+        "domain": "ip6-allrouters",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-allrouters. 60 IN AAAA ff02::2"
+        ]
+      },
+      {
+        "domain": "ip6-allhosts",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ip6-allhosts. 60 IN AAAA ff02::3"
+        ]
+      },
+      {
+        "domain": "dns.google",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "dns.google. 60 IN A 8.8.8.8",
+          "dns.google. 60 IN A 8.8.4.4"
+        ]
+      },
+      {
+        "domain": "dns.google",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "dns.google. 60 IN AAAA 2001:4860:4860::8888",
+          "dns.google. 60 IN AAAA 2001:4860:4860::8844"
+        ]
+      },
+      {
+        "domain": "dns64.dns.google",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "dns64.dns.google. 60 IN AAAA 2001:4860:4860::6464",
+          "dns64.dns.google. 60 IN AAAA 2001:4860:4860::64"
+        ]
+      },
+      {
+        "domain": "cloudflare-dns.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "cloudflare-dns.com. 60 IN A 104.16.249.249",
+          "cloudflare-dns.com. 60 IN A 104.16.248.249"
+        ]
+      },
+      {
+        "domain": "cloudflare-dns.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "cloudflare-dns.com. 60 IN AAAA 2606:4700::6810:f8f9",
+          "cloudflare-dns.com. 60 IN AAAA 2606:4700::6810:f9f9"
+        ]
+      },
+      {
+        "domain": "1dot1dot1dot1.cloudflare-dns.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "1dot1dot1dot1.cloudflare-dns.com. 60 IN A 1.1.1.1",
+          "1dot1dot1dot1.cloudflare-dns.com. 60 IN A 1.0.0.1"
+        ]
+      },
+      {
+        "domain": "1dot1dot1dot1.cloudflare-dns.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "1dot1dot1dot1.cloudflare-dns.com. 60 IN AAAA 2606:4700:4700::1001",
+          "1dot1dot1dot1.cloudflare-dns.com. 60 IN AAAA 2606:4700:4700::1111"
+        ]
+      },
+      {
+        "domain": "one.one.one.one",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "one.one.one.one. 60 IN A 1.1.1.1",
+          "one.one.one.one. 60 IN A 1.0.0.1"
+        ]
+      },
+      {
+        "domain": "one.one.one.one",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "one.one.one.one. 60 IN AAAA 2606:4700:4700::1001",
+          "one.one.one.one. 60 IN AAAA 2606:4700:4700::1111"
+        ]
+      },
+      {
+        "domain": "dns.alidns.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "dns.alidns.com. 60 IN A 223.5.5.5",
+          "dns.alidns.com. 60 IN A 223.6.6.6"
+        ]
+      },
+      {
+        "domain": "dns.alidns.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "dns.alidns.com. 60 IN AAAA 2400:3200:baba::1",
+          "dns.alidns.com. 60 IN AAAA 2400:3200::1"
+        ]
+      },
+      {
+        "domain": "doh.pub",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "doh.pub. 60 IN A 1.12.12.12",
+          "doh.pub. 60 IN A 120.53.53.53"
+        ]
+      },
+      {
+        "domain": "dot.pub",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "dot.pub. 60 IN A 1.12.12.12",
+          "dot.pub. 60 IN A 120.53.53.53"
+        ]
+      },
+      {
+        "domain": "doh.360.cn",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "doh.360.cn. 60 IN A 23.6.48.18",
+          "doh.360.cn. 60 IN A 112.65.69.15"
+        ]
+      },
+      {
+        "domain": "dot.360.cn",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "dot.360.cn. 60 IN A 101.198.198.198",
+          "dot.360.cn. 60 IN A 101.198.199.200",
+          "dot.360.cn. 60 IN A 101.198.192.33",
+          "dot.360.cn. 60 IN A 112.65.69.15"
+        ]
+      },
+      {
+        "domain": "dns.twnic.tw",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "dns.twnic.tw. 60 IN A 101.101.101.101"
+        ]
+      },
+      {
+        "domain": "dns.twnic.tw",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "dns.twnic.tw. 60 IN AAAA 2001:de4::101",
+          "dns.twnic.tw. 60 IN AAAA 2001:de4::102"
+        ]
+      },
+      {
+        "domain": "ordns.he.net",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ordns.he.net. 60 IN A 74.82.42.42"
+        ]
+      },
+      {
+        "domain": "ordns.he.net",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "ordns.he.net. 60 IN AAAA 2001:470:20::2"
+        ]
+      },
+      {
+        "domain": "talk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "talk.google.com. 60 IN A 108.177.125.188"
+        ]
+      },
+      {
+        "domain": "mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "mtalk.google.com. 60 IN A 108.177.125.188",
+          "mtalk.google.com. 60 IN A 142.250.31.188"
+        ]
+      },
+      {
+        "domain": "mtalk.google.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "mtalk.google.com. 60 IN AAAA 2404:6800:4008:c07::bc"
+        ]
+      },
+      {
+        "domain": "alt1-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt1-mtalk.google.com. 60 IN A 3.3.3.3",
+          "alt1-mtalk.google.com. 60 IN A 64.233.171.188"
+        ]
+      },
+      {
+        "domain": "alt1-mtalk.google.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "alt1-mtalk.google.com. 60 IN AAAA 2607:f8b0:4023:c0b::bc"
+        ]
+      },
+      {
+        "domain": "alt2-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt2-mtalk.google.com. 60 IN A 3.3.3.3",
+          "alt2-mtalk.google.com. 60 IN A 142.250.115.188"
+        ]
+      },
+      {
+        "domain": "alt3-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt3-mtalk.google.com. 60 IN A 74.125.200.188",
+          "alt3-mtalk.google.com. 60 IN A 173.194.77.188"
+        ]
+      },
+      {
+        "domain": "alt4-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt4-mtalk.google.com. 60 IN A 74.125.200.188",
+          "alt4-mtalk.google.com. 60 IN A 173.194.219.188"
+        ]
+      },
+      {
+        "domain": "alt5-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt5-mtalk.google.com. 60 IN A 3.3.3.3",
+          "alt5-mtalk.google.com. 60 IN A 142.250.112.188"
+        ]
+      },
+      {
+        "domain": "alt5-mtalk.google.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "alt5-mtalk.google.com. 60 IN AAAA 2607:f8b0:4023:1::bc"
+        ]
+      },
+      {
+        "domain": "alt6-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt6-mtalk.google.com. 60 IN A 3.3.3.3",
+          "alt6-mtalk.google.com. 60 IN A 172.217.197.188"
+        ]
+      },
+      {
+        "domain": "alt7-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt7-mtalk.google.com. 60 IN A 74.125.200.188",
+          "alt7-mtalk.google.com. 60 IN A 108.177.12.188"
+        ]
+      },
+      {
+        "domain": "alt7-mtalk.google.com",
+        "query_type": "AAAA",
+        "action": "predefined",
+        "answer": [
+          "alt7-mtalk.google.com. 60 IN AAAA 2607:f8b0:4002:c03::bc"
+        ]
+      },
+      {
+        "domain": "alt8-mtalk.google.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "alt8-mtalk.google.com. 60 IN A 3.3.3.3"
+        ]
+      }
+    ]
+  }
+}

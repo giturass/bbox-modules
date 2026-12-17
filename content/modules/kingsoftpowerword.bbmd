@@ -1,0 +1,72 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "金山词霸",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-kingsoftpowerword-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad-stat.ksosoft.com",
+              "img.auction-ads.wpscdn.cn",
+              "counter.kingsoft.com",
+              "counter.ksosoft.com",
+              "minfo.wps.cn",
+              "mobad.ijinshan.com",
+              "ups.ksmobile.net",
+              "ws.ksmobile.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-kingsoftpowerword-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "dict-mobile.iciba.com",
+      "mobile-pic.cache.iciba.com",
+      "service.iciba.com",
+      "*.kingsoft-office-service.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/dict-mobile\\.iciba\\.com\\/interface\\/index\\.php\\?.+(c=ad|collectFeedsAdShowCount|KSFeedsAdCardViewController)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mobile-pic\\.cache\\.iciba\\.com\\/feeds_ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.kingsoft-office-service\\.com",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/service\\.iciba\\.com\\/popo\\/open\\/screens\\/v\\d\\?adjson",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w+?\\.kingsoft-office-service\\.com\\/ad",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

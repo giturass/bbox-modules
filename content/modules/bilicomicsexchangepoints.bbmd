@@ -1,0 +1,18 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🐻 哔哩哔哩漫画 [积分抢购]",
+  "description": "定时抢购积分商城物品，模块参数可调整抢购设置，该模块需使用\"哔哩哔哩漫画签到模块\"获取Cookie。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "哔哩漫画[积分抢购]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bilibili-DailyBonus/ExchangePoints.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "argument": "\"ProductName=【超特惠】限量-0点秒杀&ProductNum=0&ExchangeNum=100",
+        "cron": "0-59 0 0 * * 0-1"
+      }
+    ]
+  }
+}

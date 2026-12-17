@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "天星金融",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "t1.market.xiaomi.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/t1\\.market\\.xiaomi\\.com\\/thumbnail\\/webp\\/w1170q100\\/",
+        "action": "reject"
+      }
+    ]
+  }
+}

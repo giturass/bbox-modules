@@ -1,0 +1,62 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "易车",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-yiche-reject",
+        "rules": [
+          {
+            "domain": [
+              "adx.yiche.com",
+              "log.ycapp.yiche.com"
+            ],
+            "domain_suffix": [
+              "bglog.bitauto.com",
+              "g.bitauto.com",
+              "gimg.bitauto.com",
+              "gstat.bitauto.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-yiche-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.ycapp.yiche.com",
+      "cheyouapi.ycapp.yiche.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.ycapp\\.yiche\\.com\\/appnews\\/getadlist",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ycapp\\.yiche\\.com\\/yicheapp\\/getadlist",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/cheyouapi\\.ycapp\\.yiche\\.com\\/appforum\\/getusermessagecount",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

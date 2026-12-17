@@ -1,0 +1,81 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Hey腾讯视频！",
+  "description": "v1.31：支持腾讯视频 9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。主要功能：去除开屏、片头和暂停广告及首页信息流广告，精简详情页和个人中心（去掉「更多功能」），按版本自动改底栏：9.04.66 及以前开着模块冷启动两次，底栏只有首页、会员、我的三个图标；之后的版本把「好物」换成「好片」。自定义：模块参数 tabbar。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-tencentvideoadblock-reject",
+        "rules": [
+          {
+            "domain": [
+              "iacc.stgw.qq.com",
+              "tacc.video.qq.com",
+              "v6-accvideo.wns.qq.com",
+              "accvideo.wns.qq.com",
+              "disp-qryapi.3g.qq.com"
+            ],
+            "ip_cidr": [
+              "119.29.29.98/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-tencentvideoadblock-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "i.video.qq.com",
+      "iacc.qq.com",
+      "config.ab.qq.com",
+      "rdelivery.qq.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "TxVideo-tRPC-Req",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "tabbar=自动",
+        "pattern": "^https?:\\/\\/i\\.video\\.qq\\.com\\/(?:\\?.*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 524288
+      },
+      {
+        "name": "TxVideo-Binary-Resp",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "tabbar=自动",
+        "pattern": "^https?:\\/\\/(?:i\\.video\\.qq\\.com\\/|iacc\\.qq\\.com\\/|config\\.ab\\.qq\\.com\\/tab\\/GetTabRemoteConfig)(?:\\?.*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 2097152
+      },
+      {
+        "name": "TxVideo-RDelivery-Resp",
+        "script_path": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "tabbar=自动",
+        "pattern": "^https:\\/\\/rdelivery\\.qq\\.com\\/v1\\/sdkconfig\\/get(?:\\?.*)?$",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 262144
+      }
+    ]
+  }
+}

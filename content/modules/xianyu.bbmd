@@ -1,0 +1,168 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "闲鱼",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-xianyu-reject",
+        "rules": [
+          {
+            "domain_keyword": [
+              "iyes.youku.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-xianyu-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "acs.m.goofish.com",
+      "g-acs.m.goofish.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.playboy\\.recommend\\/1\\.0",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlemtopsearch\\.item\\.search\\.activate\\/2\\.0",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlemtopsearch\\.search\\.discover\\/1\\.0",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.item\\.resell\\.recommendorhotcate\\/1\\.0",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlehome\\.idle\\.coin\\.nextfresh\\/1\\.0",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.item\\.buy\\.feeds",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlecommerce\\.splash\\.ads",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "商品信息流广告",
+        "script_path": "https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js",
+        "pattern": "^https:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlehome\\.home\\.nextfresh\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "定位地区页面的信息流广告",
+        "script_path": "https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js",
+        "pattern": "^https:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.local\\.home\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "个人主页",
+        "script_path": "https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js",
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.idle\\.user\\.page\\.my\\.adapter\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "首页顶部频道菜单",
+        "script_path": "https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js",
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlehome\\.home\\.circle\\.list\\/1\\.0",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "商品详情页周边推荐",
+        "script_path": "https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js",
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.local\\.nearby\\.itemdetail\\.enter\\/1\\.0",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "搜索结果信息流广告",
+        "script_path": "https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js",
+        "pattern": "^https:\\/\\/g-acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlemtopsearch\\.search\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "同城页横幅广告",
+        "script_path": "https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js",
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.local\\.flow\\.plat\\.section",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

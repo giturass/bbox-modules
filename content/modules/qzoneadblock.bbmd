@@ -1,0 +1,47 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "QQ空间广告屏蔽",
+  "description": "屏蔽QQ空间广告 广告位仍存在",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-qzoneadblock-reject",
+        "rules": [
+          {
+            "domain": [
+              "d3g.qq.com",
+              "bsrv.qq.com",
+              "sq.bls.mdt.qq.com",
+              "adsmind.gdtimg.com",
+              "xj-landing.gdtimg.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-qzoneadblock-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/(rpt|v|c)\\.gdt\\.qq\\.com\\/(creative_view|gdt_stats|gdt_clickwap)\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/pgdt\\.gtimg\\.cn\\/gdt\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/pgdt\\.gtimg\\.cn\\/.+\\/snscosdownload\\/SH\\/reserved\\/.+",
+        "action": "reject"
+      }
+    ]
+  }
+}

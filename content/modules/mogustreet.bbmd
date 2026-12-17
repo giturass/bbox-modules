@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "蘑菇街",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-mogustreet-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "traffic.mogujie.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-mogustreet-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷安",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.coolapk.com",
+      "www.coolapk.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "酷安",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.coolapk\\.com\\/v6\\/feed\\/(detail|replyList)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "酷安",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.coolapk\\.com\\/v6\\/main\\/(dataList|indexV8|init)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "酷安",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.coolapk\\.com\\/v6\\/page\\/dataList\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "酷安URL重定向",
+        "script_path": "https://raw.githubusercontent.com/VenenoSix24/Ivy-Script/refs/heads/main/Loon/script/Coolapk_Redirect.js",
+        "timeout_ms": 10000,
+        "pattern": "^https:\\/\\/www\\.coolapk\\.com\\/link.*",
+        "phase": "request"
+      }
+    ]
+  }
+}

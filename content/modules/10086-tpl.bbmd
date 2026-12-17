@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "青海移动@${env}",
+  "description": "青海移动@author=gsonhub @version=${version}",
+  "scripts": {
+    "http": [
+      {
+        "name": "10086-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/10086.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/10086\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "10086-for-cron",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/10086.js?v=${version}",
+        "timeout_ms": 10000,
+        "cron": "*/5 * * * *"
+      }
+    ]
+  }
+}

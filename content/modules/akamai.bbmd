@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Akamai",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-akamai-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "appnext-a.akamaihd.net",
+              "lbstatic-a.akamaihd.net",
+              "toots-a.akamaihd.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-akamai-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍿️ DualSubs: 🎵 Spotify Transcripts",
+  "description": "Spotify播客转译文本双语模块",
+  "mitm": {
+    "hosts": [
+      "spclient.wg.spotify.com",
+      "episode-transcripts.spotifycdn.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "DualSubs.Spotify.Transcript-read-along.Translate.response.proto",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Spotify/main/js/DualSubs.Transcripts.Translate.response.js",
+        "pattern": "^https?:\\/\\/spclient\\.wg\\.spotify\\.com\\/transcript-read-along\\/v2\\/episode\\/\\w+",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "DualSubs.Spotify.Episode-transcripts.Translate.response.proto",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Spotify/main/js/DualSubs.Transcripts.Translate.response.js",
+        "pattern": "^https?:\\/\\/episode-transcripts\\.spotifycdn\\.com\\/1\\.0\\/spotify:transcript:\\w+",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

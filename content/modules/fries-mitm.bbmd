@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: 🔓 MitM",
+  "description": "(MitM) 整点薯条",
+  "mitm": {
+    "hosts": [
+      "wap.10010.com",
+      "resuac.10010.com",
+      "*.netflix.com",
+      "*.nflxso.net",
+      "*.bamgrid.com",
+      "*.media.dssott.com",
+      "*.disney-plus.net",
+      "disney.my.sentry.io",
+      "disney.demdex.net",
+      "cdn.registerdisney.go.com"
+    ]
+  }
+}

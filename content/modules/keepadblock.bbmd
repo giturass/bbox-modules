@@ -1,0 +1,93 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Keep",
+  "description": "Keep去广告净化",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-keepadblock-reject",
+        "rules": [
+          {
+            "domain": [
+              "httpdns.calorietech.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-keepadblock-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.gotokeep.com",
+      "kad.gotokeep.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/op-engine-webapp\\/v1\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/anno\\/v1\\/upgrade\\/check$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api.gotokeep.com/cauchy/growth/init",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/training\\/box\\/config",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/op-engine-webapp\\/tool\\/v1\\/jump\\/popup$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/athena\\/v1\\/people\\/my\\/entry",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "K-My",
+        "script_path": "https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/my.js",
+        "pattern": "https:\\/\\/api\\.gotokeep\\.com\\/athena\\/v\\d\\/people\\/my",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "K-Basic",
+        "script_path": "https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/basic.js",
+        "pattern": "https:\\/\\/api\\.gotokeep\\.com\\/config\\/v3/basic",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "K-Ad",
+        "script_path": "https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/kad.js",
+        "pattern": "https:\\/\\/kad\\.gotokeep\\.com\\/op-engine-webapp\\/v1\\/ad",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "K-Course",
+        "script_path": "https://raw.githubusercontent.com/Maasea/surgeModule/master/Script/Keep/course.js",
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/athena\\/v7\\/people\\/course\\/(practiced|general)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bookmarks for IP",
+  "description": "Bookmarks for getting self IP.",
+  "mitm": {
+    "hosts": [
+      "ipinfo"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://ipinfo/",
+        "action": "302",
+        "replacement": "https://ipinfo.io/what-is-my-ip"
+      }
+    ]
+  }
+}

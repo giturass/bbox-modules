@@ -1,0 +1,66 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "同花顺",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-ifind-reject",
+        "rules": [
+          {
+            "domain": [
+              "adm.10jqka.com.cn",
+              "stat.10jqka.com.cn"
+            ],
+            "domain_suffix": [
+              "ad.thsi.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-ifind-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "adm.10jqka.com.cn",
+      "iphone.ac.qq.com",
+      "stat.10jqka.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/iphone\\.ac\\.qq\\.com\\/.*\\/Support\\/(getSystemConf|bootScreen)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/adm\\.10jqka\\.com\\.cn\\/interface\\/ad\\/recommend",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/stat\\.10jqka\\.com\\.cn\\/q\\?ld=mobile&id=ad",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

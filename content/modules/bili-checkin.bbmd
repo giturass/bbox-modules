@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "B站签到",
+  "description": "打开哔哩哔哩时自动弹出带二维码的通知，扫码即可保存登录态（仅存本机）；支持直播每日签到、每日任务状态，可选分享与投币，按设定时间自动执行并通知。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "B站自动签到",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/bili-checkin.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "argument": "auto|true|true|0|0 8 * * *|true|true|-",
+        "cron": "0 8 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "B站立即签到",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/bili-checkin.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 120000,
+        "argument": "manual|true|true|0|0 8 * * *|true|true|-"
+      },
+      {
+        "name": "B站扫码登录",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/bili-checkin.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 30000,
+        "argument": "scan|true|true|0|0 8 * * *|true|true|-"
+      },
+      {
+        "name": "B站签到状态",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/bili-checkin.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 30000,
+        "argument": "status|true|true|0|0 8 * * *|true|true|-"
+      }
+    ]
+  }
+}

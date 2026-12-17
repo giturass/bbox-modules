@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "JD historical price",
+  "description": "https://github.com/yichahucha/surge",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "jd_price_lite",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/jd_price_lite.js",
+        "pattern": "^https?://api\\.m\\.jd\\.com/(client\\.action|api)\\?(?:[^#?&]+&)*functionId=(wareBusiness|serverConfig|basicConfig|lite_wareBusiness|pingou_item)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

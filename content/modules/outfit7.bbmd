@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Outfit7（会说话的汤姆猫）",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-outfit7-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "apps.outfit7.com",
+              "apps2.outfit7.com",
+              "cdn.outfit7.com",
+              "cdn-gcs.outfit7.com",
+              "events-api.outfit7.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-outfit7-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

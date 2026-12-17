@@ -1,0 +1,76 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "顺丰快递小程序",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mcs-mimp-web.sf-express.com",
+      "ucmp.sf-express.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/mcs-mimp-web\\.sf-express\\.com\\/mcs-mimp\\/integralPlanet\\/getCxAdvertiseList",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ucmp-static\\.sf-express\\.com\\/proxy\\/wxbase\\/wxTicket\\/wxLiveStreamInfo\\?pageNo",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ucmp\\.sf-express\\.com\\/proxy\\/operation-platform\\/info-flow-adver\\/query",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ucmp\\.sf-express\\.com\\/proxy\\/esgcempcore\\/memberManage\\/memberEquity\\/queryRecommendEquity",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ucmp\\.sf-express\\.com\\/proxy\\/esgcempcore\\/memberActLengthy\\/fullGiveActivityService\\/fullGiveInfo",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

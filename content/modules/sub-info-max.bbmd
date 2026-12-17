@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "机场流量信息Max",
+  "description": "显示机场剩余流量信息以及套餐到期日期",
+  "scripts": {
+    "generic": [
+      {
+        "name": "第一个机场的名字",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-info/Moore/Sub-info.js",
+        "script_update_interval": 0,
+        "timeout_ms": 10000,
+        "argument": "url=编码后的机场订阅&reset_day=重置日期&title=第一个机场的名字&icon=externaldrive.fill.badge.icloud&color=#FFB6C1"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "第一个机场的名字",
+      "script": "第一个机场的名字",
+      "update_interval": 3600
+    }
+  ]
+}

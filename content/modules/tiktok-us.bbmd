@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TikTok-US",
+  "description": "TikTok区域解锁(US)及去水印",
+  "mitm": {
+    "hosts": [
+      "*.tiktokv.com",
+      "*.byteoversea.com",
+      "*.tik-tokapi.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^(https?:\\/\\/(tnc|dm)[\\w-]+\\.\\w+\\.com\\/.+)(\\?)(.+)",
+        "action": "302",
+        "replacement": "$1$3"
+      },
+      {
+        "pattern": "(^https?:\\/\\/*\\.\\w{4}okv.com\\/.+&.+)(\\d{2}\\.3\\.\\d)(.+)",
+        "action": "302",
+        "replacement": "$118.0$3"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "TikTok去水印",
+        "script_path": "https://github.com/Siriusrry/Surge/raw/master/Module/TikTok/Dewatermark.js",
+        "timeout_ms": 10000,
+        "pattern": "https?:\\/\\/.*\\.tiktokv\\.com\\/aweme\\/v\\d\\/(feed|mix\\/aweme|aweme\\/post|(multi\\/)?aweme\\/detail|follow\\/feed|nearby\\/feed|search\\/item|general\\/search\\/single|hot\\/search\\/video\\/list|aweme\\/favorite)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

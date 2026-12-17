@@ -68,7 +68,7 @@ export function StatSheets({ kind, onClose }: { kind: StatSheetKind; onClose: ()
         <div className="flex-1 overflow-y-auto p-4">
           {kind === 'modules' && (
             <ul className="divide-y divide-line">
-              {modules.map((m) => (
+              {modules.slice(0, 60).map((m) => (
                 <li key={m.id}>
                   <button
                     type="button"

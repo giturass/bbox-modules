@@ -1,0 +1,3266 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Ad rewrite rules, By NobyDa",
+  "description": "This module integrate lhie1 and ConnersHua, and some self use rewrite rules",
+  "mitm": {
+    "hosts": [
+      "sf*ttcdn-tos.pstatp.com",
+      "oset-api.open-adx.com",
+      "www.icourse163.org",
+      "ulogs.umeng.com",
+      "ulogs.umengcloud.com",
+      "alogs.umeng.com",
+      "alogs.umeng.co",
+      "*.byteoversea.com",
+      "*.cnbetacdn.com",
+      "*.doubanio.com",
+      "101.201.62.22",
+      "113.105.222.132",
+      "113.96.109.*",
+      "118.178.214.118",
+      "121.14.89.216",
+      "121.9.212.178",
+      "14.21.76.30",
+      "183.232.237.194",
+      "183.232.246.225",
+      "183.60.159.227",
+      "59.37.96.220",
+      "789.kakamobi.cn",
+      "aarkissltrial.secure2.footprint.net",
+      "activity2.api.ofo.com",
+      "adm.10jqka.com.cn",
+      "adproxy.autohome.com.cn",
+      "afd.baidu.com",
+      "api.app.vhall.com",
+      "api.fengshows.com",
+      "api.k.sohu.com",
+      "api.laifeng.com",
+      "api.m.mi.com",
+      "api.mddcloud.com.cn",
+      "api-mifit.huami.com",
+      "api-mifit-cn.huami.com",
+      "app.10086.cn",
+      "app.m.zj.chinamobile.com",
+      "app2.autoimg.cn",
+      "appsdk.soku.com",
+      "atrace.chelaile.net.cn",
+      "capi.douyucdn.cn",
+      "cdn.kuaidi100.com",
+      "classbox2.kechenggezi.com",
+      "connect.facebook.net",
+      "creatives.ftimg.net",
+      "d.1qianbao.com",
+      "dapis.mting.info",
+      "dl.app.gtja.com",
+      "dongfeng.alicdn.com",
+      "dsp-impr2.youdao.com",
+      "erebor.douban.com",
+      "fm.fenqile.com",
+      "fuss10.elemecdn.com",
+      "g1.163.com",
+      "gorgon.youdao.com",
+      "hm.xiaomi.com",
+      "hui.sohu.com",
+      "i1.hoopchina.com.cn",
+      "img.zuoyebang.cc",
+      "img1.126.net",
+      "img1.doubanio.com",
+      "img3.doubanio.com",
+      "impservice.dictapp.youdao.com",
+      "impservice.youdao.com",
+      "kano.guahao.cn",
+      "lf.snssdk.com",
+      "lives.l.qq.com",
+      "m.aty.sohu.com",
+      "m5.amap.com",
+      "ma.ofo.com",
+      "mage.if.qidian.com",
+      "mapi.appvipshop.com",
+      "mbl.56.com",
+      "mimg.127.net",
+      "mmg.aty.sohu.com",
+      "mmgr.gtimg.com",
+      "nex.163.com",
+      "oimagea4.ydstatic.com",
+      "oimagec2.ydstatic.com",
+      "p.kuaidi100.com",
+      "p1.music.126.net",
+      "pic.k.sohu.com",
+      "pic1.chelaile.net.cn",
+      "ress.dxpmedia.com",
+      "rm.aarki.net",
+      "sso.ifanr.com",
+      "static.api.m.panda.tv",
+      "staticlive.douyucdn.cn",
+      "storage.wax.weibo.com",
+      "supportda.ofo.com",
+      "ups.youku.com",
+      "wapwenku.baidu.com",
+      "wenku.baidu.com",
+      "www.facebook.com",
+      "www.ft.com",
+      "www.oschina.net",
+      "*.applovin.com",
+      "*.iydsj.com",
+      "*.k.sohu.com",
+      "*.kakamobi.cn",
+      "*.kingsoft-office-service.com",
+      "*.meituan.net",
+      "*.musical.ly",
+      "*.ofo.com",
+      "*.pstatp.com",
+      "*.snssdk.com",
+      "*.uve.weibo.com",
+      "*.ydstatic.com",
+      "*.youtube.com",
+      "a.apicloud.com",
+      "a.qiumibao.com",
+      "a.wkanx.com",
+      "act.vip.iqiyi.com",
+      "api.21jingji.com",
+      "api.caijingmobile.com",
+      "api.chelaile.net.cn",
+      "api.daydaycook.com.cn",
+      "api.gotokeep.com",
+      "api.haohaozhu.cn",
+      "api.huomao.com",
+      "api.intsig.net",
+      "api.izuiyou.com",
+      "api.jr.mi.com",
+      "api.jxedt.com",
+      "api.kkmh.com",
+      "api.m.jd.com",
+      "api.mgzf.com",
+      "api.psy-1.com",
+      "api.rr.tv",
+      "api.smzdm.com",
+      "api.tv.sohu.com",
+      "api.wallstreetcn.com",
+      "api.xiachufang.com",
+      "api.zhihu.com",
+      "api.zhuishushenqi.com",
+      "api*.tiktokv.com",
+      "api5.futunn.com",
+      "api-mifit*.huami.com",
+      "api-release.wuta-cam.com",
+      "app.58.com",
+      "app.api.ke.com",
+      "app.bilibili.com",
+      "api.douban.com",
+      "app.mixcapp.com",
+      "app.variflight.com",
+      "app.wy.guahao.com",
+      "app.yinxiang.com",
+      "b.zhuishushenqi.com",
+      "c.m.163.com",
+      "cap.caocaokeji.cn",
+      "capi.mwee.cn",
+      "cdn.moji.com",
+      "channel.beitaichufang.com",
+      "clientaccess.10086.cn",
+      "client.mail.163.com",
+      "cms.daydaycook.com.cn",
+      "consumer.fcbox.com",
+      "creditcard.ecitic.com",
+      "daoyu.sdo.com",
+      "dxy.com",
+      "e.dangdang.com",
+      "easyreadfs.nosdn.127.net",
+      "gateway.shouqiev.com",
+      "gw-passenger.01zhuanche.com",
+      "huichuan.sm.cn",
+      "i.ys7.com",
+      "iapi.bishijie.com",
+      "iface.iqiyi.com",
+      "ih2.ireader.com",
+      "img01.10101111cdn.com",
+      "img*.doubanio.com",
+      "img.jiemian.com",
+      "interfac*.music.163.com",
+      "ios.lantouzi.com",
+      "ios.wps.cn",
+      "m*.amap.com",
+      "m.client.10010.com",
+      "m.creditcard.ecitic.com",
+      "m.ibuscloud.com",
+      "m.yap.yahoo.com",
+      "mapi.mafengwo.cn",
+      "media.qyer.com",
+      "mlife.jf365.boc.cn",
+      "mob.mddcloud.com.cn",
+      "mobile-api2011.elong.com",
+      "mp.weixin.qq.com",
+      "mrobot.pcauto.com.cn",
+      "mrobot.pconline.com.cn",
+      "ms.jr.jd.com",
+      "msspjh.emarbox.com",
+      "newsso.map.qq.com",
+      "nnapp.cloudbae.cn",
+      "open.qyer.com",
+      "pic*.chelaile.net",
+      "portal-xunyou.qingcdn.com",
+      "pss.txffp.com",
+      "r.inews.qq.com",
+      "render.alipay.com",
+      "resrelease.wuta-cam.com",
+      "richmanapi.jxedt.com",
+      "rtbapi.douyucdn.cn",
+      "service.4gtv.tv",
+      "smkmp.96225.com",
+      "slapi.oray.net",
+      "snailsleep.net",
+      "sp.kaola.com",
+      "ssl.kohsocialapp.qq.com",
+      "static.vuevideo.net",
+      "static1.keepcdn.com",
+      "status.boohee.com",
+      "support.you.163.com",
+      "thor.weidian.com",
+      "tiku.zhan.com",
+      "weibointl.api.weibo.cn",
+      "www.dandanzan.com",
+      "www.flyertea.com",
+      "www.zhihu.com",
+      "www.zybang.com",
+      "youtubei.googleapis.com",
+      "zhidao.baidu.com",
+      "app.stoneread.com",
+      "api.mh.163.com",
+      "api.bilibili.com",
+      "i.weiread.qq.com",
+      "github.com",
+      "gist.github.com",
+      "shimo.im",
+      "p.doras.api.vcinema.cn",
+      "ios.prod.ftl.netflix.com",
+      "p.du.163.com",
+      "vsco.co",
+      "api.vnision.com",
+      "pan.baidu.com",
+      "i.weread.qq.com",
+      "m.poizon.com",
+      "ss0.bdstatic.com",
+      "s.youtube.com",
+      "www.youtube.com",
+      "123.59.31.1",
+      "119.18.193.135",
+      "qidian.qpic.cn",
+      "a.applovin.com",
+      "api.weibo.cn",
+      "api-163.biliapi.net",
+      "mg.meituan.net",
+      "s3plus.meituan.net",
+      "pan-api.bitqiu.com",
+      "*pi.feng.com",
+      "4gimg.map.qq.com",
+      "restapi.iyunmai.com",
+      "www.bodivis.com.cn",
+      "api.feng.com",
+      "m.tuniu.com",
+      "img.meituan.net",
+      "sdkapp.uve.weibo.com",
+      "ptmpcap.caocaokeji.cn",
+      "creditcardapp.bankcomm.com",
+      "newapp.szsmk.com",
+      "client.qunar.com",
+      "mpcs.suning.com",
+      "api2.helper.qq.com",
+      "cdnfile1.msstatic.com",
+      "res.xiaojukeji.com",
+      "dimg04.c-ctrip.com",
+      "prom.mobile.gome.com.cn",
+      "y.gtimg.cn",
+      "du.hupucdn.com",
+      "yxyapi*.drcuiyutao.com",
+      "yxyapi2.drcuiyutao.com",
+      "api.vistopia.com.cn",
+      "capis-clb.didapinche.com",
+      "g.cdn.pengpengla.com",
+      "api.qbb6.com",
+      "mcupdate.gstarcad.com",
+      "mi.gdt.qq.com",
+      "nfmovies.com",
+      "app-api.smzdm.com",
+      "emdcadvertise.eastmoney.com",
+      "101.201.175.228",
+      "182.92.251.113"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/interface\\.music\\.163\\.com\\/eapi\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iadmusicmat\\.music.126.net\\/.*?jpg$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\.c\\.music\\.126.net\\/.*?jpg$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www.baidu.com\\/?action=static&ms=1&version=css_page_2@0.*?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/shimo\\.im\\/api\\/ads\\?(.+?)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.minisplat\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c1\\.minisplat\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cache\\.changjingyi\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cache\\.gclick\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.coolaiy\\.com\\/b\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.babyye\\.com\\/b\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.gwv7\\.com\\/b\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.likeji\\.net\\/b\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/211\\.98\\.70\\.226:8080\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/211\\.98\\.71\\.195:8080\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/211\\.98\\.71\\.196:8080\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/hls.cache.p4p\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/music\\/common\\/upload\\/t_splash_info",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/omts.tc.qq.com\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/tips\\/fcgi-bin\\/fcg_get_advert",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/variety.tc.qq.com\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/bla\\.gtimg\\.com\\/qqlive\\/\\d{6}.+?\\.png",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/imgcache\\.qq\\.com\\/qqlive\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/lives\\.l\\.qq\\.com\\/livemsg\\?sdtfrom=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mmgr\\.gtimg\\.com\\/gjsmall\\/qiantu\\/upload\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mtteve\\.beacon\\.qq\\.com\\/analytics",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/adsBlacklist",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/getBannerAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/getFullScreenPic",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/getNewsRemoteConfig",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/getSplash\\?apptype=ios&startarticleid=&__qnr=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/searchHotCatList",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/upLoadLoc",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/splashqqlive\\.gtimg\\.com\\/website\\/\\d{6}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/szextshort\\.weixin\\.qq\\.com\\/cgi-bin\\/mmoc-bin\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/y\\.gtimg\\.cn\\/music\\/common\\/upload\\/targeted_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.weibo\\.cn\\/2\\/statuses\\/extend\\?gsid=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/edit\\.sinaapp\\.com\\/ua\\?t=adv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/free\\.sinaimg\\.cn\\/u1\\.img\\.mobile\\.sina\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/simg\\.s\\.weibo\\.com\\/.+?_ios\\d{2}\\.gif",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/storage\\.wax\\.weibo\\.com\\/\\w+\\.(png|jpg|mp4)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/u1\\.img\\.mobile\\.sina\\.cn\\/public\\/files\\/image\\/\\d{3}x\\d{2,4}.+?(png|jpg|mp4)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(iyes|(api|hd)\\.mobile)\\.youku\\.com\\/(adv|common\\/v3\\/hudong\\/new)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.mp4\\?ccode=0902",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.mp4\\?sid=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ad\\.api\\.3g\\.youku\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.appsdk\\.soku\\.com\\/bg\\/r",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.appsdk\\.soku\\.com\\/tag\\/r",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.k\\.sohu\\.com\\/api\\/channel\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.mobile\\.youku\\.com\\/layout\\/search\\/hot\\/word",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.youku\\.com\\/video\\/libs\\/iwt\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pic\\.k\\.sohu\\.com\\/img8\\/wb\\/tj\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.l\\.youku\\.com\\/rec_at_click",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r1\\.ykimg\\.com\\/\\w{30,35}\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r1\\.ykimg\\.com\\/material\\/.+?\\/\\d{3,4}-\\d{4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r1\\.ykimg\\.com\\/material\\/.+?\\/\\d{6}\\/\\d{4}\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/vali\\.cp31\\.ott\\.cibntv\\.net\\/youku",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhuishushenqi\\.com\\/advert",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhuishushenqi\\.com\\/notification\\/shelfMessage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhuishushenqi\\.com\\/recommend",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhuishushenqi\\.com\\/splashes\\/ios",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mi\\.gdt\\.qq\\.com\\/gdt_mview\\.fcg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhuishushenqi\\.com\\/user\\/bookshelf-updated",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/itunes\\.apple\\.com\\/lookup\\?id=575826903",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iface2\\.iqiyi\\.com\\/fusion\\/3\\.0\\/fusion_switch",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/agn\\.aty\\.sohu\\.com\\/m?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.k\\.sohu\\.com\\/api\\/news\\/adsense",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/hui\\.sohu\\.com\\/predownload2\\/?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.aty\\.sohu\\.com\\/openload?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mbl\\.56\\.com\\/config\\/v1\\/common\\/config\\.union\\.ios\\.do?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mmg\\.aty\\.sohu\\.com\\/mqs?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mmg\\.aty\\.sohu\\.com\\/pvlog?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/photocdn\\.sohu\\.com\\/tvmobilemvms",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s\\.go\\.sohu\\.com\\/adgtr\\/\\?gbcode=(ps|sv|offnavi|newvector|ulog\\.imap|newloc)(\\.map)?\\.(baidu|n\\.shifen)\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/afd\\.baidu\\.com\\/afd\\/entry",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/als\\.baidu\\.com\\/clog\\/clog",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/baichuan\\.baidu\\.com\\/rs\\/adpmobile\\/launch",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/bj\\.bcebos\\.com\\/fc-feed\\/0\\/pic\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.tieba\\.baidu\\.com\\/\\w+\\/\\w+\\/(sync|newRnSync|newlog|mlog)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.tieba\\.baidu\\.com\\/c\\/p\\/img\\?src=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.tieba\\.baidu\\.com\\/c\\/s\\/logtogether\\?cmd=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fcvbjbcebos\\.baidu\\.com\\/.+?\\.mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gss0\\.bdstatic\\.com\\/.+?\\/static\\/wiseindex\\/img\\/bd_red_packet\\.png",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/issuecdn\\.baidupcs\\.com\\/issue\\/netdisk\\/guanggao\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sm\\.domobcdn\\.com\\/ugc\\/\\w\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/tb1\\.bdstatic\\.com\\/tb\\/cms\\/ngmis\\/adsense\\/*\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/tb2\\.bdstatic\\.com\\/tb\\/mobile\\/spb\\/widget\\/jump",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/update\\.pan\\.baidu\\.com\\/statistics",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wapwenku\\.baidu\\.com\\/view\\/fengchao\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wapwenku\\.baidu\\.com\\/view\\/fengchaoTwojump\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wenku\\.baidu\\.com\\/shifen\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ad\\.api\\.moji\\.com\\/ad\\/log\\/stat",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ast\\.api\\.moji\\.com\\/assist\\/ad\\/moji\\/stat",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.moji\\.com\\/adlink\\/avatarcard",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.moji\\.com\\/adlink\\/common",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.moji\\.com\\/adlink\\/splash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.moji\\.com\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn2\\.moji002\\.com\\/webpush\\/ad2\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fds\\.api\\.moji\\.com\\/card\\/recommend",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/show\\.api\\.moji\\.com\\/json\\/showcase\\/getAll",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/stat\\.moji\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/storage\\.360buyimg\\.com\\/kepler-app",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ugc\\.moji001\\.com\\/sns\\/json\\/profile\\/get_unread",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.m\\.mi\\.com\\/v1\\/app\\/start",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.jr\\.mi\\.com\\/v1\\/adv\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/image1\\.chinatelecom-ec\\.com\\/images\\/.+?\\/\\d{13}\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.client\\.10010\\.com\\/mobileService\\/(activity|customer)\\/(accountListData|get_client_adv|get_startadv)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.client\\.10010\\.com\\/uniAdmsInterface\\/(getHomePageAd|getWelcomeAd)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m1\\.ad\\.10010\\.com\\/noticeMag\\/images\\/imageUpload\\/2\\d{3}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/res\\.mall\\.10010\\.cn\\/mall\\/common\\/js\\/fa\\.js?referer=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.newad\\.ifeng\\.com\\/ClientAdversApi1508\\?adids=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c1\\.ifengimg\\.com\\/.+?_w1080_h1410\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/exp\\.3g\\.ifeng\\.com\\/coverAdversApi\\?gv=\\.",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ifengad\\.3g\\.ifeng\\.com\\/ad\\/pv\\.php\\?stat=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iis1\\.deliver\\.ifeng\\.com\\/getmcode\\?adid=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/eapi\\/[ad|event]\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.127\\.net\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/eapi\\/(ad|log)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/eapi\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.m\\.163\\.com\\/nc\\/gl\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/client\\.mail\\.163\\.com\\/apptrack\\/confinfo\\/searchMultiAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/g1\\.163\\.com\\/madfeedback",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img1\\.126\\.net\\/.+?dpi=\\w{7,8}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img1\\.126\\.net\\/channel14\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mimg\\.127\\.net\\/external\\/smartpop-manger\\.min\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/nex\\.163\\.com\\/q",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/oimage([a-z])([0-9])\\.ydstatic\\.com\\/.+?&product=adpublish",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p[^4](c)?\\.music\\.126\\.net\\/\\w+==\\/10995\\d{13}\\.jpg$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dsp-impr2\\.youdao\\.com\\/adload.s\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/interface\\.music\\.163\\.com\\/eapi\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/client?functionId=lauch\\/lauchConfig&appName=paidaojia",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/bdsp-x\\.jd\\.com\\/adx\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.360buyimg\\.com\\/mobilecms\\/s640x1136_jfs\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ms\\.jr\\.jd\\.com\\/gw\\/generic\\/base\\/na\\/m\\/adInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(\\d{1,3}\\.){1,3}\\d{1,3}\\/view\\/dale-online\\/dale_ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.douban\\.com\\/v2\\/app_ads\\/common_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\d\\.doubanio\\.com\\/view\\/dale-online\\/dale_ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi\\.douyucdn\\.cn\\/lapi\\/sign\\/app(api)?\\/getinfo\\?client_sys=ios",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi\\.douyucdn\\.cn\\/api\\/ios_app\\/check_update",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi\\.douyucdn\\.cn\\/api\\/v1\\/getStartSend?client_sys=ios",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/douyucdn\\.cn\\/.+?\\/appapi\\/getinfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/rtbapi.douyucdn.cn\\/japi\\/sign\\/app\\/getinfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/staticlive\\.douyucdn\\.cn\\/.+?\\/getStartSend",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/staticlive\\.douyucdn\\.cn\\/upload\\/signs\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/elemecdn\\.com\\/.+?\\/sitemap",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fuss10\\.elemecdn\\.com\\/.+?\\/w\\/640\\/h\\/\\d{3,4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fuss10\\.elemecdn\\.com\\/.+?\\/w\\/750\\/h\\/\\d{3,4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fuss10\\.elemecdn\\.com\\/.+?\\.mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.elecfans\\.com\\/static\\/js\\/ad\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www1\\.elecfans\\.com\\/www\\/delivery\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\d\\.pstatp\\.com\\/origin",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pb\\d\\.pstatp\\.com\\/origin",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adse.+?\\.com\\/[a-z]{4}\\/loading\\?appid=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adse\\.ximalaya\\.com\\/ting\\/feed\\?appid=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adse\\.ximalaya\\.com\\/ting\\/loading\\?appid=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adse\\.ximalaya\\.com\\/ting\\?appid=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group21\\/M03\\/E7\\/3F\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group21\\/M0A\\/95\\/3B\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group22\\/M00\\/92\\/FF\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group22\\/M05\\/66\\/67\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group22\\/M07\\/76\\/54\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group23\\/M01\\/63\\/F1\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group23\\/M04\\/E5\\/F6\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group23\\/M07\\/81\\/F6\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group23\\/M0A\\/75\\/AA\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group24\\/M03\\/E6\\/09\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group24\\/M07\\/C4\\/3D\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fdfs\\.xmcdn\\.com\\/group25\\/M05\\/92\\/D1\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/book\\.img\\.ireader\\.com\\/group6\\/M00",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ycapp\\.yiche\\.com\\/appnews\\/getadlist",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ycapp\\.yiche\\.com\\/yicheapp\\/getadlist",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ycapp\\.yiche\\.com\\/yicheapp\\/getappads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cheyouapi\\.ycapp\\.yiche\\.com\\/appforum\\/getusermessagecount",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.googlevideo\\.com\\/ptracking\\?pltype=adhost",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.youtube\\.com\\/api\\/stats\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.youtube\\.com\\/get_midroll",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.youtube\\.com\\/pagead\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.youtube\\.com\\/ptracking\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.youtube\\.com\\/_get_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/premiumyva\\.appspot\\.com\\/vmclickstoadvertisersite",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s\\.youtube\\.com\\/api\\/stats\\/watchtime?adformat",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s0\\.2mdn\\.net\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/stats\\.tubemogul\\.com\\/stats\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com/.+?ad_break",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.tsytv\\.com\\.cn\\/api\\/app\\/ios\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/res\\.kfc\\.com\\.cn\\/advertisement\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.yun\\.01zhuanche\\.com\\/statics\\/app\\/advertisement\\/.+?-750-1334",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img01\\.10101111cdn\\.com\\/adpos\\/share\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/bank\\.wo\\.cn\\/v9\\/getstartpage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.ihytv\\.com\\/material\\/adv\\/img\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/midas\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\d\\.meituan\\.net\\/(mmc|wmbanner)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mmgr\\.gtimg\\.com\\/gjsmall\\/qqpim\\/public\\/ios\\/splash\\/.+?\\/\\d{4}_\\d{4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.jiemian\\.com\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adproxy\\.autohome\\.com\\.cn\\/AdvertiseService\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app2\\.autoimg\\.cn\\/appdfs\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mage\\.if\\.qidian\\.com\\/Atom\\.axd\\/Api\\/Client\\/GetConfIOS",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\d{2}\\.ddimg\\.cn\\/upload_img\\/.+?\\/670x900",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\d{2}\\.ddimg\\.cn\\/upload_img\\/.+?\\/750x1064",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.dangdang\\.com\\/index\\.php\\?action=init&user_client=iphone",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dl\\.app\\.gtja\\.com\\/dzswem\\/kvController\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dl\\.app\\.gtja\\.com\\/operation\\/config\\/startupConfig\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.laifeng\\.com\\/v1\\/start\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.pstatp\\.com\\/img\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.(snssdk|amemv)\\.com\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/aweme\\.snssdk\\.com\\/aweme\\/v1\\/aweme\\/stats\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/aweme\\.snssdk\\.com\\/aweme\\/v1\\/device\\/update\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/aweme\\.snssdk\\.com\\/aweme\\/v1\\/screen\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/aweme\\.snssdk\\.com\\/service\\/1\\/app_logout\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/aweme\\.snssdk\\.com\\/service\\/2\\/app_log",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/frontier\\.snssdk\\.com\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sf\\w-ttcdn-tos\\.pstatp\\.com\\/obj\\/web\\.business\\.image",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.xiachufang\\.com\\/v2\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/connect\\.facebook\\.net\\/en_US\\/fbadnw\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/qzonestyle\\.gtimg\\.cn\\/qzone\\/biz\\/gdt\\/mob\\/sdk\\/ios\\/v2\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.kuaidi100\\.com\\/images\\/open\\/appads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\.kuaidi100\\.com\\/mobile\\/mainapi\\.do",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.m\\.mi\\.com\\/.+?\\/app\\/start",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/discovery\\/mi\\/discovery\\/homepage_ad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/discovery\\/mi\\/discovery\\/sleep_ad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/discovery\\/mi\\/discovery\\/sport_ad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/discovery\\/mi\\/discovery\\/sport_summary_ad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/discovery\\/mi\\/discovery\\/sport_training_ad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/discovery\\/mi\\/discovery\\/step_detail_ad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/discovery\\/mi\\/discovery\\/training_video_ad\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/portal\\.php\\?a=get_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/portal\\.php\\?c=duiba",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/portal\\.php\\?a=get_coopen_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/weicoapi\\.weico\\.cc\\/img\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/weico4ad\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/g\\.cdn\\.pengpengla\\.com\\/starfantuan\\/boot-screen-info\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/discuz\\.gtimg\\.cn\\/cloud\\/scripts\\/discuz_tips\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sapi\\.guopan\\.cn\\/get_buildin_ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/789\\.kakamobi\\.cn\\/.+?adver",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/smart\\.789\\.image\\.mucang\\.cn\\/advert",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/bbs\\.airav\\.cc\\/data\\/.+?\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/image\\.airav\\.cc\\/AirADPic\\/.+?\\.gif",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.airav\\.cc\\/images\\/Mobile_popout_cn\\.gif",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cmsapi\\.wifi8\\.com\\/v1\\/emptyAd\\/info",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cmsapi\\.wifi8\\.com\\/v2\\/adNew\\/config",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cmsfile\\.wifi8\\.com\\/uploads\\/png\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sso\\.ifanr\\.com\\/jiong\\/IOS\\/appso\\/splash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/oimage\\w\\d\\.ydstatic\\.com\\/image\\?.+?=adpublish",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/118\\.178\\.214\\.118\\/yyting\\/advertclient\\/ClientAdvertList\\.action",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dapis\\.mting\\.info\\/yyting\\/advertclient\\/ClientAdvertList\\.action",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/192\\.133.+?\\.mp4$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/static\\.api\\.m\\.panda\\.tv\\/index\\.php\\?method=clientconf\\.firstscreen&__version=(play_cnmb|(\\d+\\.){0,3}\\d+)&__plat=ios&__channel=appstore",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.app\\.vhall\\.com\\/v5\\/000\\/webinar\\/launch",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.53site\\.com\\/Werewolf\\/AD\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/werewolf\\.53site\\.com\\/Werewolf\\/.+?\\/getAdvertise\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/werewolf\\.53site\\.com\\/Werewolf\\/.+?\\/getShareVideodb\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/a\\.applovin\\.com\\/.+?\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.wy\\.guahao\\.com\\/json\\/white\\/dayquestion\\/getpopad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/kano\\.guahao\\.cn\\/.+?\\?resize=\\d{3}-\\d{4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.chelaile\\.net\\.cn\\/adpub\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.chelaile\\.net\\.cn\\/goocity\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/atrace\\.chelaile\\.net\\.cn\\/adpub\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/atrace\\.chelaile\\.net\\.cn\\/exhibit\\?&adv_image",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pic1\\.chelaile\\.net\\.cn\\/adv\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/images\\.91160\\.com\\/primary\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/d\\.1qianbao\\.com\\/youqian\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.huomao\\.com\\/channels\\/loginAd",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.kkmh\\.com\\/v\\d\\/(ad|advertisement)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/i1\\.hoopchina\\.com\\.cn\\/blogfile\\/.+?_\\d{3}x\\d{4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/letv-gug\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pcvideoyd\\.titan\\.mgtv\\.com\\/pb\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/classbox2\\.kechenggezi\\.com\\/api\\/v1\\/sponge\\/pull\\?request_time=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/e\\.dangdang\\.com\\/media\\/api.+?\\?action=getDeviceStartPage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.smzdm\\.com\\/v1\\/util\\/loading",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.smzdm\\.com\\/v2\\/util\\/banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.veryzhun\\.com\\/ad\\/admob",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.fengshows\\.com\\/api\\/launchAD",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.rr\\.tv\\/banner\\/.+?\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ctrl\\.zmzapi\\.net\\/app\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ctrl\\.zmzapi\\.net\\/app\\/init",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.laosiji\\.com\\/user\\/startpage\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adm\\.10jqka\\.com\\.cn\\/interface\\/getads\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/smkmp\\.96225\\.com\\/smkcenter\\/ad\\/.+?\\/adBanner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.ibuscloud.com\\/v2\\/app\\/getStartPage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.mddcloud\\.com\\.cn\\/api\\/ad\\/getClassAd\\.action",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.mddcloud\\.com\\.cn\\/api\\/advert\\/getHomepage\\.action",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/daoyu\\.sdo\\.com\\/api\\/userCommon\\/getAppStartAd",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/static1\\.keepcdn\\.com\\/.+?\\d{3}x\\d{4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/aarkissltrial\\.secure2\\.footprint\\.net\\/v1\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/rm\\.aarki\\.net\\/v1\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/182\\.92\\.244\\.70\\/d\\/json\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/videos\\/KnifeHit_4\\/gear3\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/images\\.kartor\\.cn\\/.+?\\.html",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.creditcard\\.ecitic\\.com\\/citiccard\\/mbk\\/appspace-client\\/cr\\/sys\\/popAdv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app3\\.qdaily\\.com\\/app3\\/boot_advertisements\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fm\\.fenqile\\.com\\/routev2\\/other\\/getfloatAd\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fm\\.fenqile\\.com\\/routev2\\/other\\/startImg\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/vips-mobile\\/router\\.do\\?api_key=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/consumer\\.fcbox\\.com\\/v1\\/ad\\/OpeningAdInfo\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.feng\\.com[\\s\\S]*?Claunch_screen",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/fengplus\\.feng\\.com\\/index\\.php\\?r=api\\/slide\\/.+?Ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/img\\/ad\\.union\\.api\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/v1\\/iflyad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ggic\\.cmvideo\\.cn\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ggic2\\.cmvideo\\.cn\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ggv\\.cmvideo\\.cn\\/v1\\/iflyad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/agent-count\\.pconline\\.com\\.cn\\/counter\\/adAnalyse\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ivy\\.pchouse\\.com\\.cn\\/adpuba\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.oschina\\.net\\/action\\/apiv2\\/get_launcher",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/activity2\\.api\\.ofo\\.com\\/ofo\\/Api\\/v2\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ma\\.ofo\\.com\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/supportda\\.ofo\\.com\\/adaction\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/service\\.4gtv\\.tv\\/4gtv\\/Data\\/ADLog",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/service\\.4gtv\\.tv\\/4gtv\\/Data\\/GetAD",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gw\\.aihuishou\\.com\\/app-portal\\/home\\/getadvertisement",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.58\\.com\\/api\\/log\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.duokan\\.com/pictures?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.duokan\\.com/promotion_day",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\d?\\.tiktokv\\.com\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\d?\\.musical\\.ly\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v1\\/public\\/getStartPageAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/b-api\\.ins\\.miaopai\\.com\\/1\\/ad/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api5\\.futunn\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/images\\.client\\.vip\\.xunlei\\.com\\/.+?\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/tqt\\.weibo\\.cn\\/.+?advert\\.index",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/tqt\\.weibo\\.cn\\/overall\\/redirect\\.php\\?r=tqt_sdkad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/tqt\\.weibo\\.cn\\/overall\\/redirect\\.php\\?r=tqtad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.tiku\\.zhan\\.com\\/banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi\\.mwee\\.cn/app-api/V12/app/getstartad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/aes\\.acfun\\.cn\\/s\\?adzones",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.catch\\.gift\\/api\\/v3\\/pagead\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/imeclient\\.openspeech\\.cn\\/adservice\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.yap\\.yahoo\\.com\\/v\\d{2}\\/getAds\\.do",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.myhug\\.cn\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/api\\/app\\/member\\/ver2\\/user\\/login\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/a\\.qiumibao\\.com\\/activities\\/config\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/allOne\\.php\\?ad_name",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/open\\.qyer\\.com\\/qyer\\/startpage\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/open\\.qyer.com\\/qyer\\/config\\/get",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/media\\.qyer\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.qiuduoduo\\.cn\\/guideimage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/i\\.ys7\\.com\\/api\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gaoqingdianshi\\.com\\/api\\/v2\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/i\\d\\.hoopchina\\.com\\.cn/blogfile\\\\/\\/d+\\\\/\\/d+\\/BbsImg\\.(?<=(big.(png|jpg)))$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/games\\.mobileapi\\.hupu\\.com\\/.+?\\/(search|interfaceAdMonitor|status|hupuBbsPm)/(hotkey|init|hupuBbsPm)\\.",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/games\\.mobileapi\\.hupu\\.com\\/interfaceAdMonitor",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pic\\.xiami\\.net\\/images\\/common\\/uploadpic[\\s\\S]*?\\.jpg$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.zuoyebang\\.cc\\/zyb-image[\\s\\S]*?\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?allOne\\.php\\?ad_name=main_splash_ios",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?resource=article\\/recommend\\&accessToken=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.api\\.fotoable\\.com\\/Advertise\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/counter\\.ksosoft\\.com\\/ad\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/creatives\\.ftimg\\.net\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dd\\.iask\\.cn\\/ddd\\/adAudit",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/g\\.tbcdn\\.cn\\/mtb\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/huichuan\\.sm\\.cn\\/jsad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iflow\\.uczzd\\.cn\\/log\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iphone265g\\.com\\/templates\\/iphone\\/bottomAd\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m.+?\\.china\\.com\\.cn\\/statics\\/sdmobile\\/js\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m.+?\\.china\\.com\\.cn\\/statics\\/sdmobile\\/js\\/mobile\\.advert\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m.+?\\.china\\.com\\.cn\\/statics\\/sdmobile\\/js\\/mobileshare\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mobile-pic\\.cache\\.iciba\\.com\\/feeds_ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/overseas\\.weico\\.cc\\/portal\\.php\\?a=get_coopen_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/player\\.hoge\\.cn\\/advertisement\\.swf",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ress\\.dxpmedia\\.com\\/appicast\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s3\\.pstatp\\.com\\/inapp\\/TTAdblock\\.css",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdk\\.99shiji\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/statc\\.mytuner\\.mobi\\/media\\/banners\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/static\\.cnbetacdn\\.com\\/assets\\/adv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/static\\.iask\\.cn\\/m-v20161228\\/js\\/common\\/adAudit\\.min\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/v\\.17173\\.com\\/api\\/Allyes\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wmedia-track\\.uc\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.ft\\.com\\/__origami\\/service\\/image\\/v2\\/images\\/raw\\/https%3A%2F%2Fcreatives\\.ftimg\\.net%2Fads*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.lianbijr\\.com\\/adPage\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/a\\.applovin\\.com\\/3\\.0\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.58\\.com\\/api\\/home\\/advertising\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.58\\.com\\/api\\/home\\/appadv\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.58\\.com\\/api\\/home\\/invite\\/popupAdv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.58cdn\\.com\\.cn\\/brandads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/render\\.alipay\\.com\\/p\\/s\\/h5data\\/prod\\/spring-festival-2019-h5data\\/popup-h5data\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\d{1}\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/a\\.apicloud\\.com\\/start_page\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cover.baidu.com\\/cover\\/page\\/dspSwitchAds\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.tieba\\.baidu\\.com\\/c\\/s\\/splashSchedule",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/client\\/phpui2\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.(musical|snssdk)\\.(com|ly)\\/(api|motor)\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dsp\\.toutiao\\.com\\/api\\/xunfei\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.snssdk\\.com\\/motor\\/operation\\/activity\\/display\\/config\\/V2\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/7n\\.bczcdn\\.com\\/launchad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/channel\\.beitaichufang\\.com\\/channel\\/api\\/v1\\/promote\\/ios\\/start\\/page",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iapi\\.bishijie\\.com\\/actopen\\/advertising\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.api\\.ke\\.com\\/config\\/config\\/bootpage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/creditcard\\.ecitic\\.com\\/citiccard\\/wtk\\/piwik\\/piwik\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.creditcard\\.ecitic\\.com\\/citiccard\\/mbk\\/appspace-getway\\/getWay\\/appspace-system-web\\/cr\\/v5\\/appStartAdv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.cmbc\\.com\\.cn\\/m\\/image\\/loadingpage\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mps\\.95508\\.com\\/mps\\/club\\/cardPortals\\/adv\\/\\d{25}\\.(png|jpg)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.10086\\.cn\\/biz-orange\\/DN\\/(findSale|homeSale)\\/getsaleAdver",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.client\\.10010\\.com\\/mobileService\\/customer\\/accountListData\\.htm",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.client\\.10010\\.com\\/uniAdmsInterface\\/getWelcomeAd",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cntv\\.hls\\.cdn\\.myqcloud\\.com\\/.+?\\?maxbr=850",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/asp\\.cntv\\.myalicdn\\.com\\/.+?\\?maxbr=850",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.cntv\\.cn\\/nettv\\/adp\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/v\\.cctv\\.com\\/.+?850",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(api|atrace)\\.chelaile\\.net\\.cn\\/adpub\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cap\\.caocaokeji\\.cn\\/advert-bss\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/erebor\\.douban\\.com\\/count\\/\\?ad=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\d{1}\\.doubanio\\.com\\/view\\/dale-online\\/dale_ad/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/rtbapi\\.douyucdn\\.cn\\/japi\\/sign\\/app\\/getinfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.dangdang\\.com\\/index\\.php\\?action=init",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.daydaycook\\.com\\.cn\\/daydaycook\\/server\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cms\\.daydaycook\\.com\\.cn\\/api\\/cms\\/advertisement\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.dandanzan\\.com\\/res\\/gdsefse\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mobile-api2011\\.elong\\.com\\/(adgateway|adv)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(2(5[0-5]{1}|[0-4]\\d{1})|[0-1]?\\d{1,2})(\\.(2(5[0-5]{1}|[0-4]\\d{1})|[0-1]?\\d{1,2})){3}\\/(adgateway|adv)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/foodie-api\\.yiruikecorp\\.com\\/v1\\/(banner|notice)\\/overview",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/.+?ad_",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/.+?log_",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.youtube\\.com\\/get_midroll_",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.youtube\\.com\\/ptracking",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gateway\\.shouqiev\\.com\\/fsda\\/app\\/bootImage\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/smkmp\\.96225.com\\/smkcenter\\/ad/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/games\\.mobileapi\\.hupu\\.com\\/.+?\\/status\\/init",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/games\\.mobileapi\\.hupu\\.com\\/.+?\\/interfaceAdMonitor\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/47\\.97\\.20\\.12\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iface\\.iqiyi\\.com\\/api\\/getNewAdInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/(mixer|track2)\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/act\\.vip\\.iqiyi\\.com\\/interact\\/api\\/show.do",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/act\\.vip\\.iqiyi\\.com\\/interact\\/api\\/v2\\/show",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(bdsp-x|dsp-x)\\.jd\\.com\\/adx\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.jxedt\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/richmanapi\\.jxedt\\.com\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/counter\\.ksosoft.com\\/ad\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ios\\.wps\\.cn\\/ad-statistics-service",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.kingsoft-office-service\\.com\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dict-mobile\\.iciba\\.com\\/interface\\/index\\.php\\?.+?(c=ad|collectFeedsAdShowCount|KSFeedsAdCardViewController)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/service\\.iciba\\.com\\/popo\\/open\\/screens\\/v3\\?adjson",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.kkmh\\.com\\/.+?(ad|advertisement)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/resource\\/m\\/sys\\/app\\/adpos",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/resource\\/m\\/promo\\/adsense",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.jr\\.mi\\.com\\/jr\\/api\\/playScreen",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.mgzf\\.com\\/renter-operation\\/home\\/startHomePage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.moji\\.com\\/(adoss|adlink)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mob\\.mddcloud\\.com\\.cn\\/api\\/(ad|advert)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\d{1}\\.meituan\\.net\\/(adunion|display|linglong|mmc|wmbanner)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s3plus\\.meituan\\.net\\/.+?\\/linglong\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi.mwee.cn/app-api/V12/app/getstartad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/cdn-adn\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.mafengwo\\.cn\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mapi\\.mafengwo\\.cn\\/travelguide\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/oimage([a-z])([0-9])\\.ydstatic\\.com\\/.+?adpublish",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sp\\.kaola\\.com\\/api\\/openad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/support\\.you\\.163\\.com\\/xhr\\/boot\\/getBootMedia\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/nnapp\\.cloudbae\\.cn\\/mc\\/api\\/advert/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dili\\.bdatu\\.com\\/jiekou\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wap\\.ngchina\\.cn\\/news\\/adverts\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ma\\.ofo\\.com\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ma\\.ofo\\.com\\/adImage\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cmsapi\\.wifi8\\.com\\/v\\d{1}\\/(emptyAd|adNew)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pss\\.txffp\\.com\\/piaogen\\/images\\/launchScreen/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/notch\\.qdaily\\.com\\/api\\/v2\\/boot_ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/msspjh\\.emarbox\\.com\\/getAdConfig",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.videozhishi\\.com\\/api\\/getAdvertising",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/sdkad\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wbapp\\.uve\\.weibo\\.com\\/wbapplua\\/wbpullad\\.lua",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com/\\interface\\/sdk\\/actionad\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/tqt\\.weibo\\.cn\\/api\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s1\\.api\\.tv\\.itc\\.cn\\/v4\\/mobile\\/control\\/switch\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.shihuo\\.cn\\/app3\\/saveAppInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gw-passenger\\.01zhuanche\\.com\\/gw-passenger\\/car-rest\\/webservice\\/passenger\\/recommendADs",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gw-passenger\\.01zhuanche\\.com\\/gw-passenger\\/zhuanche-passenger-token\\/leachtoken\\/webservice\\/homepage\\/queryADs",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ssl\\.kohsocialapp\\.qq\\.com:10001\\/game\\/buttons",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/qt\\.qq\\.com\\/lua\\/mengyou\\/get_splash_screen_info",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/3gimg\\.qq\\.com\\/tencentMapTouch\\/app\\/activity\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/btrace\\.qq\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/vv\\.video\\.qq\\.com\\/getvmind\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/getQQNewsRemoteConfig",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mp\\.weixin\\.qq.com\\/mp\\/ad_complaint",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mp\\.weixin\\.qq.com\\/mp\\/advertisement_report",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mp\\.weixin\\.qq.com\\/mp\\/ad_video",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gaoqingdianshi\\.com\\/api\\/v2\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adpai\\.thepaper\\.cn\\/.+?&ad=",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pconline\\.com\\.cn\\/v3\\/ad2p",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pconline\\.com\\.cn\\/s\\/onlineinfo\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pcauto\\.com\\.cn\\/v3\\/ad2p",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pcauto\\.com\\.cn\\/xsp\\/s\\/auto\\/info\\/preload\\.xsp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/static\\.vuevideo\\.net\\/styleAssets\\/.+?\\/splash_ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/static\\.vuevideo\\.net\\/styleAssets\\/advertisement\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/overseas\\.weico\\.cc/portal\\.php\\?a=get_coopen_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-release\\.wuta-cam\\.com\\/ad_tree",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/res-release\\.wuta-cam\\.com\\/json\\/ads_component_cache\\.json",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/snailsleep\\.net\\/snail\\/v1\\/screen\\/qn\\/get\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/snailsleep\\.net\\/snail\\/v1\\/adTask\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/nochange\\.ggsafe\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/thor\\.weidian\\.com\\/ares\\/home\\.splash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.xiachufang\\.com\\/v2\\/ad/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.psy-1\\.com\\/cosleep\\/startup",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ctrl\\.(playcvn|zmzapi)\\.(com|net)\\/app\\/(ads|init)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.mixcapp\\.com\\/mixc\\/api\\/v2\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(api|b)\\.zhuishushenqi\\.com\\/advert",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.21jingji\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\d\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.tieba\\.baidu\\.com\\/c\\/f\\/forum\\/getAdInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.(musical|snssdk|tiktokv)\\.(com|ly)\\/(api|motor)\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/channel\\.beitaichufang\\.com\\/channel\\/api\\/v\\d\\/promote\\/ios\\/start\\/page",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mlife\\.jf365\\.boc\\.cn\\/AppPrj\\/FirstPic\\.do\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/status\\.boohee\\.com\\/api\\/v\\d\\/app_square\\/start_up_with_ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.creditcard\\.ecitic\\.com\\/citiccard\\/mbk\\/.+?\\/appStartAdv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/v\\.icbc\\.com\\.cn\\/userfiles\\/Resources\\/WAP\\/advertisement\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mps\\.95508\\.com\\/mps\\/club\\/cardPortals\\/adv\\/\\d\\.(png|jpg)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/clientaccess\\.10086\\.cn\\/biz-orange\\/DN\\/init\\/startInit",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pic\\d\\.chelaile\\.net\\.cn\\/adv\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.intsig\\.net\\/user\\/cs\\/operating\\/app\\/get_startpic\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.caijingmobile\\.com\\/(ad|advert)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/v2\\/app_ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\d\\.doubanio\\.com\\/view\\/dale-online\\/dale_ad/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/e\\.dangdang\\.com\\/.+?getDeviceStartPage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dxy\\.com\\/app\\/i\\/ask\\/biz\\/feed\\/launch",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/foodie-api\\.yiruikecorp\\.com\\/v\\d\\/(banner|notice)\\/overview",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.flyertea\\.com\\/source\\/plugin\\/mobile\\/mobile\\.php\\?module=advis",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.variflight\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.variflight\\.com\\/v\\d\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/games\\.mobileapi\\.hupu\\.com\\/.+?\\/(interfaceAdMonitor|interfaceAd)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/consumer\\.fcbox\\.com\\/v\\d\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.haohaozhu\\.cn\\/index\\.php\\/home\\/AppInit\\/getStartPhoto",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ih2\\.ireader\\.com\\/zyapi\\/bookstore\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ih2\\.ireader\\.com\\/zyapi\\/self\\/screen\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ih2\\.ireader\\.com\\/zycl\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.kakamobi\\.cn\\/api\\/open\\/v\\d\\/advert-sdk\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/service\\.iciba\\.com\\/popo\\/open\\/screens\\/v\\d\\?adjson",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(2(5[0-5]{1}|[0-4]\\d{1})|[0-1]?\\d{1,2})(\\.(2(5[0-5]{1}|[0-4]\\d{1})|[0-1]?\\d{1,2})){3}\\/MobileAdServer\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(2(5[0-5]{1}|[0-4]\\d{1})|[0-1]?\\d{1,2})(\\.(2(5[0-5]{1}|[0-4]\\d{1})|[0-1]?\\d{1,2})){3}\\/EcomResourceServer/AdPlayPage/adinfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.laifeng\\.com\\/v\\d\\/start\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ios\\.lantouzi\\.com\\/api\\/startpage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.m\\.mi\\.com\\/v\\d\\/app\\/start",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.jr\\.mi\\.com\\/v\\d\\/adv\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mangaapi\\.manhuaren\\.com\\/v\\d\\/public\\/getStartPageAds",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/(display|midas)\\/.+?\\.(gif|jpg)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\d\\.meituan\\.net\\/wmbanner\\/[A-Za-z0-9]+\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\d\\.meituan\\.net\\/movie\\/[A-Za-z0-9]+\\.jpg\\?may_covertWebp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capi.mwee.cn/app-api/V\\d{2}/app/getstartad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/v\\d\\/iflyad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ggic\\d?\\.cmvideo\\.cn\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/b-api\\.ins\\.miaopai\\.com\\/\\d\\/ad/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/easyreadfs\\.nosdn\\.127\\.net\\/ad-material\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/slapi.oray.net/client/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cmsapi\\.wifi8\\.com\\/v\\d\\/(emptyAd|adNew)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.rr\\.tv\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.cn\\/portal\\.php\\?a=get_coopen_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.tv\\.sohu\\.com\\/agg\\/api\\/app\\/config\\/bootstrap",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.smzdm\\.com\\/v\\d\\/util\\/loading",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/service\\.4gtv\\.tv\\/4gtv\\/Data\\/(GetAD|ADLog)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/image\\.suning\\.cn\\/uimg\\/ma\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img01\\.10101111cdn\\.com\\/adpos\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/3gimg\\.qq\\.com\\/tencentMapTouch\\/splash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gaoqingdianshi\\.com\\/api\\/v\\d\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pconline\\.com\\.cn\\/v\\d\\/ad2p",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrobot\\.pcauto\\.com\\.cn\\/v\\d\\/ad2p",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/snailsleep\\.net\\/snail\\/v\\d\\/screen\\/qn\\/get\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/snailsleep\\.net\\/snail\\/v\\d\\/adTask\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.wallstreetcn\\.com\\/apiv\\d\\/advertising\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/portal-xunyou\\.qingcdn\\.com\\/api\\/v\\d\\/ios\\/configs\\/(splash_ad|ad_urls)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/portal-xunyou\\.qingcdn\\.com\\/api\\/v\\d\\/ios\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/api\\/v\\d\\/adRealTime",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/tiku\\.zhan\\.com\\/Common\\/newAd\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.mixcapp\\.com\\/mixc\\/api\\/v\\d\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.yinxiang\\.com\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zybang\\.com\\/adx\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.izuiyou\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ss0\\.bdstatic\\.com/.+?_\\d{3}_\\d{4}\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/123\\.59\\.31\\.1\\/(adgateway|adv)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/119\\.18\\.193\\.135\\/(adgateway|adv)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.atm\\.youku\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\w\\.g\\.pptv\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h\\w{2}\\.hxsame\\.hexun\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[^(apple|10010)]+\\.(com|cn)\\/(a|A)d(s|v)?(/|\\.js)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[^bbs].tianya\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w.?up\\.qingdaonews\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w{6}\\.com1\\.z0\\.glb\\.clouddn\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w{8}\\.logic\\.cpm\\.cm\\.kankan\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w+\\.beacon\\.qq\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w+\\.cloudfront\\.net\\/banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w+\\.gdt\\.qq\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w+\\.kingsoft-office-service\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w+\\.l\\.qq\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/9377\\w{2}\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/a0b\\w{2}\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(a?d|sax)\\d.sina.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\d\\.tuisong\\.baidu\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/d\\d.sinaimg.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dl\\.app.gtja\\.com\\/.+?\\d+\\.jpg$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/impservice.+?youdao.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/log.+?baidu\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/notice\\.send-anywhere\\.com\\/banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sa\\d.tuisong.baidu.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sax\\w?\\.sina\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sax\\w?\\.sina\\.com\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/server-\\w+.imrworldwide.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/t\\d{2}\\.baidu\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/paopao\\w?.qiyipic.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.bldimg\\.com/(background|splash)/.+?\\.png$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player\\/ad_",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?ccode=0902",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ulogs\\.umeng\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ulogs\\.umengcloud\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/alogs\\.umeng\\.co",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/alogs\\.umeng\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(\\w\\.)?up\\.qingdaonews\\.(com|cn|net)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.beacon\\.qq\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.gdt\\.qq\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.kingsoft-office-service\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.l\\.qq\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[^(apple|10010)]+\\.(com|cn)\\/(a|A)d(s|v)?(\\/|\\.js)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[^bbs]\\.tianya\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w{6}\\.com1\\.z0\\.glb\\.clouddn\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w{8}\\.logic\\.cpm\\.cm\\.kankan\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/\\w+\\.cloudfront\\.net\\/banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/9377\\w{2}\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/a0b\\w{2}\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ad\\d\\.sina\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ad\\d\\.sina\\.com.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\d\\.tuisong\\.baidu\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/d\\d\\.sina\\.com\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/d\\d\\.sinaimg\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dl\\.app\\.gtja\\.com/.+?\\d+\\.jpg$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/log\\..+?\\.baidu\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/notice\\.send-anywhere\\.com\\/banner",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sa\\d\\.tuisong\\.baidu\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sax\\d\\.sina\\.com\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sax\\w?\\.sina\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sax\\w?\\.sina\\.com\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/server-\\w+\\.imrworldwide\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/t\\d{2}\\.baidu\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.bldimg\\.com\\/(background|splash)\\/.+?\\.png$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ups\\.youku\\.com\\/.*?needad=1&",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http?:\\/\\/www\\.tsytv\\.com\\.cn\\/api\\/app\\/ios\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/qidian\\.qpic\\.cn\\/qidian_common",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/123\\.59\\.30\\.10\\/adv\\/advInfos",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/static\\.api\\.m\\.panda\\.tv\\/index\\.php\\?method=clientconf\\.firstscreen&__version=(play_cnmb|(\\d+\\.){0,3}\\d+)&__plat=ios&__channel=appstore",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/i\\d\\.hoopchina\\.com\\.cn/blogfile\\/\\d+\\/\\d+\\/BbsImg\\.(?<=(big.(png|jpg)))$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-163\\.biliapi\\.net\\/cover",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-mifit\\.huami\\.com\\/(discovery\\/mi\\/discovery\\/(homepage|sleep|sport(_(summary|training))?|step_detail|training_video)_ad|v1\\/app\\/startpages\\.json)\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/c\\.tieba\\.baidu\\.com\\/\\w+\\/\\w+\\/(sync|newRnSync|mlog)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/122\\.14\\.246\\.33\\/MobileAdServer\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/(adunion|display|midas)\\/.+?\\.(gif|jpg|jpg\\.webp)$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan-api\\.bitqiu\\.com\\/activity\\/(getPromoteGuide|getUrlList)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/dssp\\.stnts\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mps\\.95508\\.com\\/mps\\/club\\/cardPortals\\/adv\\/.{25}\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.feng\\.com\\/v\\d\\/advertisement\\/.*?Claunch",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.bodivis\\.com\\.cn\\/app\\/splashAdvertise",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?/V\\d\\/splash\\/getSplashV\\d\\.action",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/4gimg\\.map\\.qq\\.com\\/mwaSplash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/restapi\\.iyunmai\\.com\\/api\\/ios\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mps\\.95508\\.com\\/mps\\/club\\/cardPortals\\/adv\\/\\d+\\.(jpg|png)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.creditcard\\.ecitic\\.com\\/.*?\\/appStartAdv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mlife\\.jf365\\.boc\\.cn\\/AppPrj\\/FirstPic\\.do",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/creditcardapp\\.bankcomm\\.com\\/mapp\\/common\\/queryGuidePageAds\\.do",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\/.+?\\.tc\\.qq\\.com/.*?p201.1\\.mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\/website\\/.*?\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\/music\\/photo_new\\/T017R",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/y\\.gtimg\\.cn\\/music\\/.*?_Ad/\\d+\\.png",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/shp\\.qpic\\.cn\\/pggamehead\\/.*?h=\\d{4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api2\\.helper\\.qq\\.com\\/game\\/buttons",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\.baidu\\.com/.*?ad[xs]\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/rest\\/2.0\\/pcs\\/adx",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/api\\/activityentry",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\/youku\\/.*?\\.mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/optimus-ads\\.amap\\.com\\/uploadimg\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\d.meituan.net\\/movie\\/.*?\\?may_covertWebp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p\\d\\.meituan\\.net\\/wmbanner\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/s3plus\\.meituan\\.net\\/v1\\/mss_a002",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/midas\\/.*?@\\d{4}h",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/display\\/\\w+\\.jpg\\.webp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\/eapi\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/iad.*?mat\\.music\\.12[67]\\.net/\\w+\\.(jpg|mp4)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/zt-app\\.go189\\.cn\\/zt-app\\/welcome\\/.*?Animation",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\/ting\\/[a-z]*\\/ts-\\d+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/get(Ruled|Preload)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/rich\\.kuwo\\.cn\\/AdService\\/kaiping\\/adinfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\s\\S]*\\.snssdk\\.com\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.feng\\.com\\/v1\\/advertisement\\/.*?Claunch",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/business\\.msstatic\\.com\\/advertiser\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdnfile1\\.msstatic\\.com\\/cdnfile\\/appad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ms\\.jr\\.jd\\.com\\/gw\\/generic\\/(aladdin\\/na\\/m\\/getLoadingPicture|aladdin\\/na\\/m\\/getLoadingPicture)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pic\\.edaijia\\.cn\\/adsplash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mpcs\\.suning\\.com\\/mpcs\\/dm\\/getDmInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/prom\\.mobile\\.gome\\.com\\.cn\\/mobile\\/promotion\\/promscms\\/sale\\w+\\.jsp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.yinxiang\\.com\\/ads\\/getAdsInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.douban\\.com\\/v2\\/app_ads\\/splash",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ptmpcap\\.caocaokeji\\.cn\\/advert-bss\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/newapp\\.szsmk\\.com\\/app\\/config\\/.*?Ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.rr\\.tv\\/.*?(getAll|Version)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/client\\.qunar\\.com\\/pitcher-proxy\\?qrt=p_splashAd",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.tuniu\\.com\\/api\\/operation\\/splash\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/y\\.gtimg\\.cn\\/music\\/common\\/\\/upload\\/kg_ad/.*?\\d{4}\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dimg04\\.c-ctrip\\.com\\/images\\/\\w+(_\\d{4}){2}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adm\\.10jqka\\.com\\.cn\\/img\\/ad\\/.*?(1\\d{2}|\\d{4})\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.gotokeep\\.com\\/ads\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ggx\\.cmvideo\\.cn\\/request\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/oral\\.youdao\\.com\\/oral\\/adInfo",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/impservice\\.dictapp\\.youdao\\.com\\/imp\\/request",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/du\\.hupucdn\\.com\\/\\w+h\\d{4}",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.yangkeduo\\.com\\/api\\/cappuccino\\/splash",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mp\\.weixin\\.qq\\.com\\/(s|mp)\\/(ad_|advertisement|getappmsgad|report|appmsgreport|appmsgpicreport)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/dl\\.app\\.gtja\\.com\\/dzswem\\/kvController\\/.+?\\.jpg$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/yxyapi\\d\\.drcuiyutao\\.com\\/yxy-api-gateway\\/api\\/json\\/advert\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.zhihu\\.com\\/terms\\/privacy\\/confirm",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/market\\/popover",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/(top|tab|preset)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(launch|ad-style-service|app_config|real_time|ab\\/api)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/commercial_api\\/(launch|real_time)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(api|www)\\.zhihu\\.com\\/.*?(featured-comment-ad|recommendations|community-ad)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(api|www)\\.zhihu\\.com\\/(fringe|adx|commercial|ad-style-service|banners|mqtt)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/interface3?\\.music\\.163\\.com/eapi/(ad|abtest|sp|hot|store|search/(specialkeyword|defaultkeyword|hot))",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capis-slb\\.didapinche\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.cn\\/portal.php\\?a=get_coopen_ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/yxyapi2\\.drcuiyutao\\.com\\/yxy-api-gateway\\/api\\/json\\/advert\\/getsAd",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capis-clb\\.didapinche\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vistopia\\.com\\.cn\\/api\\/(v1|v\\/d)\\/home\\/advertisement",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/g\\.cdn\\.pengpengla\\.com\\/starfantuan\\/boot-screen-info\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.qbb6\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.didapinche\\.com\\/app\\/adstat\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capis\\.didapinche\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mcupdate\\.gstarcad\\.com\\/api\\/v2\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mi\\.gdt\\.qq\\.com\\/gdt_mview.\\fcg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.jxedt\\.com\\/jump\\/EMiCcDNp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/richmanapi\\.jxedt\\.com\\/api\\/banadplus",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/richmanapi\\.jxedt\\.com\\/api\\/ad\\/guideplus",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/richmanmain\\.jxedt\\.com\\/advertisement\\/fallback",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/richmanapi\\.jxedt\\.com\\/api\\/adplus",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.nfmovies\\.com\\/pic\\/tu\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.nfmovies\\.com\\/uploads\\/images\\/play\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.nfmovies\\.com\\/templets\\/default\\/images\\/logos",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ddrk\\.me\\/image\\/logo_footer\\.png$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.ddrk\\.me\\/ad190824",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ddrk\\.me\\/image\\/logo_footer\\.png",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/ddrk\\.me\\/wp-content\\/plugins\\/advanced-floating-content-lite\\/public\\/images\\/close\\.png",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.ddrk\\.me\\/cover\\.png",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/app-api\\.smzdm\\.com\\/util\\/loading",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\/img\\/web\\.business\\.image\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/emdcadvertise\\.eastmoney\\.com\\/infoService",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www.icourse163.org\\/.*?(Advertisement)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sf.*?-ttcdn-tos\\.pstatp\\.com\\/obj\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/oset-api\\.open-adx\\.com\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(101\\.201\\.175\\.228|182\\.92\\.251\\.113)\\/brand\\/search\\/v1\\.json",
+        "action": "reject"
+      }
+    ]
+  }
+}

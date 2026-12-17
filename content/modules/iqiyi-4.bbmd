@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "iQiyi",
+  "description": "iQiyi app removes ads.",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-iqiyi-4-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "cupid.iqiyi.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-iqiyi-4-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

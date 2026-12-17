@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WeChat RmAd",
+  "description": "https://github.com/scomper/Surge",
+  "mitm": {
+    "hosts": [
+      "mp.weixin.qq.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "WeChat",
+        "script_path": "https://raw.githubusercontent.com/scomper/Surge/master/Scripts/WeChat.js",
+        "pattern": "^https://mp\\.weixin\\.qq\\.com/mp/getappmsgad",
+        "phase": "request"
+      }
+    ]
+  }
+}

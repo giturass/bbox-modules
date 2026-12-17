@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "VSCO",
+  "description": "VSCO解锁Pro",
+  "mitm": {
+    "hosts": [
+      "api.revenuecat.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "VSCO",
+        "script_path": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/vsco.js",
+        "pattern": "^https:\\/\\/api\\.revenuecat\\.com\\/.+\\/(receipts$|subscribers\\/?(.*?)*$)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "机场流量",
+  "description": "机场流量面板：填写机场名、订阅链接与每月重置日，显示各机场已用与剩余流量；不用的组留空即可。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "机场流量",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/airport-panel.js",
+        "timeout_ms": 60000,
+        "argument": "填写机场名|填写URL|填写重置日|填写机场名|填写URL|填写重置日|填写机场名|填写URL|填写重置日|填写机场名|填写URL|填写重置日|填写机场名|填写URL|填写重置日|填写机场名|填写URL|填写重置日"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "机场流量",
+      "title": "机场流量",
+      "content": "数据加载中…\\n\\n点这张卡右上角的刷新按钮立即拉取，或等下次自动更新（10 分钟）",
+      "style": "info",
+      "script": "机场流量",
+      "update_interval": 600
+    }
+  ]
+}

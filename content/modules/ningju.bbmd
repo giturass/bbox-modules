@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "宁聚",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.nj.nbtv.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.nj\\.nbtv\\.cn\\/v2\\/advertise\\/advertise-r1\\/get-list\\?data=u8obKDIrIWt2NR9wBuMwQ5O61eEsP",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.nj\\.nbtv\\.cn\\/v\\d\\/common\\/system-boot-inform\\/detail",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

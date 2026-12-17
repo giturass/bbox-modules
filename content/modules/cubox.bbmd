@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Cubox",
+  "description": "Cubox解锁",
+  "mitm": {
+    "hosts": [
+      "cubox.pro"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Cubox",
+        "script_path": "https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/cubox.js",
+        "pattern": "^https:\\/\\/cubox\\.pro\\/c\\/api\\/userInfo",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

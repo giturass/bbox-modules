@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "IP 纯净度 · IPPure",
+  "description": "用 IPPure 检测出口 IP 的纯净度，分档、名称和颜色跟官网一致；同时显示住宅/机房、原生/广播、ASN 和运营商。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "ippure-surge-panel",
+        "script_path": "https://raw.githubusercontent.com/vfelix7/rule_module_script/refs/heads/master/surge/scripts/IPPure_Surge_Panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 15000,
+        "argument": "Proxy=跟随规则&MarkIP=true"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "IPPure-Panel",
+      "title": "IP 纯净度",
+      "content": "检测中…",
+      "style": "info",
+      "script": "ippure-surge-panel",
+      "update_interval": 600
+    }
+  ]
+}

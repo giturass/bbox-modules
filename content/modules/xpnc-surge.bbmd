@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "兴攀农场签到",
+  "description": "微信公众号搜索兴攀农场订小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
+  "mitm": {
+    "hosts": [
+      "p.xpfarm.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "兴攀农场Cookie",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/xpnc-Cookie.js",
+        "pattern": "^https:\\/\\/p\\.xpfarm\\.cn\\/treemp\\/user\\.PersonalCenter\\/getInfo",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "兴攀农场签到",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/xpnc.js",
+        "script_update_interval": 0,
+        "timeout_ms": 120000,
+        "cron": "0 9 * * *"
+      }
+    ]
+  }
+}

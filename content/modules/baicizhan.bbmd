@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百词斩",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-baicizhan-reject",
+        "rules": [
+          {
+            "domain": [
+              "advertise.baicizhan.com",
+              "advertise.baicizhan.org"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-baicizhan-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

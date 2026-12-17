@@ -1,0 +1,80 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国移动 去广告",
+  "description": "去开屏",
+  "mitm": {
+    "hosts": [
+      "client.app.coc.10086.cn",
+      "h.app.coc.10086.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/h\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DH\\/popupWindow\\/getDetail",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "NoAds",
+        "script_path": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/init\\/startInit$",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "NoAds",
+        "script_path": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/newTopPullSecond\\/getNewTopPullList",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "NoAds",
+        "script_path": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/emotionMarket\\/getEmotionMarketNew",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "NoAds",
+        "script_path": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/h\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DH\\/homeArea\\/getTopAreaList",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "NoAds",
+        "script_path": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/h\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DH\\/navigation\\/getNavigationNewInfo",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "NoAds",
+        "script_path": "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/ChinaMobile/NoAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/friendShake\\/getShakeList",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

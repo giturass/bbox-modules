@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Disney+评分",
+  "description": "Disney+剧集页显示IMDb / 烂番茄 / 豆瓣评分",
+  "mitm": {
+    "hosts": [
+      "disney.api.edge.bamgrid.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "DisneyRating",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Disney/DisneyRating.js",
+        "pattern": "^https:\\/\\/disney\\.api\\.edge\\.bamgrid\\.com\\/explore\\/v\\d\\.\\d+\\/page\\/entity-",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

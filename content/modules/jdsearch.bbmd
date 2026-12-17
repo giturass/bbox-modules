@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "JD搜索广告再见",
+  "description": "去除JD搜索广告",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "jdSearch",
+        "script_path": "https://raw.githubusercontent.com/androidcn/userscripts/main/jdSearch.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=search$",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Historical Price",
+  "description": "Display commodity historical price",
+  "mitm": {
+    "hosts": [
+      "trade-acs.m.taobao.com",
+      "api.m.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "jd_price",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/jd_price.js",
+        "pattern": "^https?://api\\.m\\.jd\\.com/client\\.action\\?functionId=(wareBusiness|serverConfig|basicConfig)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "tb_price",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/tb_price.js",
+        "script_update_interval": 0,
+        "pattern": "^http://.+/amdc/mobileDispatch",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "tb_price",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/tb_price.js",
+        "script_update_interval": 0,
+        "pattern": "^https?://trade-acs\\.m\\.taobao\\.com/gw/mtop\\.taobao\\.detail\\.getdetail",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

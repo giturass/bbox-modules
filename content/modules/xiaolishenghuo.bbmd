@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小利生活",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-xiaolishenghuo-reject",
+        "rules": [
+          {
+            "domain_keyword": [
+              "mpos-pic.helipay.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-xiaolishenghuo-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mpos-pic.helipay.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/mpos-pic\\.helipay\\.com\\/upload\\/images\\/advertisment\\/image",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Cloudflare 一键优选（预览版）",
+  "description": "每轮更新官方 IPv4 网段并抽样320个入口，含当前节点；自动选前十并加实测出口国旗。在线失败用缓存或内置备份。两个面板；默认省流约100–200MB，完整约300–600MB。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "CF-AutoRank-Run",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.9.js",
+        "timeout_ms": 3600000,
+        "argument": "start|{{{backend}}}|lite|320|{{{admin_password}}}"
+      },
+      {
+        "name": "CF-AutoRank-Status",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.9.js",
+        "timeout_ms": 5000,
+        "argument": "status|{{{backend}}}|lite|320|"
+      },
+      {
+        "name": "CF-AutoRank-Cancel",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.9.js",
+        "timeout_ms": 5000,
+        "argument": "cancel|{{{backend}}}|lite|320|"
+      },
+      {
+        "name": "CF-AutoRank-Verify",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.9.js",
+        "timeout_ms": 180000,
+        "argument": "verify|{{{backend}}}|lite|320|{{{admin_password}}}"
+      },
+      {
+        "name": "CF-AutoRank-Rename",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.9.js",
+        "timeout_ms": 600000,
+        "argument": "rename|{{{backend}}}|lite|320|{{{admin_password}}}"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "CF-AutoRank-Overview",
+      "title": "Cloudflare 一键优选",
+      "content": "v0.1.9 模块已载入\\n点击开始；进度见下方",
+      "style": "info",
+      "script": "CF-AutoRank-Run",
+      "update_interval": 1
+    },
+    {
+      "name": "CF-AutoRank-Progress",
+      "title": "Cloudflare 测速进度",
+      "content": "v0.1.9 模块已载入\\n刷新查看进度",
+      "style": "info",
+      "script": "CF-AutoRank-Status",
+      "update_interval": 1
+    }
+  ]
+}

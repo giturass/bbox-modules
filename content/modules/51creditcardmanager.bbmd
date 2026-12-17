@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "51信用卡管家",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.u51.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.u51\\.com\\/(generic-config-gateway|rs-resys)\\/api\\/v\\d\\/(creditpage-config|recommend)",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "51信用卡管家",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/51card.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.u51\\.com\\/liabilitygateway\\/api\\/v\\d\\/homepage\\/liabilityline",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "51信用卡管家",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/51card.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.u51\\.com\\/generic-config-gateway\\/api\\/v\\d\\/guanjia\\/me-tab2\\/config",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

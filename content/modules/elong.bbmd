@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "艺龙",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-elong-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "d.elong.cn",
+              "mhuodong.elong.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-elong-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

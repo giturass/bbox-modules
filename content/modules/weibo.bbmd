@@ -1,0 +1,51 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "微博轻享版去广告",
+  "description": "过滤轻享国际版广告及去除各部分推广模块",
+  "mitm": {
+    "hosts": [
+      "*api.weibo.cn",
+      "sdkapp.uve.weibo.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.weibo\\.cn\\/\\d\\/(cardlist\\?v_f=\\d|ad\\/weibointl\\?)",
+        "data_type": "file",
+        "data": "https://raw.githubusercontent.com/Keywos/rule/main/mocks/reject-dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.cn\\/portal\\.php\\?a=hot_search_users",
+        "data_type": "file",
+        "data": "https://raw.githubusercontent.com/Keywos/rule/main/mocks/reject-dict.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "微博轻享版去广告",
+        "script_path": "https://raw.githubusercontent.com/Keywos/rule/master/script/weibo_us/js/index.js",
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.cn\\/portal\\.php\\?(ct=(feed&a=trends|user&a=get_searching_info)|a=(get_coopen_ads|user_center|search_topic|open_app&auth|icon_center))",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博轻享版去广告",
+        "script_path": "https://raw.githubusercontent.com/Keywos/rule/master/script/weibo_us/js/index.js",
+        "pattern": "^https?:\\/\\/api\\.weibo\\.cn\\/\\d\\/statuses\\/.*timeline",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博轻享版去广告",
+        "script_path": "https://raw.githubusercontent.com/Keywos/rule/master/script/weibo_us/js/index.js",
+        "pattern": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/sdkad\\.php",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

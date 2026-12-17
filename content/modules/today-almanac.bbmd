@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "今日黄历",
+  "description": "显示今日公历、农历、节日、节气信息（Egern 面板）",
+  "scripts": {
+    "generic": [
+      {
+        "name": "今日黄历",
+        "script_path": "https://raw.githubusercontent.com/IBL3ND/MK/refs/heads/main/today_almanac.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "今日黄历",
+      "script": "今日黄历",
+      "update_interval": 1800
+    }
+  ]
+}

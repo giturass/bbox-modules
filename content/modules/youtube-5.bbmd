@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube去广告(>=iOS15)",
+  "description": "去首页瀑布流广告/播放页推荐列表广告(非贴片广告)",
+  "mitm": {
+    "hosts": [
+      "youtubei.googleapis.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "youtube-proto",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/youtube.js",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(browse|next)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 2097152
+      }
+    ]
+  }
+}

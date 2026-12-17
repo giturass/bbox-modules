@@ -1,0 +1,122 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "哔哩哔哩增强模组lite版",
+  "description": "哔哩哔哩脚本重写整合lite版",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-bilibili-lite-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "cm.bilibili.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-bilibili-lite-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.live.bilibili.com",
+      "api.vc.bilibili.com",
+      "manga.bilibili.com",
+      "ap?.bilibili.com",
+      "app.biliintl.com",
+      "grpc.biliapi.net",
+      "ap?.biliapi.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/x\\/v2\\/dm\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://app.bilibili.com/x/v2/(splash|search/(defaultword|square))",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/Flash",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/ListFlash",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/dynamic_svr\\/v1\\/dynamic_svr\\/mix_uplist",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/search_svr\\/v\\d\\/Search\\/recommend_words",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/topic_svr\\/v1\\/topic_svr",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/season\\/app\\/related\\/recommend\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "(^https?:\\/\\/app\\.biliintl\\.com\\/intl\\/.+)(&sim_code=\\d+)(.+)",
+        "action": "302",
+        "replacement": "$1$3"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "哔哩哔哩番剧开启1080P+",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilifj.js",
+        "script_update_interval": 0,
+        "timeout_ms": 10000,
+        "pattern": "^https:\\/\\/ap(p|i)\\.bilibili\\.com\\/((pgc\\/player\\/api\\/playurl)|(x\\/v2\\/account\\/myinfo\\?)|(x\\/v2\\/account/mine\\?))",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bilibili番剧自定换区",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Bili_Auto_Regions.js",
+        "pattern": "^https:\\/\\/ap(p|i)\\.bili(bili|api)\\.(com|net)\\/(pgc\\/view\\/v\\d\\/app\\/season|x\\/v\\d\\/search\\/defaultwords)\\?access_key",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bilibili搜索指定地区的番剧",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Bili_Auto_Regions.js",
+        "pattern": "^https:\\/\\/ap(p|i)\\.bili(bili|api)\\.(com|net)\\/x\\/v\\d\\/search(\\/type)?\\?.+?%20(%E6%B8%AF|%E5%8F%B0|%E4%B8%AD)&",
+        "phase": "request"
+      },
+      {
+        "name": "bili-json",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/(v2\\/(splash\\/(list|show)|feed\\/index\\?)|resource\\/show\\/tab\\/v2)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bili-proto",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/bilibili\\.app\\.(view\\.v1\\.View\\/View|dynamic\\.v2\\.Dynamic\\/DynAll)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

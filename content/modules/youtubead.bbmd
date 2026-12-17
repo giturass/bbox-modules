@@ -1,0 +1,77 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube去广告",
+  "description": "支持pip，后台播放, youtube and youtube music",
+  "route": {
+    "rules": [
+      {
+        "action": "reject",
+        "network": "udp",
+        "domain_suffix": "googlevideo.com"
+      },
+      {
+        "action": "reject",
+        "network": "udp",
+        "domain": "youtubei.googleapis.com"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "-redirector*.googlevideo.com",
+      "*.googlevideo.com",
+      "www.youtube.com",
+      "s.youtube.com",
+      "youtubei.googleapis.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "(^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+)",
+        "action": "302",
+        "replacement": "$1$2$3"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!(dclk_video_ads|videoplayback\\?)).+&oad",
+        "action": "reject-200"
+      },
+      {
+        "pattern": "^https?:\\/\\/(www|s)\\.youtube\\.com\\/api\\/stats\\/ads",
+        "action": "reject-200"
+      },
+      {
+        "pattern": "^https?:\\/\\/(www|s)\\.youtube\\.com\\/(pagead|ptracking)",
+        "action": "reject-200"
+      },
+      {
+        "pattern": "^https?:\\/\\/s\\.youtube\\.com\\/api\\/stats\\/qoe\\?adcontext",
+        "action": "reject-200"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "youtube.request",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(browse|next|player|reel\\/reel_watch_sequence|get_watch)",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "youtube.response",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js",
+        "argument": "{\"lyricLang\":\"{{{歌词翻译语言}}}\",\"captionLang\":\"{{{字幕翻译语言}}}\",\"blockUpload\":{{{屏蔽上传按钮}}},\"blockImmersive\":{{{屏蔽选段按钮}}},\"debug\":{{{启用调试模式}}}}",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(browse|next|player|search|reel\\/reel_watch_sequence|guide|account\\/get_setting|get_watch)",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

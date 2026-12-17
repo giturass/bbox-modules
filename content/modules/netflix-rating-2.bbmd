@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Display Netflix Ratings",
+  "description": "奈菲迪士尼评分",
+  "mitm": {
+    "hosts": [
+      "ios.prod.ftl.netflix.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "奈菲迪士尼评分",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://ios\\.prod\\.ftl\\.netflix\\.com/iosui/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "奈菲迪士尼评分",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://ios\\.prod\\.ftl\\.netflix\\.com/iosui/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "奈菲迪士尼评分",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/nf_rating_season.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?://ios\\.prod\\.ftl\\.netflix\\.com/iosui/warmer/.+type=show-ath",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

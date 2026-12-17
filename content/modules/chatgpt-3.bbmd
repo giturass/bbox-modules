@@ -1,0 +1,11 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "ChatGPT Desktop",
+  "description": "破解GPT访问限制",
+  "mitm": {
+    "hosts": [
+      "ab.chatgpt.com"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "New Relic",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-newrelic-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "newrelic.com",
+              "js-agent.newrelic.com",
+              "bam.nr-data.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-newrelic-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

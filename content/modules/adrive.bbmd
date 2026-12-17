@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿里云盘",
+  "description": "阿里云盘解锁净化VIP倍速",
+  "mitm": {
+    "hosts": [
+      "*.aliyundrive.com",
+      "*.alipan.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "阿里云盘净化",
+        "script_path": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/alidrive.js",
+        "pattern": "^https?:\\/\\/(api|member)\\.(aliyundrive|alipan)\\.com\\/(.+\\/(users|activity|user\\/get)|((business|apps)\\/.+\\/users|adrive\\/.+\\/user))",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

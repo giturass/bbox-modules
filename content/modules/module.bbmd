@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "奶茶多合一签到",
+  "description": "🔗 [2025/2/15 20:45:35] 奶茶多合一签到",
+  "mitm": {
+    "hosts": [
+      "webapi2.qmai.cn",
+      "webapi.qmai.cn",
+      "qmwebapi.qmai.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "奶茶获取token",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/8b4f5487e0f28786c7dec9c7484dcd5e/raw/teaMilk.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/(webapi|webapi2)\\.qmai\\.cn\\/web\\/seller\\/(oauth\\/flash-sale-login|account\\/login-minp)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "奶茶获取token",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/8b4f5487e0f28786c7dec9c7484dcd5e/raw/teaMilk.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/(webapi|webapi2|qmwebapi)\\.qmai\\.cn\\/web\\/(catering\\/integral|cmk-center)\\/sign\\/(signIn|takePartInSign)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

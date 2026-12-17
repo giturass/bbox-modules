@@ -1,0 +1,201 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Ad block 合集",
+  "description": "",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-ad-block-reject",
+        "rules": [
+          {
+            "domain": [
+              "hd.xiaojukeji.com",
+              "gwp.xiaojukeji.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-ad-block-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "acs.m.taobao.com",
+      "heic.alicdn.com",
+      "guide-acs.m.taobao.com",
+      "poplayer.template.alibaba.com",
+      "flowplus.meituan.net",
+      "img.meituan.net",
+      "s3plus.meituan.net",
+      "mp.weixin.qq.com",
+      "daijia.kuaidadi.com",
+      "ct.xiaojukeji.com",
+      "res.xiaojukeji.com",
+      "conf.diditaxi.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/wallet\\.95516\\.com(:10533)?\\/s\\/wl\\/icon\\/large\\/1",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.fliggy\\.crm\\.screen\\.(allresource|predict)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.alibaba\\.advertisementservice\\.getadv",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.alimama\\.etao\\.config\\.query\\/.+?etao_advertise",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.alimusic\\.common\\.mobileservice\\.startinit",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.etao\\.noah\\.query\\/.+tao_splash",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.film\\.mtopadvertiseapi\\.queryadvertise",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.o2o\\.ad\\.gateway\\.get",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.idle\\.home\\.welcome",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.trip\\.activity\\.querytmsresources",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/heic\\.alicdn\\.com\\/imgextra\\/i\\d\\/\\d*\\/?[\\w!]+-\\d-(octopus|tps-1125-1602|tps-1080-1920)\\.(jp|pn)g_(1\\d{3}|9\\d{2})x(1\\d{3}|9\\d{2})q[59]0",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.(volvo\\.secondfloor\\.getconfig|wireless\\.home\\.newface\\.awesome\\.get)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/(?:cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/xpget",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/ct\\.xiaojukeji\\.com\\/agent\\/v3\\/feeds",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/freight\\.xiaojukeji\\.com\\/gateway",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/mget",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v\\d\\/other\\/fast",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/dynamic\\/conf",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.ananaskop.com/Scripts/Didi.js",
+        "pattern": "^https:\\/\\/common\\.diditaxi\\.com\\.cn\\/common\\/v\\d\\/usercenter\\/me",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.ananaskop.com/Scripts/Didi.js",
+        "pattern": "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v\\d\\/core",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.ananaskop.com/Scripts/Didi.js",
+        "pattern": "^https:\\/\\/api\\.udache\\.com\\/gulfstream\\/pre-sale\\/v1\\/other\\/pGetSceneList",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.ananaskop.com/Scripts/Didi.js",
+        "pattern": "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/ota\\/na\\/yuantu\\/infoList",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.ananaskop.com/Scripts/Didi.js",
+        "pattern": "^https:\\/\\/api\\.udache\\.com\\/gulfstream\\/passenger-center\\/v2\\/other\\/pInTripLayout",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

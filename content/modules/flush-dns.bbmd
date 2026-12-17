@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Flush DNS",
+  "description": "快速清除Surge的DNS缓存",
+  "scripts": {
+    "generic": [
+      {
+        "name": "FlushDNS",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Flush-DNS/Moore/Flush-DNS.js",
+        "timeout_ms": 10000,
+        "argument": "title=DNS Flush&icon=cube&color=#AFE59A&server=false"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "FlushDNS",
+      "script": "FlushDNS",
+      "update_interval": 600
+    }
+  ]
+}

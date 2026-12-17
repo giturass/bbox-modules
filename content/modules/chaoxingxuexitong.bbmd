@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "超星学习通",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "learn.chaoxing.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/learn\\.chaoxing\\.com\\/apis\\/service\\/appConfig\\?",
+        "action": "reject"
+      }
+    ]
+  }
+}

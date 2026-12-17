@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "天天看看",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-tiantiankankan-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "biz5.kankan.com",
+              "distf.kankan.com",
+              "float.kankan.com",
+              "kkpgv.kankan.com",
+              "kkpgv2.kankan.com",
+              "cpm.cm.kankan.com",
+              "count.cpm.cm.kankan.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-tiantiankankan-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

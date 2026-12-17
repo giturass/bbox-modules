@@ -1,0 +1,35 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Network Info Panel",
+  "description": "详细的显示你当前的网络信息",
+  "dns": {
+    "rules": [
+      {
+        "domain": "ip-api.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "ip-api.com. 60 IN A 208.95.112.1"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "generic": [
+      {
+        "name": "net-info-panel.js",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Network-Info/Moore/Network-Info.js",
+        "timeout_ms": 30000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "NetInfoPanel",
+      "style": "info",
+      "script": "net-info-panel.js",
+      "update_interval": 1
+    }
+  ]
+}

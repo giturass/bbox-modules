@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "DNSPod-DoH",
+  "description": "使用腾讯DNS-over-HTTPS (DoH)",
+  "dns": {
+    "servers": [
+      {
+        "tag": "bbox-dnspod-doh-dns-1",
+        "type": "udp",
+        "server": "119.29.29.29"
+      },
+      {
+        "tag": "bbox-dnspod-doh-dns-2",
+        "type": "udp",
+        "server": "223.5.5.5"
+      },
+      {
+        "tag": "bbox-dnspod-doh-dns-3",
+        "type": "https",
+        "server": "doh.pub",
+        "path": "/dns-query"
+      }
+    ],
+    "rules": [
+      {
+        "domain": "miwifi.com",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "miwifi.com. 60 IN A 192.168.31.1"
+        ]
+      }
+    ]
+  }
+}

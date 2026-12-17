@@ -1,0 +1,11 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "万达电影",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "misc-api-prd-mx.wandafilm.com"
+    ]
+  }
+}

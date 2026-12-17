@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Threads 圖片修復",
+  "description": "只對電腦網頁版有效。 v20250324",
+  "mitm": {
+    "hosts": [
+      "*.cdninstagram.com",
+      "*.fbcdn.net"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https://(.*).(fbcdn.net|cdninstagram.com)/(.*)",
+        "phase": "response",
+        "operation": "replace",
+        "header": "cross-origin-resource-policy",
+        "value": "cross-origin"
+      }
+    ]
+  }
+}

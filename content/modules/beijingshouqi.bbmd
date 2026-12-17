@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "北京首汽",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "gateway.shouqiev.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/gateway\\.shouqiev\\.com\\/fsda\\/app\\/bootImage\\.json",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WeChat公众号屏蔽小程序广告",
+  "description": "WeChat公众号屏蔽小程序广告，不影响获得奖励",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-wechatantiad-reject",
+        "rules": [
+          {
+            "domain": [
+              "wxa.wxs.qq.com",
+              "wximg.wxs.qq.com",
+              "wxsmw.wxs.qq.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-wechatantiad-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "wxa.wxs.qq.com",
+      "wximg.wxs.qq.com",
+      "wxsmw.wxs.qq.com"
+    ]
+  }
+}

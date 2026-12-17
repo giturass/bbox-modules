@@ -1,0 +1,48 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷我增强模组",
+  "description": "酷我广告屏蔽与会员解锁",
+  "mitm": {
+    "hosts": [
+      "mobilead.kuwo.cn",
+      "rich.kuwo.cn",
+      "*.kwcdn.kuwo.cn",
+      "vip1.kuwo.cn",
+      "musicpay.kuwo.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/rich\\.kuwo\\.cn\\/AdService\\/kaiping\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.kwcdn\\.kuwo\\.cn\\/star\\/upload\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mobilead\\.kuwo\\.cn\\/EcomResourceServer\\/adBubble\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/musicpay\\.kuwo\\.cn\\/music\\.pay\\?uid\\=\\d+",
+        "action": "302",
+        "replacement": "http://musicpay.kuwo.cn/music.pay?uid=1"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "酷我vip解锁",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Kuwo.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/vip1\\.kuwo\\.cn\\/(vip\\/v2\\/user\\/vip|vip\\/spi/mservice)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

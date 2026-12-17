@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "国家医保服务平台",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "fuwu.nhsa.gov.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/fuwu\\.nhsa\\.gov\\.cn\\/ebus\\/fuwu\\/api\\/base\\/cms\\/iep\\/web\\/cms\\/hmpgcfg\\/queryAppHmpgCfgByApp",
+        "action": "reject"
+      }
+    ]
+  }
+}

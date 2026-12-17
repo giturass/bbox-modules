@@ -1,0 +1,63 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " iRingo: 🗺️ Maps",
+  "description": "自定义 Maps app\\n添加国际版功能\\n自定义服务版本",
+  "mitm": {
+    "hosts": [
+      "configuration.ls.apple.com",
+      "gspe35-ssl.ls.apple.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "🗺️ Maps.config.defaults.request",
+        "script_path": "https://github.com/NSRingo/GeoServices/releases/download/v4.6.1/request.bundle.js",
+        "argument": "GeoManifest.Dynamic.Config.CountryCode=\"CN\"&UrlInfoSet.Dispatcher=\"AutoNavi\"&UrlInfoSet.Directions=\"AutoNavi\"&UrlInfoSet.RAP=\"Apple\"&UrlInfoSet.LocationShift=\"AUTO\"&TileSet.Earth=\"AUTO\"&TileSet.Roads=\"AUTO\"&TileSet.Satellite=\"AUTO\"&Storage=\"Argument\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/configuration\\.ls\\.apple\\.com\\/config\\/defaults",
+        "phase": "request"
+      },
+      {
+        "name": "🗺️ Maps.config.defaults.response",
+        "script_path": "https://github.com/NSRingo/GeoServices/releases/download/v4.6.1/response.bundle.js",
+        "argument": "GeoManifest.Dynamic.Config.CountryCode=\"CN\"&UrlInfoSet.Dispatcher=\"AutoNavi\"&UrlInfoSet.Directions=\"AutoNavi\"&UrlInfoSet.RAP=\"Apple\"&UrlInfoSet.LocationShift=\"AUTO\"&TileSet.Earth=\"AUTO\"&TileSet.Roads=\"AUTO\"&TileSet.Satellite=\"AUTO\"&Storage=\"Argument\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/configuration\\.ls\\.apple\\.com\\/config\\/defaults",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "🗺️ Maps.config.announcements.request",
+        "script_path": "https://github.com/NSRingo/GeoServices/releases/download/v4.6.1/request.bundle.js",
+        "argument": "GeoManifest.Dynamic.Config.CountryCode=\"CN\"&UrlInfoSet.Dispatcher=\"AutoNavi\"&UrlInfoSet.Directions=\"AutoNavi\"&UrlInfoSet.RAP=\"Apple\"&UrlInfoSet.LocationShift=\"AUTO\"&TileSet.Earth=\"AUTO\"&TileSet.Roads=\"AUTO\"&TileSet.Satellite=\"AUTO\"&Storage=\"Argument\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/gspe35-ssl\\.ls\\.apple\\.(com|cn)\\/config\\/announcements",
+        "phase": "request"
+      },
+      {
+        "name": "🗺️ Maps.config.announcements.response",
+        "script_path": "https://github.com/NSRingo/GeoServices/releases/download/v4.6.1/response.bundle.js",
+        "argument": "GeoManifest.Dynamic.Config.CountryCode=\"CN\"&UrlInfoSet.Dispatcher=\"AutoNavi\"&UrlInfoSet.Directions=\"AutoNavi\"&UrlInfoSet.RAP=\"Apple\"&UrlInfoSet.LocationShift=\"AUTO\"&TileSet.Earth=\"AUTO\"&TileSet.Roads=\"AUTO\"&TileSet.Satellite=\"AUTO\"&Storage=\"Argument\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/gspe35-ssl\\.ls\\.apple\\.(com|cn)\\/config\\/announcements",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "🗺️ Maps.geo_manifest.dynamic.config.request",
+        "script_path": "https://github.com/NSRingo/GeoServices/releases/download/v4.6.1/request.bundle.js",
+        "argument": "GeoManifest.Dynamic.Config.CountryCode=\"CN\"&UrlInfoSet.Dispatcher=\"AutoNavi\"&UrlInfoSet.Directions=\"AutoNavi\"&UrlInfoSet.RAP=\"Apple\"&UrlInfoSet.LocationShift=\"AUTO\"&TileSet.Earth=\"AUTO\"&TileSet.Roads=\"AUTO\"&TileSet.Satellite=\"AUTO\"&Storage=\"Argument\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/gspe35-ssl\\.ls\\.apple\\.(com|cn)\\/geo_manifest\\/dynamic\\/config",
+        "phase": "request"
+      },
+      {
+        "name": "🗺️ Maps.geo_manifest.dynamic.config.response",
+        "script_path": "https://github.com/NSRingo/GeoServices/releases/download/v4.6.1/response.bundle.js",
+        "argument": "GeoManifest.Dynamic.Config.CountryCode=\"CN\"&UrlInfoSet.Dispatcher=\"AutoNavi\"&UrlInfoSet.Directions=\"AutoNavi\"&UrlInfoSet.RAP=\"Apple\"&UrlInfoSet.LocationShift=\"AUTO\"&TileSet.Earth=\"AUTO\"&TileSet.Roads=\"AUTO\"&TileSet.Satellite=\"AUTO\"&Storage=\"Argument\"&LogLevel=\"WARN\"",
+        "pattern": "^https?:\\/\\/gspe35-ssl\\.ls\\.apple\\.(com|cn)\\/geo_manifest\\/dynamic\\/config",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

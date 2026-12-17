@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "面板-网络测速",
+  "description": "快速测试下行速率与延迟",
+  "scripts": {
+    "generic": [
+      {
+        "name": "Speed",
+        "script_path": "https://raw.githubusercontent.com/cc63/Surge/main/Module/Panel/Speed/Moore/Speed.js",
+        "argument": "title=网速测试&iconfast=bolt&iconmid=hare&iconslow=tortoise&colorlow=#06D6A0&colormid=#FFD166&colorhigh=#EF476F&mb=3"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Speed",
+      "script": "Speed"
+    }
+  ]
+}

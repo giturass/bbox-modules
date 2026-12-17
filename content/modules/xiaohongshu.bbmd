@@ -1,0 +1,226 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "小红书",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-xiaohongshu-reject",
+        "rules": [
+          {
+            "domain": [
+              "ads-img-qc.xhscdn.com",
+              "ads-video-al.xhscdn.com",
+              "ads-video-qc.xhscdn.com",
+              "t-ads.xiaohongshu.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-xiaohongshu-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "edith.xiaohongshu.com",
+      "www.xiaohongshu.com",
+      "ci.xiaohongshu.com",
+      "rec.xiaohongshu.com",
+      "so.xiaohongshu.com",
+      "edith.rnote.com",
+      "www.rnote.com",
+      "ci.rnote.com",
+      "so.rnote.com",
+      "rec.rnote.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v1\\/surprisebox\\/(?:get_style|open|submit_action)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.(xiaohongshu|rnote)\\.com\\/api\\/marketing\\/box\\/trigger\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/note\\/guide\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/note\\/detailfeed\\/preload\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/guide\\/user_banner",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/(v\\d+\\/ads\\/resource|v\\d+\\/hey\\/\\w+\\/hey_gallery)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ci\\.(xiaohongshu|rnote)\\.com\\/system_config\\/watermark",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "小红书搜索页",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/search\\/(banner|hot)_list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书搜索页",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/search\\/(hint|trending)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书搜索页",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(so|edith)\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/search\\/notes\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书开屏广告",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/system_service\\/config\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书开屏广告",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/system_service\\/splash_config",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书详情页",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/note\\/widgets",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书图片视频水印",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(edith|rec|www)\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/note\\/(imagefeed|live_photo\\/save)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书图片视频水印",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(edith|rec|www)\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v\\d+\\/(followfeed|homefeed)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书图片视频水印",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(edith|rec|www)\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/(v2\\/note\\/feed|v3\\/note\\/videofeed)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书图片视频水印",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(edith|rec|www)\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/(v4\\/note\\/videofeed|v10\\/note\\/video\\/save)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书评论区去水印存储",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/(v5\\/note\\/comment\\/list|v3\\/note\\/comment\\/sub_comments)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "小红书评论区去水印下载",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/edith\\.(xiaohongshu|rnote)\\.com\\/api\\/sns\\/v1\\/interaction\\/comment\\/video\\/download\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

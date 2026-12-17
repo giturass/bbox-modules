@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "出门天气卡",
+  "description": "出门天气卡：显示当前天气与体感、今日高低温、降水概率与雨量、湿度风力、紫外线、空气质量、日出日落、气压能见度阵风及未来 6 小时逐时预报，并给出雨伞、穿衣、运动、体感四项出门指数；每天 07:30 推送摘要。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "going-out-weather-cron",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/going-out-weather.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 45000,
+        "argument": "-|true|-|50",
+        "cron": "30 7 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "going-out-weather-panel",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/going-out-weather.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 45000,
+        "argument": "-|true|-|50"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "出门天气卡",
+      "title": "出门天气卡",
+      "content": "尚未填写城市\\n\\n打开模块 → 参数 → 城市\\n可填城市名、经纬度或 自动\\n例：杭州 / 30.94,118.75 / 自动",
+      "style": "info",
+      "script": "going-out-weather-panel",
+      "update_interval": 1800
+    }
+  ]
+}

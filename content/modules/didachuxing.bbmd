@@ -1,0 +1,57 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "嘀嗒出行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "capis*.didapinche.com",
+      "adx-cn.anythinktech.com",
+      "www.didapinche.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/capis(-\\d)?\\.didapinche\\.com\\/adbase",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/capis(-\\d)?\\.didapinche\\.com\\/ad\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/adx-cn\\.anythinktech\\.com\\/bid",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/capis(-?\\w*)?\\.didapinche\\.com\\/publish\\/api\\/upgrade",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.didapinche\\.com\\/app\\/adstat\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

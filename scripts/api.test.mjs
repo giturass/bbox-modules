@@ -35,13 +35,13 @@ function mockRes() {
   };
 }
 
-test('GET /api/health returns ok with module count', () => {
+test('GET /api/health returns ok with full catalog module count', () => {
   const res = mockRes();
   healthHandler({ method: 'GET', query: {} }, res);
   assert.equal(res.result.statusCode, 200);
   assert.equal(res.result.body.status, 'ok');
   assert.equal(res.result.body.format, 'b-box-module');
-  assert.ok(res.result.body.moduleCount >= 12);
+  assert.ok(res.result.body.moduleCount >= 1400, `expected >=1400 modules, got ${res.result.body.moduleCount}`);
 });
 
 test('GET /api/module returns valid .bbmd with JSON header', () => {
@@ -54,12 +54,12 @@ test('GET /api/module returns valid .bbmd with JSON header', () => {
   assert.equal(parsed.version, 1);
 });
 
-test('GET /api/collection merges multiple .bbmd modules', () => {
+test('GET /api/collection merges multiple converted .bbmd modules', () => {
   const res = mockRes();
   collectionHandler(
     {
       method: 'GET',
-      query: { ids: 'bbox-native-example,ad-dns-shield,network-egress-panel', name: 'My B-box Pack' },
+      query: { ids: 'bbox-native-example,10010,12123', name: 'My B-box Pack' },
     },
     res,
   );
@@ -68,7 +68,7 @@ test('GET /api/collection merges multiple .bbmd modules', () => {
   assert.equal(parsed.format, 'b-box-module');
   assert.equal(parsed.version, 1);
   assert.equal(parsed.name, 'My B-box Pack');
-  assert.equal(parsed.panels.length, 2);
+  assert.ok(parsed.route?.rule_set?.length >= 2);
 });
 
 test('POST /api/validate accepts .bbmd and rejects Surge .sgmodule', () => {

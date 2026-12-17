@@ -1,0 +1,319 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "微博净化",
+  "description": "微博官方App净化",
+  "mitm": {
+    "hosts": [
+      "*.uve.weibo.com",
+      "*api.weibo.cn",
+      "*api.weibo.com",
+      "h5.sinaimg.cn",
+      "new.vip.weibo.cn",
+      "*.sc.weibo.com",
+      "captcha.weibo.com",
+      "wx*.sinaimg.cn",
+      "js.t.sinajs.cn",
+      "*.e.weibo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/.+\\/wbts\\.png$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\/licai\\.png$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\/3fc\\.png$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\/pull-flv-(.*)\\.douyincdn\\.com\\/stage\\/.+\\.flv",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/NavigationBar_Video_Icon_Live_Normal\\.png$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.sinaimg\\.cn\\/.+\\/(.*)?(fish|redicon|redpacket)(.*)?\\.(png|jpg|jpeg|gif)$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.sinaimg\\.cn\\/.+\\/lipin_dongtu\\.gif$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/m\\/taskcenter",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/m\\/taskcenter\\/js\\/vendor\\.+\\.js$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/m\\/taskcenter\\/js\\/app\\.+\\.js$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/m\\/taskcenter\\/js\\/0\\.+\\.js$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/m\\/taskcenter\\/js\\/index\\.lazy\\.+\\.js$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/m\\/taskcenter\\/js\\/app\\.+\\.js$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/m\\/taskcenter\\/js\\/vendor\\.+\\.js$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/captcha\\.weibo\\.com\\/static\\/js\\/jigsawLock\\.min\\.js$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/wx[0-9]\\.sinaimg\\.cn\\/large\\/.+\\.gif$",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/fhy_dongtu\\.gif$",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Weibo/hy_dongtu.gif"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/bianjijiantou\\.png$",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Weibo/jiantougaocheng.png"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/Vip\\.png$",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Weibo/avatar_vip_golden.png"
+      },
+      {
+        "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/vip[0-9]_default\\.png$",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Weibo/feed_icon_100vip_7_default.png"
+      },
+      {
+        "pattern": "^https?:\\/\\/luck\\.sc\\.weibo\\.com\\/aj\\/Action\\/indexInfo$",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/new\\.vip\\.weibo\\.c(n|om)\\/aj\\/vipcenter\\/popalert",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/new\\.vip\\.weibo\\.c(n|om)\\/aj\\/vipcenter\\/userdata",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/unread_hot_timeline\\?gsid=",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/device\\/get",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Weibo/getDevice.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/search\\/container_discover\\?gsid=",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/huati\\/discovery_home_bottom_getdotinfo",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/huati\\/discovery_home_bottom_channel_list",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/unread_topic_timeline",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_timeline_topic",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/carrier\\/get\\/info",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Weibo/carrier.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/shop\\.sc\\.weibo\\.com\\/aj\\/h5\\/order\\/prolist",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/video\\/redpacket",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/video\\/community_tab",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/multimedia\\/playback\\/batch_get",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/multimedia\\/video\\/comments\\/get_comments_order_by_hot",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/video\\/tiny_stream_channel_list",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/video\\/tiny_stream_video_list",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/letsgo\\.e\\.weibo\\.com\\/stracker\\/fe\\/report",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/multimedia\\/video\\/red_package\\/grow_follower\\/active_uids",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/client\\/tabbar",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/push\\/daily",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/page\\/get_fragment",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/push\\/active",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.weibo\\.cn\\/c\\/checkin",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/video\\/machine",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/fastimage\\.uve\\.weibo\\.com\\/interface\\/sdk\\/getad\\.php$",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Weibo/fastimage.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/actionpro\\.php",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdkclick\\.uve\\.weibo\\.com\\/interface\\/sdk\\/sdkclick\\.php",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/sdkconfig\\.php",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/hot\\/repost_daily",
+        "data_type": "text",
+        "data": "https://hub.nange.cn/Mock/Blank/Blank_Dict.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "主页",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Profile.js",
+        "pattern": "^https?:\\/\\/api\\.weibo\\.cn\\/2\\/profile\\?gsid=",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "个人信息",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/UserShow.js",
+        "pattern": "^https?:\\/\\/api\\.weibo\\.cn\\/2\\/users\\/(show|relation)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "消息列表",
+        "script_path": "https://hub.nan.ge/Script/Weibo/Message.js",
+        "pattern": "^https?:\\/\\/api\\.weibo\\.cn\\/2\\/(direct_messages\\/user_list|messageflow\\/notice)\\?gsid=",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Spec/Weibo/Moore/Weibo.js",
+        "pattern": "^https?://m?api\\.weibo\\.c(n|om)/2/(profile/(me|statuses)|searchall|statuses/(unread_hot_timeline|extend|video_mixtimeline)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|container/get_item)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "开屏",
+        "script_path": "https://hub.nan.ge/Script/Weibo/Launch.js",
+        "pattern": "^https?://(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博信息流",
+        "script_path": "https://hub.nange.cn/Script/Weibo/Timeline.js",
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)/2/(statuses/(unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist|wbox\\/.+\\/createrIndex|st_videos\\/tiny\\/effect\\/shoot_display_config)|video/tiny_stream_video_list|photo/info|remind/unread_count|search/finder|search/container_timeline|!\\/huati\\/discovery_home_bottom_channel_list|statuses\\/unread_topic_timeline)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "微博钱包订单",
+        "script_path": "https://hub.nange.cn/Script/Weibo/Wallet.js",
+        "pattern": "(^https?:\\/\\/js\\.t\\.sinajs\\.cn\\/c2p\\/sam\\/frontend\\/assets\\/walletcache\\.json|^https?:\\/\\/pay\\.sc\\.weibo\\.com\\/api\\/client\\/sdk\\/app\\/indexnew\\/(index|person)|^https?:\\/\\/shop\\.sc\\.weibo\\.com\\/aj\\/h5\\/order\\/center)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

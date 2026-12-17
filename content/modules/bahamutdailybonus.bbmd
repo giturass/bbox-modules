@@ -1,0 +1,17 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🐻 巴哈姆特 [签到]",
+  "description": "每日定时签到，包含主站签到、公会签到、动画疯答题等；模块参数可调整签到时间。\\n使用前需要进入BoxJs填写账号密码，BoxJs订阅链接可查看脚本注释。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "巴哈姆特[签到]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bahamut/BahamutDailyBonus.js",
+        "script_update_interval": 0,
+        "timeout_ms": 300000,
+        "cron": "20 8 * * *"
+      }
+    ]
+  }
+}

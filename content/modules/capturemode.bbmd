@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "captureMode",
+  "description": "开启 MitM All Hostnames & 抓取流量",
+  "scripts": {
+    "generic": [
+      {
+        "name": "captureMode",
+        "script_path": "https://raw.githubusercontent.com/zZPiglet/Task/master/asset/captureMode.js",
+        "timeout_ms": 10000,
+        "argument": "title=CaptureMode&icon=tray.and.arrow.down&color1=#008080&color2=#efc56f&color3=#994714&showHostname=false"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "captureMode",
+      "script": "captureMode",
+      "update_interval": 43200
+    }
+  ]
+}

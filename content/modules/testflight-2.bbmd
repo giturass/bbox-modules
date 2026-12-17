@@ -1,0 +1,11 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TestFlight 解锁",
+  "description": "解除 TestFlight 区域限制",
+  "mitm": {
+    "hosts": [
+      "testflight.apple.com"
+    ]
+  }
+}

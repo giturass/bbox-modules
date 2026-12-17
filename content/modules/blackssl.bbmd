@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "BlackSSL",
+  "description": "BlackSSL Panel",
+  "scripts": {
+    "generic": [
+      {
+        "name": "blackssl",
+        "script_path": "https://raw.githubusercontent.com/yxjxx/Maintaining-Scripts/master/js/blackssl.js"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "blackssl",
+      "title": "剩余流量查询",
+      "content": "请刷新",
+      "script": "blackssl",
+      "update_interval": 300
+    }
+  ]
+}

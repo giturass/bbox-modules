@@ -1,0 +1,44 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Surge 运行监控",
+  "description": "Surge 运行监控卡片：显示运行时长、启动时间、配置重载、物理内存、采样峰值与活动连接；20 秒内连点两次刷新才会重启引擎。需 Surge iOS 6 以上并开启 http-api-mcp。",
+  "scripts": {
+    "event": [
+      {
+        "name": "Surge 运行时长-记录启动",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/surge-runtime-panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "record",
+        "event": "engine-started"
+      },
+      {
+        "name": "Surge 运行时长-记录重载",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/surge-runtime-panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "record",
+        "event": "profile-reloaded"
+      }
+    ],
+    "generic": [
+      {
+        "name": "Surge 运行监控",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/surge-runtime-panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 15000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Surge 运行监控",
+      "title": "Surge 运行监控",
+      "content": "正在读取运行时长与内存…\\n\\n自动刷新只监控。\\n手动重启：20 秒内连续点两次右上角刷新。",
+      "style": "info",
+      "script": "Surge 运行监控",
+      "update_interval": 60
+    }
+  ]
+}

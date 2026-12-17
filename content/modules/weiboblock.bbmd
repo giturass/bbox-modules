@@ -1,0 +1,59 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Weibo",
+  "description": "Weibo app removes ad.",
+  "mitm": {
+    "hosts": [
+      "api.weibo.cn",
+      "mapi.weibo.com",
+      "sdkapp.uve.weibo.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "weibo_comment",
+        "script_path": "https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_comment.js",
+        "pattern": "^https://(api\\.weibo\\.cn|mapi\\.weibo\\.com)/2/comments/build_comments\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "weibo_statuses",
+        "script_path": "https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_statuses.js",
+        "pattern": "^https://(api\\.weibo\\.cn|mapi\\.weibo\\.com)/2/(statuses/unread_hot_timeline|statuses/friends/timeline|video/tiny_stream_video_list|statuses/unread_friends_timeline)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "weibo_cardlist",
+        "script_path": "https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_cardlist.js",
+        "pattern": "^https://(api\\.weibo\\.cn|mapi\\.weibo\\.com)/2/(searchall|page)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "weibo_cardlist_discover",
+        "script_path": "https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_cardlist_discover.js",
+        "pattern": "^https://(api\\.weibo\\.cn|mapi\\.weibo\\.com)/2/cardlist\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "weibo_statuses_extend",
+        "script_path": "https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_statuses_extend.js",
+        "pattern": "^https://(api\\.weibo\\.cn|mapi\\.weibo\\.com)/2/statuses/extend\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "weibo_sdkad",
+        "script_path": "https://raw.githubusercontent.com/yjqiang/surge_scripts/main/scripts/weibo/weibo_sdkad.js",
+        "pattern": "^https://sdkapp\\.uve\\.weibo\\.com/interface/sdk/sdkad\\.php$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

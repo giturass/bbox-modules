@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "蝦皮每日自動簽到2",
+  "description": "每天早上自動簽到2。 v20230519",
+  "mitm": {
+    "hosts": [
+      "games-dailycheckin.shopee.tw"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "[蝦皮]取得簽到資訊",
+        "script_path": "https://kinta.ma/surge/scripts/shopee_get_checkin.js",
+        "pattern": "^https:\\/\\/games-dailycheckin\\.shopee\\.tw\\/mkt\\/coins\\/api\\/v2\\/checkin_new$",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "[蝦皮]每日簽到",
+        "script_path": "https://kinta.ma/surge/scripts/shopee_checkin.js",
+        "timeout_ms": 5000,
+        "cron": "16 0 * * *"
+      }
+    ]
+  }
+}

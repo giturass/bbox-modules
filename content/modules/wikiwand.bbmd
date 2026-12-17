@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Wikiwand",
+  "description": "Wikipedia to Wikiwand",
+  "mitm": {
+    "hosts": [
+      "*.wikipedia.org",
+      "*.wikiwand.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https://zh.(m.)?wikipedia.org/zh(-\\w*)?(?=/)",
+        "action": "302",
+        "replacement": "https://www.wikiwand.com/zh$2"
+      },
+      {
+        "pattern": "^https://(\\w*).(m.)?wikipedia.org/wiki",
+        "action": "302",
+        "replacement": "https://www.wikiwand.com/$1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "数盟 (Shuzilm)",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-shuzilm-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "shuzilm.cn",
+              "api.shuzilm.cn",
+              "daa.shuzilm.cn",
+              "dai.shuzilm.cn",
+              "stream.shuzilm.cn"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-shuzilm-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

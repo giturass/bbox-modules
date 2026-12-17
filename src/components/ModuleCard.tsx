@@ -1,6 +1,7 @@
 import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertTriangle,
   Check,
   Code2,
   Copy,
@@ -108,6 +109,15 @@ export const ModuleCard = memo(function ModuleCard({
               <span className="inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--line-accent-28)] bg-[var(--tint-accent-12)] px-1.5 py-[3px] text-[10px] leading-none text-accent-soft">
                 <Sparkles className="size-2.5" strokeWidth={2} />
                 {t('精选')}
+              </span>
+            )}
+            {module.health === 'broken' && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--line-danger-35)] bg-[var(--tint-danger-10)] px-1.5 py-0.5 text-[9.5px] leading-none text-danger"
+                title="上游脚本链接检查存在异常，使用前请确认脚本地址可达"
+              >
+                <AlertTriangle className="size-2.5" strokeWidth={2.2} />
+                脚本失效
               </span>
             )}
           </div>

@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯游戏社区",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "static.gameplus.qq.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/static\\.gameplus\\.qq\\.com\\/img\\/\\d{10}-\\d{4}$",
+        "action": "reject"
+      }
+    ]
+  }
+}

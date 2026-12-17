@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AcFun",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "aes.acfun.cn",
+      "api-new.app.acfun.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/aes\\.acfun\\.cn\\/s\\?adzones",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-new\\.app\\.acfun\\.cn\\/rest\\/app\\/flash\\/screen\\/",
+        "action": "reject"
+      }
+    ]
+  }
+}

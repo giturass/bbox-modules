@@ -1,0 +1,175 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "喜马拉雅净化",
+  "description": "去广告、修改会员标识（完全自慰）、限时破解会员",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-ximalaya-reject",
+        "rules": [
+          {
+            "domain": [
+              "gslbali.ximalaya.com",
+              "gslbtx.ximalaya.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-ximalaya-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.ximalaya.com",
+      "47.100.227.85",
+      "61.164.145.12",
+      "61.172.194.185",
+      "61.172.194.186",
+      "106.41.204.126",
+      "112.80.180.72",
+      "112.98.170.228",
+      "112.99.146.108",
+      "114.80.99.*",
+      "118.25.119.177",
+      "180.153.140.*",
+      "180.153.250.*",
+      "180.153.255.*"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/xdcs-collector(hera)?\\.ximalaya\\.com\\/(api|nyx)\\/v1",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/mobile-playpage\\/view\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/chaos-notice-web\\/v1\\/message\\/preview\\/list",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/social-web\\/bottomTabs\\/dynamicEntrance\\/status",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.xmcdn\\.com\\/\\w{8}\\/\\w{4}-\\w{16}\\/.+gif$",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/(dog-portal\\/checkOld|(child-mobile\\/child|aged-mobile\\/aged)\\/mode\\/query)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/discovery-feed\\/isShowUserGiftPendant",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/mobile-user\\/unread",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/mobile-user\\/minorProtection\\/pop",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/collector\\/xl\\/v\\d",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/butler-portal\\/versionCheck",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(adse\\.wsa|adse|adbehavior)\\.ximalaya\\.com\\/.*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/mobile\\/discovery\\/v\\d\\/location",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/api\\/v\\d\\/adRealTime",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/ting\\/(loading|feed|home)?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.*\\.ximalaya\\.com\\/discovery-feed\\/focus\\/queryF",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\.*linkeye-cloud\\/checkIP",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.taobao\\.com\\/help\\/getip\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\.*audid-api\\.taobao\\.com",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/passport(ws)?\\.ximalaya\\.com\\/user-http-app\\/v1\\/token\\/refresh",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "专辑音频",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js",
+        "pattern": "^https?:\\/\\/(mobile(hera)?|m(ob)?wsa|m)\\.ximalaya\\.com\\/mobile(-user\\/v\\d\\/homePage|-playpage\\/(track\\/v\\d\\/baseInfo|playpage\\/(tabs\\/v\\d|recommend(\\/resource\\/allocation|ContentV\\d)))|\\/(album\\/paid\\/info|playlist\\/album\\/new)|\\/v\\d\\/album\\/track)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "会员页",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js",
+        "pattern": "^https?:\\/\\/(mobile(hera)?|m(ob)?wsa|m)\\.ximalaya\\.com\\/business-vip-(presale-mobile-web\\/page|level-h5-web\\/api\\/(gift\\/detail|profile)|welfare-mobile-web\\/welfare\\/module\\/exclusive\\/list)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "发现页",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js",
+        "pattern": "^https?:\\/\\/(mobile(hera)?|m(ob)?wsa|m)\\.ximalaya\\.com\\/discovery-(category\\/customCategories|feed\\/v\\d\\/(freeListenTab\\/queryCardList|mix)|ranking-web\\/v\\d\\/ranking\\/concreteRankList)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "杂项",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js",
+        "pattern": "^https?:\\/\\/(mobile(hera)?|m(ob)?wsa|m)\\.ximalaya\\.com\\/(browsing-history-business\\/browsing\\/history\\/query|focus-mobile\\/focusPic\\/info|nyx\\/history\\/query\\/(detail|id\\/list)|product\\/detail\\/v\\d\\/basicInfo\\/dynamic|subscribe\\/v\\d\\/subscribe\\/comprehensive\\/rank|vip\\/(feed\\/v1\\/mix|v\\d\\/recommand))",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "搜索推荐",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly.js",
+        "pattern": "^https?:\\/\\/search(wsa)?\\.ximalaya\\.com\\/(hub\\/)?(guideWordV\\d|hotWord(V\\d|Billboard\\/card))",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "解锁会员",
+        "script_path": "https://raw.githubusercontent.com/ClydeTime/Surge/main/Script/XMLY/xmly_ck.js",
+        "pattern": "^https?:\\/\\/(mobile(hera)?|m(ob)?wsa)\\.ximalaya\\.com\\/(mobile-playpage\\/track|mobile\\/quickplay)",
+        "phase": "request"
+      }
+    ]
+  }
+}

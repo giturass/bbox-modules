@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "QQ浏览器",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "us.l.qq.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/us\\.l\\.qq\\.com\\/exapp\\?spsa=\\d",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷我会员",
+  "description": "解锁酷我年费会员",
+  "mitm": {
+    "hosts": [
+      "vip1.kuwo.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "酷我年费会员",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Kuwo.js",
+        "pattern": "^https?:\\/\\/vip1\\.kuwo\\.cn\\/(vip\\/v2\\/user\\/vip|vip\\/spi/mservice)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

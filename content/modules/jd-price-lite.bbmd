@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "京东比价Lite",
+  "description": "京东、淘宝历史价格",
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "京东比价",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/jd_price_lite.js",
+        "pattern": "^https?://api\\.m\\.jd\\.com/client\\.action\\?functionId=(wareBusiness|serverConfig|basicConfig)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Filmix破解",
+  "description": "Filmix破解@anyeyey",
+  "mitm": {
+    "hosts": [
+      "appv2.filmix.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Filmix破解",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/refs/heads/main/Crack-Script/Filmix.js",
+        "script_update_interval": 0,
+        "pattern": "https:\\/\\/appv2\\.filmix\\.com\\.cn\\/api\\/v4\\/users",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍟 Fries: 💬 WeChat",
+  "description": "WeChat安全页面自动跳转",
+  "mitm": {
+    "hosts": [
+      "weixin110.qq.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "WeChat.mmspamsupport.response",
+        "script_path": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/js/WeChat.response.js",
+        "pattern": "^https?:\\/\\/weixin110\\.qq\\.com\\/cgi-bin\\/mmspamsupport-bin\\/newredirectconfirmcgi(\\?.*)?$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

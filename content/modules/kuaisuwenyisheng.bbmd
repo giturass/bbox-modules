@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "快速问医生",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-kuaisuwenyisheng-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ax.120ask.com",
+              "eclick.120ask.com",
+              "x.120ask.com",
+              "bdjs.120askimages.com",
+              "bdlm.120askimages.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-kuaisuwenyisheng-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

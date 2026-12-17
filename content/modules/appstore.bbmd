@@ -1,0 +1,17 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AppStore价格监控",
+  "description": "在boxjs中添加数据 boxjs：https://raw.githubusercontent.com/anyehttp/quantumult-x/main/boxjs/anye_boxjs.json  群组：https://t.me/+A1cOYwvOdeI4MWNl 频道：https://t.me/IPAs_share",
+  "scripts": {
+    "cron": [
+      {
+        "name": "AppStore价格监控",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/AppStore.js",
+        "script_update_interval": 0,
+        "timeout_ms": 120000,
+        "cron": "0 9 * * *"
+      }
+    ]
+  }
+}

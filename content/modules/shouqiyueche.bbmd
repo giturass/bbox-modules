@@ -1,0 +1,38 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "首汽约车",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "gw-passenger.01zhuanche.com",
+      "img.yun.01zhuanche"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/gw-passenger\\.01zhuanche\\.com\\/gw-passenger\\/zhuanche-passenger-token\\/leachtoken\\/webservice\\/homepage\\/queryADs",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gw-passenger\\.01zhuanche\\.com\\/gw-passenger\\/zhuanche-passengerController\\/notk\\/passenger\\/recommendADs",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/gw-passenger\\.01zhuanche\\.com\\/gw-passenger\\/car-rest\\/webservice\\/passenger\\/recommendADs",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.yun\\.01zhuanche\\.com\\/statics\\/app\\/advertisement\\/.+?-750-1334",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

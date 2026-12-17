@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "2345网址导航",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-2345webnavigation-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "dl.2345.com",
+              "download.2345.com",
+              "ggcode.2345.com",
+              "houtai.2345.com",
+              "jifen.2345.com",
+              "minipage.2345.com",
+              "wan.2345.com",
+              "zhushou.2345.com",
+              "tg.jifen.2345.com",
+              "update.minipage.2345.com",
+              "g.wan.2345.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-2345webnavigation-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

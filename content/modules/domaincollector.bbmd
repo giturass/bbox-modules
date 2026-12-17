@@ -1,0 +1,50 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Surge域名规则采集器",
+  "description": "本地采集命中域名并生成分流规则候选：按 60 秒合并同一域名的命中次数，提供管理页面查看与导出。无需 MITM；无法覆盖 IP 直连、预匹配或更早终结的规则，采集规则需放在普通规则最前，不会自动写入配置。",
+  "dns": {
+    "rules": [
+      {
+        "domain": "domain-collector.invalid",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "domain-collector.invalid. 60 IN A 127.0.0.1"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "DC管理",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/domain-collector-manager.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "pattern": "^http:\\/\\/domain-collector\\.invalid(?:\\/[^#]*)?$",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 131072
+      }
+    ],
+    "generic": [
+      {
+        "name": "DC本机授权",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/domain-collector-panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 5000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "DC本机管理",
+      "title": "Surge域名规则采集器",
+      "content": "尚未开始 · 刷新查看采集摘要\\n刷新后点通知进入管理页",
+      "style": "info",
+      "script": "DC本机授权",
+      "update_interval": 300
+    }
+  ]
+}

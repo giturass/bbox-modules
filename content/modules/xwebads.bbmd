@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "X(Twitter)网页版去广告",
+  "description": "移除网页版 X (Twitter) 广告。",
+  "mitm": {
+    "hosts": [
+      "x.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "X网页版去广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js",
+        "pattern": "^https?:\\/\\/x\\.com\\/i\\/api\\/graphql\\/[^\\/]+\\/(HomeTimeline|HomeLatestTimeline|TweetDetail)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "贴吧去广告(>=iOS15)",
+  "description": "260106;开屏广告;推荐和吧内帖子列表的直播及广告;详情页直播/关联商品/广告;看图模式广告;首页和帖子详情页右下角悬浮广告;部分吧内的置顶/最新中间的广告/head图片广告/head直播",
+  "mitm": {
+    "hosts": [
+      "tiebac.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "贴吧json",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/(tiebac|c\\.tieba)\\.baidu\\.com\\/(c\\/(s\\/sync|f\\/(ad\\/getSplashAd|frs\\/(page|threadlist|generalTabList)|pb\\/(pic)?page|excellent\\/personalized))$|tiebaads\\/commonbatch\\?)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "贴吧proto",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js",
+        "argument": "per_filter_video_thread=0",
+        "pattern": "^https?:\\/\\/(tiebac|c\\.tieba)\\.baidu\\.com\\/c\\/(b\\/ad\\/adBid|f\\/(frs\\/(page|threadlist|generalTabList)|ad\\/getFeedAd|pb\\/page|excellent\\/personalized))\\?cmd",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

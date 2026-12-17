@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "今日油价",
+  "description": "显示今日的油价信息, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/gasoline",
+  "scripts": {
+    "cron": [
+      {
+        "name": "gasolinePrice",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/Mine/gasoline/gasolinePrice.js",
+        "timeout_ms": 10000,
+        "cron": "10 10,17 * * *"
+      }
+    ]
+  }
+}

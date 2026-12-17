@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "定位 · 地区检测（iRingo）",
+  "description": "0.1.0 测试版。仅改写 Apple 网络地区检测，默认 US；引用官方 LocationServices v1.0.1 远程脚本。需脚本和 MITM 支持，安装时停用其他同类定位模块。",
+  "mitm": {
+    "hosts": [
+      "gspe1-ssl.ls.apple.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "📍 LocationService.pep.gcc.response",
+        "script_path": "https://github.com/NSRingo/LocationServices/releases/download/v1.0.1/response.bundle.js",
+        "argument": "GeoCountryCode=US&Dispatcher.Hybrid=false&LogLevel=WARN",
+        "pattern": "^https?:\\/\\/gspe1-ssl\\.ls\\.apple\\.com\\/pep\\/gcc",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

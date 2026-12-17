@@ -1,0 +1,33 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷6网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-ku6-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "st.vq.ku6.cn",
+              "addata.ku6.com",
+              "pvdata.ku6.com",
+              "static.ku6.com",
+              "gug.ku6cdn.com",
+              "vi1.ku6img.net",
+              "vi2.ku6img.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-ku6-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " Redirect Apple Maps to 🇨🇳CN",
+  "description": "只作用于Apple Maps，不修改定位服务和地区检测，可以通过搭配使用其他模块达成混合效果。",
+  "mitm": {
+    "hosts": [
+      "gspe35-ssl.ls.apple.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "(^https?:\\/\\/gspe\\d*-ssl\\.ls\\.apple\\.)(com|cn)(\\/.*)(country_code=[A-Z]{2})(.*)",
+        "action": "header",
+        "replacement": "$1$2$3country_code=CN$5"
+      },
+      {
+        "pattern": "(^https?:\\/\\/gspe\\d*-ssl\\.ls\\.apple\\.)(com|cn)(\\/.*)(environment=[a-z/-]{4,})(.*)",
+        "action": "header",
+        "replacement": "$1$2$3environment=prod-cn$5"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Advertising MITM",
+  "description": "分流规则中含有URL-REGEX类型的MITM模块",
+  "mitm": {
+    "hosts": [
+      "*.beacon.qq.com",
+      "*.gdt.qq.com",
+      "*.l.qq.com",
+      "ad*.sina.com",
+      "ad*.sina.com.cn",
+      "app.58.com",
+      "cdn-1rtb.caiyunapp.com",
+      "d*.sinaimg.cn",
+      "goblin.hupu.com",
+      "sa*.tuisong.baidu.com",
+      "sax*.sina.com.cn",
+      "update.pan.baidu.com"
+    ]
+  }
+}

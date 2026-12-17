@@ -1,0 +1,105 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度云",
+  "description": "百度云倍速播放",
+  "mitm": {
+    "hosts": [
+      "pan.baidu.com",
+      "afd.baidu.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/.*baidu\\.com\\/rest\\/.*\\/membership\\/proxy\\/guide",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/v\\d\\/(bchannel|welfare)\\/list",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/rest\\/.*\\/pcs\\/ad",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/api\\/activityentry",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https:\\/\\/pan\\.baidu\\.com\\/feed\\/hotlist",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https:\\/\\/pan\\.baidu\\.com\\/queryintent\\/queryhint",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https:\\/\\/pan\\.baidu\\.com\\/coins\\/center\\/notice",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "开屏广告",
+        "script_path": "https://gist.githubusercontent.com/ddgksf2013/f43026707830c7818ee3ba624e383c8d/raw/baiduCloud.adblock.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/pan\\.baidu\\.com\\/api\\/getsyscfg",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "baiduCloud.adblock",
+        "script_path": "https://gist.githubusercontent.com/ddgksf2013/f43026707830c7818ee3ba624e383c8d/raw/baiduCloud.adblock.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/afd\\.baidu\\.com\\/afd\\/entry",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "baiduCloud.adblock",
+        "script_path": "https://gist.githubusercontent.com/ddgksf2013/f43026707830c7818ee3ba624e383c8d/raw/baiduCloud.adblock.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/pan\\.baidu\\.com\\/rest\\/.*\\/membership\\/user\\?method=gamecenter",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "baiduCloud.adblock",
+        "script_path": "https://gist.githubusercontent.com/ddgksf2013/f43026707830c7818ee3ba624e383c8d/raw/baiduCloud.adblock.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/pan\\.baidu\\.com\\/feed\\/cardinfos",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "会员权益",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/BaiduCloud.js",
+        "pattern": "https:\\/\\/pan\\.baidu\\.com\\/rest\\/\\d\\.\\d\\/membership\\/user",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

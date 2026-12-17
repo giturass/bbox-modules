@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "是誰在講幹話",
+  "description": "https://github.com/tasi788/Whosis-Sayings",
+  "scripts": {
+    "generic": [
+      {
+        "name": "whosis_sayings_panel.js",
+        "script_path": "https://kinta.ma/surge/scripts/whosis_sayings_panel.js"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "WhosisSayingsPanel",
+      "style": "info",
+      "script": "whosis_sayings_panel.js",
+      "update_interval": 1
+    }
+  ]
+}

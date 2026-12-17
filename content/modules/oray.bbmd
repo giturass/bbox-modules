@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Oray",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "slapi.oray.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/slapi\\.oray\\.net\\/client\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/slapi\\.oray\\.net\\/adver",
+        "action": "reject"
+      }
+    ]
+  }
+}

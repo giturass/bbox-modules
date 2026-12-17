@@ -1,0 +1,73 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍿️ DualSubs: 🇳 Netflix β",
+  "description": "(BETA) Netflix字幕增强及双语模块",
+  "mitm": {
+    "hosts": [
+      "*.netflix.com",
+      "*.oca.nflxvideo.net"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "DualSubs.Netflix.msl_v1.cadmium.request",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Netflix/beta/js/Netflix.request.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/www\\.netflix\\.com\\/nq\\/msl_v1\\/cadmium\\/(pbo_manifests|pbo_licenses)\\/%5E1\\.0\\.0\\/router",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "DualSubs.Netflix.msl_v1.cadmium.response",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Netflix/beta/js/Netflix.response.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/www\\.netflix\\.com\\/nq\\/msl_v1\\/cadmium\\/(pbo_manifests|pbo_licenses)\\/%5E1\\.0\\.0\\/router",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "DualSubs.Netflix.msl.playapi.cadmium.request",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Netflix/beta/js/Netflix.request.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/www\\.netflix\\.com\\/msl\\/playapi\\/cadmium\\/(manifest|event|logblob)\\/1",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "DualSubs.Netflix.msl.playapi.cadmium.response",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Netflix/beta/js/Netflix.response.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/www\\.netflix\\.com\\/msl\\/playapi\\/cadmium\\/(manifest|event|logblob)\\/1",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "DualSubs.Netflix.msl.playapi.cadmium.request",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Netflix/beta/js/Netflix.request.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/logs\\.netflix\\.com\\/log\\/cadmium\\/logblob\\/1",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "DualSubs.Netflix.msl.playapi.cadmium.response",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Netflix/beta/js/Netflix.response.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/logs\\.netflix\\.com\\/log\\/cadmium\\/logblob\\/1",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "DualSubs.Netflix.Translate.Subtitles.response",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Universal/main/archive/js/v1.4/Translate.response.beta.js",
+        "argument": "Switch=true&Languages[0]=AUTO&Languages[1]=ZH&ShowOnly=false",
+        "debug": true,
+        "pattern": "^https?:\\/\\/(.+)\\.oca\\.nflxvideo\\.net\\/\\?o=\\d+&v=\\d+&e=\\d+&t=.+",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "京东",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-jd-com-reject",
+        "rules": [
+          {
+            "domain": [
+              "dns.jd.com"
+            ],
+            "domain_suffix": [
+              "jzt.jd.com",
+              "img-x.jd.com",
+              "du.jd.com",
+              "c-nfa.jd.com",
+              "cm.jd.com",
+              "jddebug.com",
+              "policy.jd.com",
+              "kepler.jd.com",
+              "bdsp.x.jd.com",
+              "keplerapi.jd.com",
+              "mapi.m.jd.com",
+              "ad.3.cn",
+              "jd.c-ptsp.com.cn"
+            ],
+            "ip_cidr": [
+              "101.124.19.122/32",
+              "2402:db40:5100:1011::5/128"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-jd-com-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api.m.jd.com",
+      "dns.jd.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=getWidgetV1052",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "京东",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.m\\.jd\\.com\\/client\\.action\\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

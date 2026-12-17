@@ -1,0 +1,339 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "汽水音乐",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-qishuimusic-reject",
+        "rules": [
+          {
+            "domain": [
+              "frontier-aweme-hl.snssdk.com",
+              "frontier-aweme.snssdk.com",
+              "frontier-quic-test.bytedance.com",
+              "mon.zijieapi.com",
+              "bds.snssdk.com",
+              "dm.bytedance.com",
+              "dm.pstatp.com",
+              "dm.toutiao.com",
+              "log.snssdk.com",
+              "s3a.pstatp.com",
+              "sdfp.snssdk.com",
+              "tosv.boe.byted.org",
+              "tosv.byted.org",
+              "extlog.snssdk.com",
+              "mssdk-bu.bytedance.com",
+              "toblog.ctobsnssdk.com",
+              "mssdk.volces.com",
+              "pangolin.snssdk.com",
+              "gromore.pangolin-sdk-toutiao.com"
+            ],
+            "domain_keyword": [
+              "-ad-sign.byteimg.com",
+              "log-api.pangolin-sdk-toutiao",
+              "-ad.byteoversea.com",
+              "video-cn.snssdk.com",
+              "asiad.byteactivity"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-qishuimusic-reject",
+        "action": "reject"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "amemv.com",
+        "domain_keyword": "api100-core-quic-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "amemv.com",
+        "domain_keyword": "api100-normal-quic-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "amemv.com",
+        "domain_keyword": "api100-normal-quic-aweme-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "amemv.com",
+        "domain_keyword": "api100-quic-core-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "amemv.com",
+        "domain_keyword": "api100-quic-normal-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": [
+          "snssdk.com",
+          "amemv.com"
+        ],
+        "domain_keyword": [
+          "frontier-aweme-",
+          "-ipa.",
+          "-ipainner.",
+          "-origin.",
+          "-ipainner-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "amemv.com",
+        "domain_keyword": "frontier100-aweme"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": "ma5-normal-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": "polaris5-normal-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "amemv.com",
+        "domain_keyword": "webcast100-ws-c-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": [
+          "snssdk.com",
+          "isnssdk.com",
+          "toutiaoapi.com",
+          "bytedance.com",
+          "zijieapi.com"
+        ],
+        "domain_keyword": [
+          "tnc",
+          "-bjlgy",
+          "-alisc",
+          "-aliec",
+          "-alisg"
+        ]
+      },
+      {
+        "action": "reject",
+        "port": 6443,
+        "ip_cidr": "110.249.199.75/32"
+      },
+      {
+        "action": "reject",
+        "port": 6443,
+        "ip_cidr": "111.225.147.191/32"
+      },
+      {
+        "action": "reject",
+        "port": 6443,
+        "ip_cidr": "111.63.61.101/32"
+      },
+      {
+        "action": "reject",
+        "port": 6443,
+        "ip_cidr": "220.243.141.0/32"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "byteimg.com",
+        "domain_keyword": "-ad-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "ibyteimg.com",
+        "domain_keyword": "-ttam-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": "ssdk-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "sgsnssdk.com",
+        "domain_keyword": "pangolin"
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-short.bytetos.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "v",
+          "-be-pack.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-be-pack.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "s",
+          "-fe-scm.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-ttcdn-tos.pstatp.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-static.i18n-pglstatp.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "if",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": [
+          "ads",
+          "normal"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-access-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-log-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-dual-event-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "sgsnssdk.com",
+        "domain_keyword": [
+          "api",
+          "pangolin"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": [
+          "ads",
+          "-normal-lq"
+        ]
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "webcast-open.douyin.com",
+      "beta-luna.douyin.com",
+      "ether-pack.pangolin-sdk-toutiao.com",
+      "api-access.pangolin-sdk-toutiao?.com",
+      "sf*-fe-tos.pglstatp-toutiao.com",
+      "lf-cdn-tos.bytescm.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^http:\\/\\/p\\d+-be-pack-sign\\.pglstatp-toutiao\\.com\\/(ad-app-package|web\\.business\\.image)\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/ether-pack\\.pangolin-sdk-toutiao\\.com\\/union\\/endcard\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api-access\\.pangolin-sdk-toutiao\\d?\\.com\\/api\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/sf\\d+-fe-tos\\.pglstatp-toutiao\\.com\\/obj\\/ad-pattern\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/lf-cdn-tos\\.bytescm\\.com\\/obj\\/static\\/ad\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/webcast-open\\.douyin\\.com\\/webcast\\/openapi\\/feed\\/\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/beta-luna\\.douyin\\.com\\/luna\\/commerce\\/v2\\/commerce_info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

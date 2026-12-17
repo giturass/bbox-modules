@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "蜗牛睡眠",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "snailsleep.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/snailsleep\\.net\\/snail\\/v\\d\\/adTask\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/snailsleep\\.net\\/snail\\/v\\d\\/screen\\/qn\\/get\\?",
+        "action": "reject"
+      }
+    ]
+  }
+}

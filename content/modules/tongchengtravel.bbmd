@@ -1,0 +1,109 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "同程旅行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "*.ly.com",
+      "*.17usoft.com",
+      "*.17u.cn",
+      "mobilehotelapi.elong.com",
+      "quic-tcmapi.elong.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/wx\\.17u\\.cn\\/xcxhomeapi\\/((aggregator\\/index)|(home\\/(screen|banner|converge)))$",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/wx\\.17u\\.cn\\/crapi\\/query\\/getAdImgUrlByCode",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/tcmobileapi\\.17usoft\\.com\\/appindexnew\\/index\\/openscreen",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/tcmobileapi\\.17usoft\\.com\\/appindexnew\\/index\\/getindexlayoutcelllist",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/tcmobileapi\\.17usoft\\.com\\/appindexnew\\/index\\/gethotrecommend",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mobileapi\\.ly\\.com\\/wlfrontend\\/app\\/scenicMain",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/wx\\.17u\\.cn\\/crapi\\/query\\/ad",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mobilehotelapi\\.elong\\.com\\/appHotel\\/adx\\/advert\\/getAdvert",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

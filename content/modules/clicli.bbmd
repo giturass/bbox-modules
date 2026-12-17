@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "clicli",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "js-ad.ayximgs.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/js-ad\\.ayximgs\\.com\\.ad-universe-cdn\\.hzhcbkj\\.cn\\/xgapp\\.php\\/v2\\/top_notice",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "i Love PDF",
+  "description": "i Love PDF解锁",
+  "mitm": {
+    "hosts": [
+      "service.ilovepdf.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "ILOVEPDF",
+        "script_path": "https://raw.githubusercontent.com/Marol62926/MarScrpt/main/lovePdf.js",
+        "pattern": "https://service.ilovepdf.com/v1/user",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

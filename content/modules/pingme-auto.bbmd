@@ -1,0 +1,62 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "PingMe 自动助手",
+  "description": "自动抓取多个账号凭据并按定时执行签到与视频奖励；运行后输出每个账号的余额、签到与视频结果，到结算时间推送当日汇总。",
+  "mitm": {
+    "hosts": [
+      "api.pingmeapp.net"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "PingMe获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-getcookie.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 15000,
+        "argument": "capture=true",
+        "pattern": "^https:\\/\\/api\\.pingmeapp\\.net\\/app\\/(?:queryBalanceAndBonus|checkIn)",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "PingMe解锁登录",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-unlock.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 20000,
+        "pattern": "^https:\\/\\/api\\.pingmeapp\\.net\\/app\\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp)",
+        "phase": "request",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      }
+    ],
+    "cron": [
+      {
+        "name": "PingMe签到",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 1000000,
+        "argument": "23:50",
+        "cron": "50 */2 * * *"
+      },
+      {
+        "name": "PingMe夜间汇总",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 1000000,
+        "argument": "23:50",
+        "cron": "50 23 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "PingMe清空账号",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-clean.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000
+      }
+    ]
+  }
+}

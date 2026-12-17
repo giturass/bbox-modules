@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "遠傳心生活自動簽到",
+  "description": "請先確定關閉取得 token 功能。 v20220114",
+  "scripts": {
+    "cron": [
+      {
+        "name": "[遠傳心生活]每日簽到",
+        "script_path": "https://kinta.ma/surge/scripts/fet_checkin.js",
+        "timeout_ms": 10000,
+        "cron": "25 0 * * *"
+      }
+    ]
+  }
+}

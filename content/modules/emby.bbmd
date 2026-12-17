@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "EMBY",
+  "description": "Emby插件",
+  "mitm": {
+    "hosts": [
+      "mb3admin.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "emby",
+        "script_path": "https://raw.githubusercontent.com/Tartarus2014/Script/master/Emby.js",
+        "pattern": "^https?:\\/\\/mb3admin.com\\/admin\\/service\\/registration\\/validateDevice",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

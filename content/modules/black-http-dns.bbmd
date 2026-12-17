@@ -1,0 +1,399 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "拦截httpdns",
+  "description": "分流规则中含有URL-REGEX类型的MITM模块",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-black-http-dns-reject",
+        "rules": [
+          {
+            "domain": [
+              "dns.jd.com",
+              "dns.weibo.cn",
+              "dns.weixin.qq.com",
+              "dns.weixin.qq.com.cn",
+              "httpdns-api.aliyuncs.com",
+              "httpdns-sc.aliyuncs.com",
+              "httpdns.alicdn.com",
+              "httpdns.baidu.com",
+              "httpdns.baidubce.com",
+              "httpdns.bilivideo.com",
+              "httpdns.c.cdnhwc2.com",
+              "httpdns.calorietech.com",
+              "httpdns.meituan.com",
+              "httpdns.music.163.com",
+              "httpdns.n.netease.com",
+              "httpdns.push.oppomobile.com",
+              "httpdns.volcengineapi.com",
+              "httpdns.yunxindns.com",
+              "httpdnsvip.meituan.com",
+              "httpsdns.baidu.com",
+              "lofter.httpdns.c.163.com",
+              "music.httpdns.c.163.com",
+              "yyapp-httpdns.gslb.yy.com",
+              "union-httpdns.gslb.yy.com",
+              "yuyin-httpdns.gslb.yy.com",
+              "httpdns-v6.gslb.yy.com",
+              "dns2.q2cdn.com",
+              "aedns.weixin.qq.com",
+              "httpdns.kg.qq.com",
+              "httpdns.browser.miui.com",
+              "resolver.msg.xiaomi.net",
+              "amdc.alipay.com",
+              "ucdc.upaas.quark.cn",
+              "httpdns.danuoyi.tbcache.com",
+              "httpdns.cctv.com",
+              "httpdns-browser.platform.dbankcloud.cn",
+              "httpdns.huaweicloud.com",
+              "httpdns.platform.dbankcloud.cn",
+              "httpdns.platform.dbankcloud.com",
+              "httpdns1.cc.cdnhwc5.com",
+              "doh.ptqy.gitv.tv",
+              "httpdns.bcelive.com",
+              "dns.iqiyi.com",
+              "doh.iqiyi.com",
+              "dns.qiyipic.iqiyi.com",
+              "httpdns.n.shifen.com",
+              "httpdns.ocloud.heytapmobi.com",
+              "httpdns.push.heytapmobi.com",
+              "dotserver.douyucdn.cn",
+              "hdns.ksyun.com",
+              "httpdns.ocloud.oppomobile.com",
+              "cdndns.kwd.inkuai.com",
+              "hdns.k-dyn.com",
+              "kuaishou.httpdns.pro",
+              "httpdns.kwd.inkuai.com",
+              "apidns.kwd.inkuai.com",
+              "apidns-js.kwd.inkuai.com",
+              "httpdnsmultiapi.meituan.com",
+              "httpdnsmultiapivip.meituan.com",
+              "httpdns-sdk.n.netease.com",
+              "httpdns.zybang.com",
+              "hd.xiaojukeji.com",
+              "serveraddr.service.kugou.com",
+              "twns.p2ptun.qq.com",
+              "tp2p.kg.qq.com",
+              "httpdns.immomo.com"
+            ],
+            "domain_suffix": [
+              "httpdns.pro"
+            ],
+            "domain_keyword": [
+              "httpdns",
+              "httpsdns"
+            ],
+            "ip_cidr": [
+              "101.124.19.122/32",
+              "101.91.140.124/32",
+              "101.91.140.224/32",
+              "103.224.222.208/32",
+              "112.64.218.119/32",
+              "112.65.200.117/32",
+              "114.116.215.110/32",
+              "115.236.121.195/32",
+              "115.236.121.51/32",
+              "116.63.10.135/32",
+              "116.63.10.31/32",
+              "117.144.238.29/32",
+              "117.185.228.108/32",
+              "118.89.204.198/32",
+              "119.29.29.98/32",
+              "119.29.29.99/32",
+              "120.46.169.234/32",
+              "121.36.72.124/32",
+              "122.9.13.79/32",
+              "122.9.15.129/32",
+              "122.9.7.134/32",
+              "123.151.54.50/32",
+              "180.76.76.200/32",
+              "182.254.116.117/32",
+              "182.254.118.119/32",
+              "202.90.108.13/32",
+              "202.90.110.46/32",
+              "203.107.1.0/24",
+              "39.97.128.148/32",
+              "39.97.130.51/32",
+              "42.187.182.106/32",
+              "42.187.182.123/32",
+              "42.187.184.154/32",
+              "42.81.232.18/32",
+              "47.100.123.169/32",
+              "47.101.175.206/32",
+              "59.111.239.61/32",
+              "59.111.239.62/32",
+              "2402:4e00:1200:ed00:0:9089:6dac:96b6/128",
+              "2402:4e00:1900:1700:0:9554:1ad9:c3a/128",
+              "2402:db40:5100:1011::5/128",
+              "240e:928:1400:10::25/128",
+              "39.156.140.30/32",
+              "39.156.140.47/32",
+              "39.156.140.245/32",
+              "43.130.30.237/32",
+              "43.130.30.240/32",
+              "43.137.153.151/32",
+              "43.137.159.31/32",
+              "43.152.112.101/32",
+              "43.153.248.120/32",
+              "60.28.172.100/32",
+              "61.151.231.157/32",
+              "101.32.104.104/32",
+              "106.39.206.21/32",
+              "106.39.206.25/32",
+              "106.39.206.70/32",
+              "111.31.201.194/32",
+              "111.31.241.76/32",
+              "111.31.241.140/32",
+              "111.206.147.156/32",
+              "111.206.147.210/32",
+              "111.206.148.27/32",
+              "116.128.177.249/32",
+              "116.130.224.150/32",
+              "116.130.224.205/32",
+              "117.185.247.73/32",
+              "123.151.48.171/32",
+              "123.151.48.193/32",
+              "123.151.48.208/32",
+              "180.153.202.85/32",
+              "183.192.196.31/32",
+              "203.205.129.102/32",
+              "203.205.234.132/32",
+              "220.196.159.73/32",
+              "2402:4e00:8030:1::17/128",
+              "2408:8711:10:10::20/128",
+              "2409:8702:4860:10::4d/128",
+              "186.76.76.200/32",
+              "103.41.167.237/32",
+              "182.61.194.7/32",
+              "240c:409f:1000::/128",
+              "81.71.61.216/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-black-http-dns-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.httpdns.pro",
+      "101.35.204.35",
+      "103.37.155.60",
+      "110.76.8.150",
+      "114.110.96.26",
+      "119.29.29.29",
+      "119.29.29.98",
+      "119.29.29.99",
+      "180.76.76.112",
+      "182.256.116.116",
+      "amdc-sibling.alipay.com.cn",
+      "amdc.alipay.com",
+      "api.weibo.cn",
+      "appconf.mail.163.com",
+      "dns.jd.com",
+      "dns.weixin.qq.com",
+      "gw-cn.jiaoliuqu.com",
+      "msglb.91160.com",
+      "short.weixin.qq.com",
+      "ucdc2-upaas.uc.cn",
+      "zijieapi.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^http:\\/\\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\\/v?[0-9]+)?\\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\\?\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/\\[[0-9a-fA-F:]+\\](?:\\/v?[0-9]+)?\\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\\?\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/103\\.44\\.58\\.64\\/md\\?\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/cdn\\.wup\\.huya\\.com\\/launch\\/queryHttpDns\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/xmc\\.ximalaya\\.com\\/xmlymain-login-web\\/login\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/103\\.37\\.155\\.60\\/fetch\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/api\\.weibo\\.cn\\/\\d+\\/httpdns\\/config\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/api\\.weibo\\.cn\\/httpdns\\/config\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\/v\\d\\/resolv\\?\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\\d+\\/httpdns\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/\\[[0-9a-fA-F:]+\\]:\\d+\\/httpdns\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/101\\.35\\.204\\.35\\/d\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/103\\.37\\.155\\.60\\/fetch\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/114\\.110\\.96\\.26\\/d\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/116\\.63\\.10\\.135\\/resolve\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/117\\.185\\.228\\.108\\/resolve\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/180\\.76\\.76\\.112\\/v4\\/resolve\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/182\\.256\\.116\\.116\\/d\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/[2402:4e00:1411:201:0:9964:ba21:5a41]\\/d\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/[240c:409f::3:0:163]\\/d\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/api\\.weibo\\.cn\\/2\\/httpdns\\/config\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https:\\/\\/dns\\.jd\\.com\\/v6\\/b\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/.+\\.zijieapi\\.com\\/get_domains\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/110\\.76\\.8\\.150\\/squery\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/119\\.29\\.29\\.29\\/d\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/203\\.209\\.230\\.39\\/squery\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/2400:B180:6001::18F\\/squery\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/2400:B200:1005:3000::155\\/squery\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/amdc-sibling\\.alipay\\.com\\.cn\\/s?query\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/amdc\\.alipay\\.com\\/s?query\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/dns\\.weixin\\.qq\\.com\\/cgi-bin\\/micromsg-bin\\/newgetdns\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/short\\.weixin\\.qq\\.com\\/cgi-bin\\/micromsg-bin\\/getcdndns\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/cdn\\.wup\\.huya\\.com\\/monitor\\/monitor\\.jsp",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/gslbali\\.ximalaya\\.com\\/linkeye-cloud\\/httpdns\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/appconf\\.mail\\.163\\.com\\/mailmaster\\/api\\/http\\/urlConfig\\.do$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/msglb\\.91160\\.com\\/msg\\/outer\\/broker\\/get$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/ucdc\\d?-upaas\\.uc\\.cn\\/api\\/v\\d\\/dns_query\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/gw-cn\\.jiaoliuqu\\.com\\/taqu-im-broadcast-srv\\/v\\d\\/Comet\\/get\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

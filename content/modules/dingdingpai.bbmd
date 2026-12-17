@@ -1,0 +1,49 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "盯盯拍",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "*.pglstatp-toutiao.com",
+      "api.htp.ad-scope.com.cn",
+      "appgw.ddpai.com",
+      "init.sms.mob.com",
+      "apphw.ddpai.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/.*\\.pglstatp-toutiao\\.com\\/.*ad.*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.htp\\.ad-scope\\.com\\.cn.*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/appgw\\.ddpai\\.com.*\\/ad\\/list.*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/init\\.sms\\.mob\\.com\\/.*sdk\\/init.*",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/apphw\\.ddpai\\.com:\\d+\\/onroad\\/api\\/v\\d\\/\\w+\\/list",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "美丽修行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.bevol.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "美丽修行广告",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/mlxx/mlxx.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.bevol\\.com\\/(?:appmain\\/app\\/home\\/page|usercenter\\/account\\/info|personal\\/page|appmain\\/app\\/home\\/launch|trialbox\\/shop\\/app\\/homePage)$",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

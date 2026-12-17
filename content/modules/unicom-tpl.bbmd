@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国联通@${env}",
+  "description": "中国联通@author=gsonhub @version=${version}",
+  "scripts": {
+    "http": [
+      {
+        "name": "unicom-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/unicom.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/10010\\.(json|log)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "unicom-for-cron",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/unicom.js?v=${version}",
+        "timeout_ms": 10000,
+        "cron": "*/5 * * * *"
+      }
+    ]
+  }
+}

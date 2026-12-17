@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "App Store降价提醒",
+  "description": "监测指定应用在指定地区的 App Store 本体价格：首次静默建立基线，之后降价才通知，面板显示当前价格与更新时间。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "appstore-price-cron",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/appstore-price-alert.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 60000,
+        "argument": "-|CN|true|-|0",
+        "cron": "0 9 * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "appstore-price-panel",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/appstore-price-alert.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 60000,
+        "argument": "-|CN|true|-|0"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "App Store降价提醒",
+      "title": "App Store降价提醒",
+      "content": "尚未配置应用\\n\\n打开模块 → 参数 → 应用列表\\n格式：名称=App Store ID@地区\\n首次只记录价格，后续降价才通知",
+      "style": "info",
+      "script": "appstore-price-panel",
+      "update_interval": 21600
+    }
+  ]
+}

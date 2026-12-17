@@ -1,0 +1,63 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Amazon",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-amazon-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "amazon-adsystem.com",
+              "mads.amazon.com",
+              "sdb.amazonaws.com",
+              "airpushmarketing.s3.amazonaws.com",
+              "epowernetworktrackerimages.s3.amazonaws.com",
+              "gateways.s3.amazonaws.com",
+              "kbnetworkz.s3.amazonaws.com",
+              "secretmedia.s3.amazonaws.com",
+              "smblock.s3.amazonaws.com",
+              "whistleout.s3.amazonaws.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-amazon-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "api-cslp-emt.amazon.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api-cslp-emt\\.amazon\\.cn\\/gateway\\/content\\/widget\\/popup",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/api-cslp-emt\\.amazon\\.cn\\/gateway\\/recommend",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

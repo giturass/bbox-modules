@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "幣安價格面板",
+  "description": "顯示最新幣安報價，請先去「[幣安價格]設定幣種」設定要顯示的幣種。 v20230203",
+  "scripts": {
+    "generic": [
+      {
+        "name": "[幣安價格]資訊面板",
+        "script_path": "https://kinta.ma/surge/scripts/binance_price_panel.js"
+      },
+      {
+        "name": "[幣安價格]設定幣種",
+        "script_path": "https://kinta.ma/surge/scripts/binance_price_set_symbol.js"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "BinancePricePanel",
+      "style": "info",
+      "script": "[幣安價格]資訊面板",
+      "update_interval": 1
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "DLabel云标签",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "dudian-oss.oss-cn-shenzhen.aliyuncs.com",
+      "imagepc.ctaiot.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/imagepc\\.ctaiot\\.com\\/dlabel\\/0\\/startpage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/dudian-oss\\.oss-cn-shenzhen\\.aliyuncs\\.com\\/dlabel\\/1\\/startpage",
+        "action": "reject"
+      }
+    ]
+  }
+}

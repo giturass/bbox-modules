@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "CamScanner Pro",
+  "description": "Unlock VIP",
+  "mitm": {
+    "hosts": [
+      "ap*.intsig.net"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "CamScanner",
+        "script_path": "https://raw.githubusercontent.com/funnyzak/network-rules/main/Surge/JS/CamScanner.js",
+        "pattern": "https:\\/\\/(api|api-cs)\\.intsig\\.net\\/purchase\\/cs\\/query_property\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

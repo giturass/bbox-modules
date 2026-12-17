@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "NetISP 面板",
+  "description": "可自定义隐藏IP段/超时",
+  "scripts": {
+    "generic": [
+      {
+        "name": "NetISP",
+        "script_path": "https://raw.githubusercontent.com/Keywos/rule/master/script/netisp/js/surge.js",
+        "timeout_ms": 8000,
+        "argument": "icolor=#6699FF&icon=globe.asia.australia&GPT=0&hideIP=1&cnTimeout=1000&usTimeout=3000"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "NetISP",
+      "script": "NetISP"
+    }
+  ]
+}

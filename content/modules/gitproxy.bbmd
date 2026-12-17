@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "全局Github加速访问",
+  "description": "由 https://raw.tuu.cat 提供的公益Github反向代理，频道@hututu00",
+  "mitm": {
+    "hosts": [
+      "raw.githubusercontent.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/raw\\.githubusercontent\\.com\\/(.*?)$",
+        "action": "302",
+        "replacement": "https://raw.tuu.cat/$1"
+      }
+    ]
+  }
+}

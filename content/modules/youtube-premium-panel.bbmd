@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube · Premium 解锁面板",
+  "description": "0.1.1 测试版。检测当前分流或指定策略下的 YouTube Premium 地区可用性与个人月费参考价，自动显示实际落地的节点名称；校验完整 SPunlimited 购买入口，区分仅限 Lite、国家未验证与风控拦截。无需 MITM 或重写，远程脚本自动加载。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "YouTube-Premium-Panel",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/YouTube-Premium-Panel.js",
+        "timeout_ms": 25000,
+        "argument": "_raw=1&timeout=8&price=true&title=YouTube Premium&policy=auto"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "YouTube-Premium-Panel",
+      "title": "YouTube Premium",
+      "content": "点击刷新检测 YouTube Premium 解锁状态",
+      "style": "info",
+      "script": "YouTube-Premium-Panel",
+      "update_interval": 3600
+    }
+  ]
+}

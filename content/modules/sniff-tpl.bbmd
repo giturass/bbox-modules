@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "流媒体资源嗅探@${env}",
+  "description": "流媒体资源嗅探@author=gsonhub @version=${version}",
+  "scripts": {
+    "http": [
+      {
+        "name": "sniff-http-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/sniff.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/sniff\\.(log|json)",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "sniff-request-service",
+        "script_path": "https://raw.githubusercontent.com/gsons/boxjs/main/src/tpl/$%7BbaseUrl%7D/sniff.js?v=${version}",
+        "timeout_ms": 10000,
+        "pattern": "\\.(flv|m3u8)\\?",
+        "phase": "request"
+      }
+    ]
+  }
+}

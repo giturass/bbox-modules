@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "腾讯新闻",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "r.inews.qq.com",
+      "news.ssp.qq.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/r\\.inews\\.qq\\.com\\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc)",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "腾讯新闻",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/qq-news.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(news\\.ssp\\.qq\\.com\\/app|r\\.inews\\.qq\\.com\\/(get(QQNewsUnreadList|TagFeedList)|gw\\/page\\/event_detail|news_feed\\/hot_module_list))",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

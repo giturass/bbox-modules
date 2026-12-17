@@ -1,0 +1,100 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度输入法",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "r6.mo.baidu.com",
+      "res.mi.baidu.com",
+      "mime.baidu.com",
+      "mbd.baidu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/r6\\.mo\\.baidu\\.com\\/res\\/file/advertisement\\/files\\/.+\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/res\\.mi\\.baidu\\.com\\/imeres\\/ime-res\\/advertisement\\/files\\/.+\\.jpg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/v5\\/activity\\/advertisementnonrealtime",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/v5\\/start_screen_ads\\/list",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/v5\\/hotpatch\\/check\\?hotpatch",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/v5\\/start_screen_ads/list",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/sapi\\/v1\\/lccorpus\\/(applist|pannellist)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/sapi\\/v1\\/circle\\/joinedlist",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mime\\.baidu\\.com\\/commer\\/pocket_api\\/enterprise_list",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mbd\\.baidu\\.com\\/ccs\\/v1\\/start\\/confsync\\?appname=baidu_input",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

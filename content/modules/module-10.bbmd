@@ -1,0 +1,87 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "美团去广告",
+  "description": "",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-module-10-reject",
+        "rules": [
+          {
+            "domain": [
+              "flowplus.meituan.net"
+            ],
+            "domain_suffix": [
+              "analytics.meituan.net",
+              "meituan.xn",
+              "meituan.yoga",
+              "meituangov.cn",
+              "report.meituan.com",
+              "wmlog.meituan.com",
+              "ad.e.waimai.sankuai.com",
+              "mads.meituan.com",
+              "dreport.meituan.net",
+              "d.meituan.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-module-10-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "img.meituan.net",
+      "s3plus.meituan.net",
+      "flowplus.meituan.net",
+      "apimobile.meituan.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/wmapi\\.meituan\\.com\\/api\\/v7\\/(loadInfo|openscreen|startpicture)\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(s3plus|flowplus)\\.meituan\\.net\\/v\\d\\/\\w+\\/linglong\\/\\w+\\.(gif|jpg|mp4)",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/bizad\\/bizad_brandCpt_\\d+\\.jpg",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/s3plus\\.meituan\\.net\\/ocean-blk-index\\/index\\/blk_conf_73\\.json",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/s3plus\\.meituan\\.net\\/v1\\/mss_\\w+\\/(brandcpt-vedio|waimai-alita)\\/\\w+\\.zip$",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/apimobile\\.meituan\\.com\\/group\\/v1\\/recommend\\/unity\\/recommends",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

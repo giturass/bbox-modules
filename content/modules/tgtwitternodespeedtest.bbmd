@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TG/X节点测速推荐",
+  "description": "自动测试各地区节点访问Twitter和Telegram的延迟与下载速度，综合排名推荐最优节点",
+  "scripts": {
+    "generic": [
+      {
+        "name": "测试面板",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/main/TestPanel.js",
+        "timeout_ms": 120000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "TGX节点推荐面板",
+      "title": "TG/X 节点推荐",
+      "content": "请刷新",
+      "script": "测试面板",
+      "update_interval": 300
+    }
+  ]
+}

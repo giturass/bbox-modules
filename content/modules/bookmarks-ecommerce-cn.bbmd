@@ -1,0 +1,104 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bookmarks for E-commerce CN",
+  "description": "中国电商网站书签",
+  "mitm": {
+    "hosts": [
+      "as",
+      "asc",
+      "aso",
+      "ikea",
+      "ikeac",
+      "ikeao",
+      "jd",
+      "jdc",
+      "jdo",
+      "tb",
+      "tbc",
+      "tbo",
+      "yp",
+      "ypc",
+      "ypo"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://as/",
+        "action": "302",
+        "replacement": "https://www.apple.com.cn/store"
+      },
+      {
+        "pattern": "^https?://asc/",
+        "action": "302",
+        "replacement": "https://www.apple.com.cn/shop/bag"
+      },
+      {
+        "pattern": "^https?://aso/",
+        "action": "302",
+        "replacement": "https://www.apple.com.cn/shop/order/list"
+      },
+      {
+        "pattern": "^https?://ikea/",
+        "action": "302",
+        "replacement": "https://www.ikea.cn/"
+      },
+      {
+        "pattern": "^https?://ikeac/",
+        "action": "302",
+        "replacement": "https://www.ikea.cn/cn/zh/pay/cart/"
+      },
+      {
+        "pattern": "^https?://ikeao/",
+        "action": "302",
+        "replacement": "https://www.ikea.cn/cn/zh/apps/order/order-list/"
+      },
+      {
+        "pattern": "^https?://jd/",
+        "action": "302",
+        "replacement": "https://www.jd.com/"
+      },
+      {
+        "pattern": "^https?://jdc/",
+        "action": "302",
+        "replacement": "https://cart.jd.com/cart_index"
+      },
+      {
+        "pattern": "^https?://jdo/",
+        "action": "302",
+        "replacement": "https://order.jd.com/center/list.action"
+      },
+      {
+        "pattern": "^https?://tb/",
+        "action": "302",
+        "replacement": "https://www.taobao.com/"
+      },
+      {
+        "pattern": "^https?://tbc/",
+        "action": "302",
+        "replacement": "https://cart.taobao.com/"
+      },
+      {
+        "pattern": "^https?://tbo/",
+        "action": "302",
+        "replacement": "https://buyertrade.taobao.com/trade/itemlist/list_bought_items.htm"
+      },
+      {
+        "pattern": "^https?://yp/",
+        "action": "302",
+        "replacement": "https://www.xiaomiyoupin.com/"
+      },
+      {
+        "pattern": "^https?://ypc/",
+        "action": "302",
+        "replacement": "https://trade.xiaomiyoupin.com/tr/cart"
+      },
+      {
+        "pattern": "^https?://ypo/",
+        "action": "302",
+        "replacement": "https://www.xiaomiyoupin.com/personal-center/orders#all"
+      }
+    ]
+  }
+}

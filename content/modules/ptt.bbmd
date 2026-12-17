@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "PTT 跳過年齡驗證",
+  "description": "需開啟 Rewrite 跟 MITM。 v20250324",
+  "mitm": {
+    "hosts": [
+      "www.ptt.cc",
+      "ptt.cc"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https://www.ptt.cc",
+        "phase": "response",
+        "operation": "add",
+        "header": "set-cookie",
+        "value": "over18=1"
+      },
+      {
+        "pattern": "^https://ptt.cc",
+        "phase": "response",
+        "operation": "add",
+        "header": "set-cookie",
+        "value": "over18=1"
+      }
+    ]
+  }
+}

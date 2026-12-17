@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "直播吧 · 广告域名补充",
+  "description": "0.2.0 测试版。拦截 6 个域名（含 SNI/Host 匹配）及 7 个关联 IP，无需 MITM 或脚本。含 bifen3.qiumibao.com 与通用 SDK 域名，若比分刷新或其他 App 异常请停用。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-zhibo8-adblock-lite-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ggck.qiumibao.com",
+              "bifen3.qiumibao.com",
+              "tongji.qiumibao.com",
+              "apimg.dongdianqiu.com",
+              "mssdk.volces.com",
+              "tanx.com"
+            ],
+            "ip_cidr": [
+              "47.99.237.245/32",
+              "118.178.168.156/32",
+              "203.119.204.80/32",
+              "118.178.122.133/32",
+              "47.114.58.47/32",
+              "47.110.246.204/32",
+              "47.111.8.123/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-zhibo8-adblock-lite-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

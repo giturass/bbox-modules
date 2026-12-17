@@ -1,0 +1,87 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "悠洗APP",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.ulife.group"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.ulife\\.group\\/signintask\\/adServing",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ulife\\.group\\/auth\\/account\\/getUpgradeStrategy",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ulife\\.group\\/market\\/frontEntrance\\/getThirdAdvertising\\?displayPort=1&type=15",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ulife\\.group\\/market\\/memberCard\\/listMemberCard\\?isShowSecondaryCard=1",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.ulife\\.group\\/auth\\/account\\/entrance",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "悠洗APP",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/yx.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/api\\.ulife\\.group\\/market\\/homeIconDetail\\/list\\/v7",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

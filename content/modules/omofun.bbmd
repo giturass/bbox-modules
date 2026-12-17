@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "omofun",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "103.91.210.141"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/103\\.91\\.210\\.141\\:2515\\/xgapp\\.php\\/v2\\/top_notice",
+        "action": "reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for marriottcn: www.marriott.com.cn",
+  "description": "Prefix search query with \"marriottcn \" to search www.marriott.com.cn",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=marriottcn(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.marriott.com.cn/search/findHotels.mi?destinationAddress.destination=$1"
+      }
+    ]
+  }
+}

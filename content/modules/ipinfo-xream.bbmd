@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "IP 信息",
+  "description": "IP-INFO Privacy",
+  "scripts": {
+    "generic": [
+      {
+        "name": "ip-info-panel",
+        "script_path": "https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-info/ip-info.js",
+        "timeout_ms": 60000,
+        "argument": "icon=info.circle.fill&icon-color=#5d84f8"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "ip-info-panel",
+      "script": "ip-info-panel"
+    }
+  ]
+}

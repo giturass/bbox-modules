@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "快乐广播",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-kuaileguangbo-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad.hpplay.cn",
+              "adc.hpplay.cn",
+              "adcdn.hpplay.cn",
+              "adeng.hpplay.cn",
+              "pin.hpplay.cn",
+              "rp.hpplay.cn",
+              "rpt.hpplay.cn"
+            ],
+            "domain_suffix": [
+              "e.kuaishou.com",
+              "cm.downloader.commercial.kuaishou.com",
+              "cm.ad.gifshow.com",
+              "cm.kwad.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-kuaileguangbo-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

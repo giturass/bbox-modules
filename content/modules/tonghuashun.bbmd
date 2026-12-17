@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "同花顺广告再见",
+  "description": "去除同花顺广告",
+  "mitm": {
+    "hosts": [
+      "recommend.10jqka.com.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "THSblockAD",
+        "script_path": "https://raw.githubusercontent.com/androidcn/userscripts/main/tonghuashun.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/recommend\\.10jqka\\.com\\.cn\\/app\\/discover\\/api\\/v1\\/recommend",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      }
+    ]
+  }
+}

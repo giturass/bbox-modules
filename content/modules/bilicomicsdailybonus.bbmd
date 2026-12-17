@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🐻 哔哩哔哩漫画 [签到]",
+  "description": "每日定时签到，模块参数可调整签到时间。\\n打开哔哩哔哩漫画APP点击\"我的\"即可获取cookie.",
+  "mitm": {
+    "hosts": [
+      "app.bilibili.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "哔哩漫画[Cookie]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bilibili-DailyBonus/Manga.js",
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v\\d\\/account\\/myinfo",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "哔哩漫画[签到]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Bilibili-DailyBonus/Manga.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "cron": "0 9 * * *"
+      }
+    ]
+  }
+}

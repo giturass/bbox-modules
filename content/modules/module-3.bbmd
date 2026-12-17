@@ -1,0 +1,435 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "喜马拉雅去广告",
+  "description": "移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-module-3-reject",
+        "rules": [
+          {
+            "domain": [
+              "adse.ximalaya.com",
+              "adsehera.ximalaya.com",
+              "adse.wsa.ximalaya.com",
+              "adbehavior.ximalaya.com",
+              "adbehavior.wsa.ximalaya.com",
+              "dns2.q2cdn.com",
+              "mon.zijieapi.com",
+              "lf-ad-ies.bytecdn.cn",
+              "i.snssdk.com",
+              "is.snssdk.com",
+              "bds.snssdk.com",
+              "dm.bytedance.com",
+              "dm.pstatp.com",
+              "dm.toutiao.com",
+              "log.snssdk.com",
+              "s3a.pstatp.com",
+              "sdfp.snssdk.com",
+              "tosv.boe.byted.org",
+              "tosv.byted.org",
+              "extlog.snssdk.com",
+              "mssdk-bu.bytedance.com",
+              "toblog.ctobsnssdk.com",
+              "mssdk.volces.com",
+              "pangolin.snssdk.com",
+              "gromore.pangolin-sdk-toutiao.com",
+              "ether-pack.pangolin-sdk-toutiao.com",
+              "cnlogs.umeng.com",
+              "errlog.umeng.com",
+              "errnewlog.umeng.com",
+              "ucc.umeng.com",
+              "ulogs.umeng.com",
+              "utoken.umeng.com",
+              "deeplink.umeng.com",
+              "aspect-upush.umeng.com",
+              "plbslog.umeng.com",
+              "log.umtrack.com",
+              "aaid.umeng.com",
+              "log.umsns.com",
+              "b-gtc.getui.net",
+              "c-gtc.getui.net",
+              "c-hzgt2.getui.com",
+              "c-ido.getui.net",
+              "dnms.getui.com",
+              "ido.getui.net",
+              "sdk-conf.getui.com",
+              "sdk-open-phone.getui.com",
+              "ido.gepush.com",
+              "ali-stats.jpush.cn",
+              "ce3e75d5.jpush.cn",
+              "config-junion.jpush.cn",
+              "config.jpush.cn",
+              "fcapi-ipv6.jpush.cn",
+              "gd-stats.jpush.cn",
+              "s.jpush.cn",
+              "sdk.verification.jiguang.cn",
+              "sis-ipv6.jpush.cn",
+              "smartop-sdkapi.jiguang.cn",
+              "status-ipv6.jpush.cn",
+              "tsis.jpush.cn",
+              "user.jpush.cn",
+              "adsmind.gdtimg.com",
+              "adsmind.ugdtimg.com",
+              "c2.gdt.qq.com",
+              "huatuocode.huatuo.qq.com",
+              "info4.video.qq.com",
+              "info6.video.qq.com",
+              "ios.bugly.qq.com",
+              "pro.bugly.qq.com",
+              "ios.video.mpush.qq.com",
+              "mi.gdt.qq.com",
+              "otheve.beacon.qq.com",
+              "pgdt.gtimg.cn",
+              "pgdt.ugdtimg.com",
+              "qzs.gdtimg.com",
+              "qzs.qq.com",
+              "rmonitor.qq.com",
+              "sdk.e.qq.com",
+              "sdkconfig.video.qq.com",
+              "t.gdt.qq.com",
+              "tmead.y.qq.com",
+              "tmeadbak.y.qq.com",
+              "tmeadcomm.y.qq.com",
+              "tpns.qq.com",
+              "v.gdt.qq.com",
+              "v2.gdt.qq.com",
+              "win.gdt.qq.com",
+              "wup.imtt.qq.com",
+              "tpstelemetry.tencent.com",
+              "ii.gdt.qq.com",
+              "e-u1.ubixioe.com",
+              "sdk-data.ubixioe.com",
+              "tower.ubixioe.com",
+              "tx-cfg-u1.ubixioe.com",
+              "tx-data-u1.ubixioe.com",
+              "adx.halomobi.com"
+            ],
+            "domain_suffix": [
+              "mobileservice.cn",
+              "getui.com",
+              "igexin.com",
+              "jiguang.cn",
+              "jpush.cn",
+              "jpush.io",
+              "gdt.qq.com",
+              "l.qq.com",
+              "ugdtimg.com"
+            ],
+            "domain_keyword": [
+              "-ad-sign.byteimg.com",
+              "api-access.pangolin-sdk-toutiao",
+              "log-api.pangolin-sdk-toutiao",
+              "-ad.byteoversea.com",
+              "video-cn.snssdk.com",
+              "asiad.byteactivity",
+              "trace.qq.com",
+              "trace.video.qq.com"
+            ],
+            "ip_cidr": [
+              "47.110.187.87/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-module-3-reject",
+        "action": "reject"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "byteimg.com",
+        "domain_keyword": "-ad-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "ibyteimg.com",
+        "domain_keyword": "-ttam-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": "ssdk-"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "sgsnssdk.com",
+        "domain_keyword": "pangolin"
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-short.bytetos.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "v",
+          "-be-pack.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-be-pack.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "s",
+          "-fe-scm.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-ttcdn-tos.pstatp.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-fe-tos.pglstatp-toutiao.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "sf",
+          "-static.i18n-pglstatp.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "if",
+          "-cdn-tos.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "if",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_keyword": [
+          "lf",
+          "-analytics.bytescm.com"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": [
+          "ads",
+          "normal"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-access-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-log-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "pangle.io",
+        "domain_keyword": [
+          "api",
+          "-dual-event-"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "sgsnssdk.com",
+        "domain_keyword": [
+          "api",
+          "pangolin"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "zijieapi.com",
+        "domain_keyword": [
+          "ads",
+          "-normal-lq"
+        ]
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "gslbali.ximalaya.com",
+      "search.ximalaya.com",
+      "searchwsa.ximalaya.com",
+      "mobile.ximalaya.com",
+      "mobilehera.ximalaya.com",
+      "mobwsa.ximalaya.com",
+      "m.ximalaya.com",
+      "mwsa.ximalaya.com",
+      "video-dsp.pddpic.com",
+      "t-dsp.pinduoduo.com",
+      "images.pinduoduo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^http:\\/\\/xmc\\.ximalaya\\.com\\/xmlymain-login-web\\/login\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/p\\d+-be-pack-sign\\.pglstatp-toutiao\\.com\\/(ad-app-package|web\\.business\\.image)\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/gslbali\\.ximalaya\\.com\\/linkeye-cloud\\/httpdns\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/video-dsp\\.pddpic\\.com\\/market-dsp-video\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/t-dsp\\.pinduoduo\\.com\\/dspcb\\/i\\/mrk_union",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/images\\.pinduoduo\\.com\\/mrk\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/images\\.pinduoduo\\.com\\/marketing_api\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/(search|searchwsa)\\.ximalaya\\.com\\/hub\\/(guideWord|hotWord)V\\d\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/discovery-feed\\/v\\d\\/scene\\/listen\\/refresh\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(m|mwsa)\\.ximalaya\\.com\\/x-web-activity\\/signIn\\/getHomePageSignInInfo\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/subscribe\\/v\\d\\/subscribe\\/tagAlbumList$",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/track-feed\\/v\\d\\/chase\\/recommend\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/social-web\\/follow-stream\\/category\\/\\d+$",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/mobile-playpage\\/playpage\\/recommendContentV\\d\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/mobile-playpage\\/playpage\\/recommend\\/resource\\/allocation\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/firework-portal\\/v\\d+\\/sync\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/business-sale-promotion-guide-mobile-web\\/popup\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/app-skin-service\\/skin\\/setting\\/info\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(live|livewsa)\\.ximalaya\\.com\\/lamia\\/v1\\/subscribe\\/status$",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/subscribe\\/v\\d\\/subscribe\\/recommend\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(mobile|mobilehera|mobwsa)\\.ximalaya\\.com\\/mobile-user\\/v\\d\\/purchased\\/recommend\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(m|mwsa)\\.ximalaya\\.com\\/community\\/square\\/v\\d\\/stream\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"data\":{\"cards\":[{\"content\":{},\"type\":\"RECOMMENDS\"}]},\"ret\":0}"
+      }
+    ]
+  }
+}

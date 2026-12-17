@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "天神",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-tianshen-reject",
+        "rules": [
+          {
+            "domain": [
+              "track.tenjin.com",
+              "track.tenjin.io",
+              "errlog.umeng.com",
+              "lf9-cdn-tos.bytegecko.com",
+              "novel.pangolin-sdk-toutiao.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-tianshen-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

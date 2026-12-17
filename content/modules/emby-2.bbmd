@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "embyPremiere",
+  "description": "embyPremiereUnlock",
+  "mitm": {
+    "hosts": [
+      "mb3admin.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "embyPremiere.js",
+        "script_path": "https://subweb.oss-cn-hongkong.aliyuncs.com/Script/embyPremiere.js",
+        "pattern": "^https?:\\/\\/mb3admin.com\\/admin\\/service\\/registration\\/validateDevice",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

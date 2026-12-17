@@ -1,0 +1,259 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "用户数据",
+  "description": "获取用户数据模块（合集）",
+  "mitm": {
+    "hosts": [
+      "api.aeonbuy.com",
+      "app.moutai519.com.cn",
+      "member.mowgz.com",
+      "sweixin.hisense.com",
+      "yunbusiness.ccb.com",
+      "sytgate.jslife.com.cn",
+      "rest.zhimatech.com",
+      "api.660pp.com",
+      "apis.folidaymall.com",
+      "payapp.weixin.qq.com",
+      "api.tuhu.cn",
+      "club.yili.com",
+      "wox2019.woxshare.com",
+      "ccsp-egmas.sf-express.com",
+      "vip.heytea.com",
+      "www.kozbs.com",
+      "cdfmbrapi.cdfg.com.cn",
+      "tslmember-crm.tslj.com.cn",
+      "www.wandawic.com",
+      "qmwebapi.qmai.cn",
+      "webapi.qmai.cn",
+      "mxsa.mxbc.net",
+      "wechat.dairyqueen.com.cn",
+      "wxxcx.dairyqueen.com.cn",
+      "game.dominos.com.cn",
+      "developer.aliyun.com",
+      "auth.alipan.com",
+      "auth.aliyundrive.com",
+      "ulp.michelin.com.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "永旺 Aeon",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/aeon_sign.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/api\\.aeonbuy\\.com\\/api\\/access-auth-api\\/auth\\/third\\/silentWechatMiniLogin",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "i 茅台",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/get_maotai_token.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/app\\.moutai519\\.com\\.cn\\/xhr\\/front\\/mall\\/message\\/unRead\\/query",
+        "phase": "request"
+      },
+      {
+        "name": "花城汇",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/hch_sign.js",
+        "pattern": "^https:\\/\\/member\\.mowgz\\.com\\/bus\\/getFunc\\?busId=Member&methodId=getMember&getPram=gold%2Clevel&compId=\\d+?&userId=\\w+",
+        "phase": "request"
+      },
+      {
+        "name": "海信数据",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/Hisense.js",
+        "pattern": "^https:\\/\\/sweixin\\.hisense\\.com\\/ecrp\\/member\\/initMember",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "建行数据",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jhsh_checkIn.js",
+        "pattern": "^https:\\/\\/yunbusiness\\.ccb\\.com\\/(clp_coupon|clp_service)\\/txCtrl\\?txcode=(A3341A038|autoLogin)",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "捷停车",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jparking_sign.js",
+        "pattern": "^https:\\/\\/sytgate\\.jslife\\.com\\.cn\\/core-gateway\\/order\\/carno\\/pay\\/info",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "丽影云街",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/livingmall.js",
+        "pattern": "https:\\/\\/rest\\.zhimatech\\.com\\/v3\\/api",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "PP 停车",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/pp_parking.js",
+        "pattern": "^https:\\/\\/api\\.660pp\\.com\\/rest\\/[\\d\\.]+?\\/user\\/token",
+        "phase": "request"
+      },
+      {
+        "name": "复游会",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/ThomasCook.js",
+        "pattern": "^https:\\/\\/apis\\.folidaymall\\.com\\/online\\/capi\\/uc\\/getCount",
+        "phase": "request"
+      },
+      {
+        "name": "途虎养车",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/tuhu.js",
+        "pattern": "https:\\/\\/api\\.tuhu\\.cn\\/User\\/GetInternalCenterInfo",
+        "phase": "request"
+      },
+      {
+        "name": "微付金币",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/wechat_pay_coupon.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/payapp\\.weixin\\.qq\\.com\\/(coupon-center-user\\/home\\/login|coupon-center-award\\/award\\/detail)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "伊利乳品",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/yiLi.js",
+        "pattern": "https:\\/\\/club\\.yili\\.com\\/MALLIFChe\\/MCSWSIAPI\\.asmx\\/Call",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "悦然荟",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/yueran_sign.js",
+        "pattern": "^https?:\\/\\/wox2019\\.woxshare\\.com\\/clientApi\\/userCenterDetail",
+        "phase": "request"
+      },
+      {
+        "name": "谢瑞麟",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/tsl_sign.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "pattern": "https:\\/\\/tslmember-crm\\.tslj\\.com\\.cn\\/api\\/auth\\/login",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "顺丰速运",
+        "script_path": "https://raw.githubusercontent.com/chavyleung/scripts/master/sfexpress/sfexpress.cookie.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/ccsp-egmas.sf-express.com\\/cx-app-member\\/member\\/app\\/user\\/universalSign",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "喜茶",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/cc0928ca661cf3d89f55902e11b28432/raw/heytea.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/vip.heytea.com\\/api\\/service-member\\/vip\\/task\\/member",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "植白说",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/3bd5650dab5194261d9426869ae8cd38/raw/zbs.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "https:\\/\\/www\\.kozbs\\.com\\/demo\\/wx\\/home\\/signDay\\?userId=.+",
+        "phase": "request"
+      },
+      {
+        "name": "中免会员",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/2babe9ffd5dc6c7929e667bb2203421a/raw/zmhy.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/cdfmbrapi\\.cdfg\\.com\\.cn\\/api\\/user\\/info",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "万达商业",
+        "script_path": "https://raw.githubusercontent.com/leiyiyan/resource/main/script/wdzhsy/wdzhsy.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "pattern": "^https?:\\/\\/www\\.wandawic\\.com\\/api\\/foreground\\/loginregister\\/queryUser",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "霸王茶姬",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/4984f7f34d6df8bcdd1e13ecac4bba51/raw/bwcj.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "pattern": "^https:\\/\\/(webapi|qmwebapi)\\.qmai\\.cn\\/web\\/(catering|catering2-apiserver)\\/crm\\/points-info",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "益禾堂",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/df5dbbf01bc3acc3bccaf7880acd242b/raw/yht.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/(webapi|qmwebapi)\\.qmai\\.cn\\/web\\/(catering|catering2-apiserver)\\/crm\\/points-info",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "蜜雪冰城",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/865c82e42a5730bb696f6700ebb94cee/raw/mxbc.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "pattern": "^https:\\/\\/mxsa\\.mxbc\\.net\\/api\\/v1\\/customer\\/info",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "CFB (DQ)",
+        "script_path": "https://raw.githubusercontent.com/Sliverkiss/GoodNight/master/Script/cfb.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/(wechat|wxxcx)\\.dairyqueen\\.com\\.cn\\/(candaoAppLogin|UserXueLi\\?_actionName=getXueLiSign)",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "达美乐披萨",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/6b4da0d367d13790a9fd1d928c82bdf8/raw/dlm.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/game\\.dominos\\.com\\.cn\\/.+\\/game\\/gameDone",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "阿里云社区",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/ba14fe4fb20b640c17118c445461f7c6/raw/aliyunWeb.js",
+        "script_update_interval": 0,
+        "timeout_ms": 30000,
+        "pattern": "^https?:\\/\\/developer\\.aliyun\\.com\\/developer\\/api\\/my\\/user\\/getUser",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "阿里云盘",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/33800a98dcd029ba09f8b6fc6f0f5162/raw/aliyun.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/(auth|aliyundrive)\\.alipan\\.com\\/v2\\/account\\/token",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "米其林俱乐部",
+        "script_path": "https://gist.githubusercontent.com/Sliverkiss/49c5d5176cad6e47919ffe058606ed0d/raw/michelin.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/ulp\\.michelin\\.com\\.cn\\/bff\\/profile",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

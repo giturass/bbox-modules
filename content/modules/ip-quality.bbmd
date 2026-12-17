@@ -1,0 +1,26 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "IP纯净度，AI流媒体解锁",
+  "description": "检测指定策略组节点的出口 IP 纯净度（Scamalytics 真实评分+黑名单/代理检测，无 key 降级 ip-api 估算），并检测流媒体与 AI 服务该节点是否能解锁。规则法：模块 RULE-SET 把全部检测域名导向所选策略组。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "IP-Quality",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/IP-Quality.js?v=25",
+        "script_update_interval": 86400,
+        "timeout_ms": 20000,
+        "argument": "group=PROXY&user=选填&key=选填"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "IP-Quality",
+      "title": "IP纯净度，AI流媒体解锁",
+      "content": "点击刷新",
+      "style": "info",
+      "script": "IP-Quality"
+    }
+  ]
+}

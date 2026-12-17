@@ -1,0 +1,130 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bilibili Helper",
+  "description": "去除扰人内容 & 禁用 P2P 连接",
+  "mitm": {
+    "hosts": [
+      "grpc.biliapi.net",
+      "app.bilibili.com"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/(splash|search\\?|feed\\/index)",
+        "phase": "request",
+        "operation": "delete",
+        "header": "x-tf-isp"
+      },
+      {
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/(splash|search\\?|feed\\/index)",
+        "phase": "request",
+        "operation": "add",
+        "header": "x-tf-isp",
+        "value": "cm"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.show\\.v1",
+        "phase": "request",
+        "operation": "replace",
+        "header": "x-bili-network-bin",
+        "value": "CAIQBBoGbW9iaWxl"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(view|viewunite)\\.v1\\.View\\/(View|ViewProgress)$",
+        "phase": "request",
+        "operation": "replace",
+        "header": "x-bili-network-bin",
+        "value": "CAIQBBoGbW9iaWxl"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.playurl\\.v1\\.PlayURL\\/PlayView",
+        "phase": "request",
+        "operation": "replace",
+        "header": "x-bili-network-bin",
+        "value": "CAIQBBoGbW9iaWxl"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.polymer\\.app\\.search\\.v1\\.Search\\/SearchAll$",
+        "phase": "request",
+        "operation": "replace",
+        "header": "x-bili-network-bin",
+        "value": "CAIQBBoGbW9iaWxl"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView",
+        "phase": "request",
+        "operation": "replace",
+        "header": "x-bili-network-bin",
+        "value": "CAIQBBoGbW9iaWxl"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "bilibili.helper.v2",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.v2.js",
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/(splash|search\\?|feed\\/index)",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bilibili.helper.dmView",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js",
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmView",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bilibili.helper.teenager",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js",
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.interface\\.v1\\.Teenagers\\/ModeStatus",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bilibili.helper.v1.view",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js",
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(view|viewunite)\\.v1\\.View\\/(View|ViewProgress)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bilibili.helper.mainList",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js",
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.main\\.community\\.reply\\.v1\\.Reply\\/MainList",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bilibili.helper.searchAll",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js",
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.polymer\\.app\\.search\\.v1\\.Search\\/SearchAll$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "bilibili.helper.dynAll",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js",
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.dynamic\\.v2\\.Dynamic\\/DynAll$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

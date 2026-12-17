@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Camscanner Unlock",
+  "description": "Unlock Camscanner Gold Membership",
+  "mitm": {
+    "hosts": [
+      "ap*.intsig.net"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "camscanner.js",
+        "script_path": "https://raw.githubusercontent.com/cpphut/surge-scripts/main/js/camscanner.js",
+        "pattern": "https:\\/\\/(api|api-cs)\\.intsig\\.net\\/purchase\\/cs\\/query_property\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Momo 每日簽到",
+  "description": "每天早上自動簽到。第一次使用前先到「首頁」→「滑動 Icon」→「天天簽到」→「活動紀錄」取得 Cookie v20220309",
+  "mitm": {
+    "hosts": [
+      "event.momoshop.com.tw"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "momo_checkin_info.js",
+        "script_path": "https://kinta.ma/surge/scripts/momo_checkin_info.js",
+        "pattern": "^https:\\/\\/event\\.momoshop\\.com\\.tw\\/punch\\.PROMO$",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "momo_checkin",
+        "script_path": "https://kinta.ma/surge/scripts/momo_checkin.js",
+        "timeout_ms": 10000,
+        "cron": "16 0 * * *"
+      }
+    ]
+  }
+}

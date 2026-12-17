@@ -1,0 +1,136 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "搜狐",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-sohu-reject",
+        "rules": [
+          {
+            "domain": [
+              "hui.sohu.com"
+            ],
+            "domain_suffix": [
+              "ad.sohu.com",
+              "ads.sohu.com",
+              "aty.sohu.com",
+              "adnet.sohu.com",
+              "corp.sohu.com",
+              "cpc.sohu.com",
+              "go.sohu.com",
+              "hui.sohu.com",
+              "images.sohu.com",
+              "suvset.sohu.com",
+              "track.sohu.com",
+              "doc.go.sohu.com",
+              "i.go.sohu.com",
+              "imp.go.sohu.com",
+              "s.go.sohu.com",
+              "t.go.sohu.com",
+              "txt.go.sohu.com",
+              "x1.go.sohu.com",
+              "xls.go.sohu.com",
+              "ad.mail.sohu.com",
+              "3rd.t.sohu.com",
+              "888.tv.sohu.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-sohu-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.souhu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(api|api-bk\\d+)\\.tv\\.sohu\\.com\\/agg\\/api\\/app\\/config\\/bootstrap",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pic\\.k\\.sohu\\.com\\/img\\d\\/wb\\/tj\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.k\\.sohu\\.com\\/api\\/news\\/adsense",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/pic\\.k\\.sohu\\.com\\/img8\\/wb\\/tj\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/s1\\.api\\.tv\\.itc\\.cn\\/v4\\/mobile\\/control\\/switch\\.json",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/agn\\.aty\\.sohu\\.com\\/m?",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.k\\.sohu\\.com\\/api\\/channel\\/ad\\/",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/hui\\.sohu\\.com\\/predownload2\\/?",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/m\\.aty\\.sohu\\.com\\/openload?",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/mmg\\.aty\\.sohu\\.com\\/mqs?",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/mmg\\.aty\\.sohu\\.com\\/pvlog?",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/photocdn\\.sohu\\.com\\/tvmobilemvms",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/s\\.go\\.sohu\\.com\\/adgtr\\/\\?gbcode=",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

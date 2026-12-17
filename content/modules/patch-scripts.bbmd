@@ -1,0 +1,178 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Patch Scripts",
+  "description": "去广告、破解 更新日期：2020.5.15",
+  "mitm": {
+    "hosts": [
+      "-*.googlevideo.com",
+      "trade-acs.m.taobao.com",
+      "api.meiyan.com",
+      "api.m.jd.com",
+      "commerce-.*api.faceu.mobi",
+      "commerce-api.faceu.mobi",
+      "api.rr.tv",
+      "api.weibo.cn",
+      "mapi.weibo.com",
+      "*.uve.weibo.com",
+      "mp.weixin.qq.com",
+      "p.du.163.com",
+      "vsco.co",
+      "account.wps.*",
+      "ap*.intsig.net",
+      "api.vuevideo.net",
+      "api.picsart.c*",
+      "api.meiease.c*",
+      "api-intl.mr.meitu.com",
+      "license.pdfexpert.com",
+      "backend.getdrafts.com",
+      "nomo.dafork.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "京东比价插件",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/jd_price.js",
+        "script_update_interval": 0,
+        "pattern": "^https?://api\\.m\\.jd\\.com/client\\.action\\?functionId=(wareBusiness|serverConfig)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "淘宝比价插件Request",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/tb_price.js",
+        "pattern": "^http://.+/amdc/mobileDispatch",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "淘宝比价插件Response",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/tb_price.js",
+        "pattern": "^https?://trade-acs\\.m\\.taobao\\.com/gw/mtop\\.taobao\\.detail\\.getdetail",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博开屏去广告",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_launch.js",
+        "pattern": "^https?://(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博内去广告",
+        "script_path": "https://raw.githubusercontent.com/yichahucha/surge/master/wb_ad.js",
+        "pattern": "^https?://m?api\\.weibo\\.c(n|om)/2/(statuses/(unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|searchall|cardlist|page|!/photos/pic_recommend_status|video/tiny_stream_video_list)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微信公众号去广告",
+        "script_path": "https://Choler.github.io/Surge/Script/WeChat.js",
+        "pattern": "^https://mp\\.weixin\\.qq\\.com/mp/getappmsgad",
+        "phase": "request"
+      },
+      {
+        "name": "知乎feed去广告",
+        "script_path": "https://raw.githubusercontent.com/onewayticket255/Surge-Script/master/surge%20zhihu%20feed.js",
+        "pattern": "https://api.zhihu.com/moments/recommend",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "知乎recommend去广告",
+        "script_path": "https://raw.githubusercontent.com/onewayticket255/Surge-Script/master/surge%20zhihu%20recommend.js",
+        "pattern": "https://api.zhihu.com/topstory/recommend",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "哔哩哔哩首页tab去广告",
+        "script_path": "https://raw.githubusercontent.com/onewayticket255/Surge-Script/master/surge%20bilibili%20tab.js",
+        "pattern": "https://app.bilibili.com/x/resource/show/tab\\?access_key",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "哔哩哔哩feed去广告",
+        "script_path": "https://raw.githubusercontent.com/onewayticket255/Surge-Script/master/surge%20bilibili%20feed.js",
+        "pattern": "https://app.bilibili.com/x/v2/feed/index\\?access_key",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "网易蜗牛读书VIP",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/wnyd.js",
+        "pattern": "^https?:\\/\\/p\\.du\\.163\\.com\\/gain\\/readtime\\/info\\.json",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "vsco解锁VIP",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/File/vsco.js",
+        "pattern": "^https?:\\/\\/vsco\\.co\\/api\\/subscriptions\\/2.1\\/user-subscriptions\\/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Wps解锁VIP",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Wps.js",
+        "pattern": "^https://account.wps.*/api/users/",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "扫描全能王解锁Pro",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js",
+        "pattern": "^https:\\/\\/(api|api-cs)\\.intsig\\.net\\/purchase\\/cs\\/query_property\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "VUE解锁Pro",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/VUE.js",
+        "pattern": "^https:\\/\\/api\\.vuevideo\\.net\\/api\\/v1\\/(users\\/.+\\/profile|subtitle\\/prepare)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "PicsArt美易解锁Pro",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/PicsArt.js",
+        "pattern": "^https:\\/\\/api\\.(picsart|meiease)\\.c(n|om)\\/users\\/show\\/me\\.json",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "轻颜相机解锁VIP",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Script/qyxj.js",
+        "pattern": "^https:\\/\\/commerce-.*api\\.faceu\\.mobi\\/commerce\\/v1\\/subscription\\/user_info",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "美颜相机解锁内购",
+        "script_path": "https://raw.githubusercontent.com/nzw9314/QuantumultX/master/Script/myxj.js",
+        "pattern": "^https:\\/\\/api\\.meiyan\\.com\\/iap\\/verify\\.json",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "draft解锁",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/draft.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/backend\\.getdrafts\\.com\\/api\\/.*\\/verification",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Pdfexpert解锁VIP",
+        "script_path": "https://raw.githubusercontent.com/langkhach270389/Scripting/master/Pdfexpert.vip.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/license\\.pdfexpert\\.com\\/api\\/.+\\/subscription\\/(refresh$|check$)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

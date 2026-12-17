@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "流媒体资源嗅探@prod",
+  "description": "流媒体资源嗅探@author=gsonhub @version=rmup",
+  "scripts": {
+    "http": [
+      {
+        "name": "sniff-http-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/sniff.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/sniff\\.(log|json)",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "sniff-request-service",
+        "script_path": "https://charming-gnome-9c9592.netlify.app/sniff.js?v=rmup",
+        "timeout_ms": 10000,
+        "pattern": "\\.(flv|m3u8)\\?",
+        "phase": "request"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "v2ex签到",
+  "description": "脚本更新时间:2024.2.18 失效群内反馈 群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
+  "mitm": {
+    "hosts": [
+      "www.v2ex.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "v2ex获取Cookie",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/v2ex.js",
+        "pattern": "^https:\\/\\/www\\.v2ex\\.com\\/b\\/i\\/",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "v2ex签到",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/v2ex.js",
+        "cron": "0 0 * * *"
+      }
+    ]
+  }
+}

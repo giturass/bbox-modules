@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "OpenCat 自訂模型",
+  "description": "輸入自訂模型後在 OpenCat 選擇指定的 Deprecated 模型即可。 v20240809",
+  "mitm": {
+    "hosts": [
+      "api.openai.com",
+      "api.anthropic.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "[OpenCat] OpenCat自訂模型",
+        "script_path": "https://kinta.ma/surge/scripts/opencat_custom_model.js",
+        "argument": "openai_model={{{openai_model}}}&claude_model={{{claude_model}}}",
+        "pattern": "^https:\\/\\/api\\.openai\\.com\\/v1\\/chat\\/completions$|^https:\\/\\/api\\.anthropic\\.com\\/v1\\/messages$",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

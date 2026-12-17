@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "12306",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "ad.12306.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "12306",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/ad\\.12306\\.cn\\/ad\\/ser\\/getAdList",
+        "phase": "request",
+        "requires_body": true
+      }
+    ]
+  }
+}

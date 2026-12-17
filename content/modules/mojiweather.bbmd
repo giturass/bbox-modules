@@ -1,0 +1,44 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "墨迹天气",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-mojiweather-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad.api.moji.com",
+              "adlaunch.moji.com",
+              "ads.mojicdn.com",
+              "v1.log.moji.com"
+            ],
+            "domain_suffix": [
+              "cdn.moji.com",
+              "fds.api.moji.com",
+              "app.moji001.com",
+              "ugc.moji001.com",
+              "cdn.moji002.com",
+              "cdn2.moji002.com"
+            ],
+            "domain_keyword": [
+              "me.api.moji.com",
+              "android.bugly.qq.com",
+              "av1.xdrig.com",
+              "adash.man.aliyuncs.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-mojiweather-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

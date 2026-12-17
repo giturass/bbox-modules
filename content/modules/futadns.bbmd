@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "FutaDNS (futa.gg)",
+  "description": "啟用 FutaDNS",
+  "dns": {
+    "servers": [
+      {
+        "tag": "bbox-futadns-dns-1",
+        "type": "https",
+        "server": "doh.futa.gg",
+        "path": "/dns-query"
+      }
+    ]
+  }
+}

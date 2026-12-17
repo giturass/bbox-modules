@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for xhs: www.xiaohongshu.com",
+  "description": "Prefix search query with \"xhs \" to search https://www.xiaohongshu.com/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=xhs(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.xiaohongshu.com/search_result/?keyword=$1"
+      }
+    ]
+  }
+}

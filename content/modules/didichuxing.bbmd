@@ -1,0 +1,117 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "滴滴出行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "res.xiaojukeji.com",
+      "common.diditaxi.com.cn",
+      "hd.xiaojukeji.com",
+      "freight.xiaojukeji.com",
+      "daijia.kuaidadi.com",
+      "ct.xiaojukeji.com",
+      "conf.diditaxi.com.cn"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/hd\\.xiaojukeji\\.com\\/d",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/ct\\.xiaojukeji\\.com\\/agent\\/v3\\/feeds",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/freight\\.xiaojukeji\\.com\\/gateway",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/xpget",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/mget",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v\\d\\/other\\/fast",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/conf\\.diditaxi\\.com\\.cn\\/dynamic\\/conf",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/common\\.diditaxi\\.com\\.cn\\/common\\/v\\d\\/usercenter\\/me",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/daijia\\.kuaidadi\\.com\\/gateway",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "滴滴出行",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/daijia\\.kuaidadi\\.com:443\\/gateway",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微信小程序个人中心净化",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/common\\.diditaxi\\.com\\.cn\\/common\\/v5",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

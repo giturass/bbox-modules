@@ -1,0 +1,62 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "东方财富",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-dongfangcaifu-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "bduserlog.eastmoney.com",
+              "js4.eastmoney.com",
+              "same.eastmoney.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-dongfangcaifu-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "app.ceair.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/emdcadvertise\\.eastmoney\\.com\\/infoService\\/v\\d",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/app\\.ceair\\.com\\/customize\\/security\\/update",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/app\\.ceair\\.com\\/customize\\/main\\/adScreen",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿里云盘签到",
+  "description": "阿里云盘签到",
+  "mitm": {
+    "hosts": [
+      "auth.aliyundrive.com"
+    ]
+  }
+}

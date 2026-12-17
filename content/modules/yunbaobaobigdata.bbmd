@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "云宝宝大数据",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "nnapp.cloudbae.cn"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/nnapp\\.cloudbae\\.cn:\\d+\\/mc\\/api\\/advert/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/nnapp\\.cloudbae\\.cn\\/mc\\/api\\/advert/",
+        "action": "reject"
+      }
+    ]
+  }
+}

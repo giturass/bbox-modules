@@ -1,0 +1,395 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "微博去广告&净化",
+  "description": "去除常见的广告和部分多余的模块",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-weibo-4-reject",
+        "rules": [
+          {
+            "domain": [
+              "bootpreload.uve.weibo.com",
+              "datacollection.uve.weibo.com",
+              "adpinpai.video.weibocdn.com"
+            ],
+            "domain_suffix": [
+              "biz.weibo.com",
+              "fastimage.uve.weibo.com",
+              "adimg.vue.weibo.com",
+              "zymo.mps.weibo.com",
+              "weibomingzi.com",
+              "sdkapp.uve.weibo.com",
+              "promote.biz.weibo.cn",
+              "gw5.push.mcp.weibo.cn",
+              "gw6.push.mcp.weibo.cn",
+              "game.weibo.cn",
+              "adimg.uve.weibo.com",
+              "game.weibo.com",
+              "ads.viber.com",
+              "ads-d.viber.com",
+              "ads.aws.viber.com",
+              "alitui.weibo.com",
+              "dp.im.weibo.cn",
+              "biz.weibo.com.cn",
+              "click.uve.weibo.com",
+              "wax.weibo.com",
+              "wbapp.uve.weibo.com",
+              "widget.weibo.com",
+              "dsp.edm.weibo.cn",
+              "alitui.weibo.com.cn",
+              "tui.weibo.com",
+              "wax.weibo.com.cn",
+              "ad.weibo.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-weibo-4-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.weibo.cn",
+      "*.weibo.com",
+      "weibo.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^https?:\\/\\/api\\.weibo\\.cn\\/2\\/(push\\/active|client\\/addlog_batch|ad\\/preload)\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/api-cloudim\\.api\\.weibo\\.com\\/v1\\/log\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/(get-lbs-cell-info\\.php|sdkconfig\\.php)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/logservice\\/service\\?",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/api\\.weibo\\.c(n|om)\\/\\d\\/(cardlist\\?v_f=\\d|ad\\/weibointl\\?)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.c(n|om)\\/portal\\.php\\?a=hot_search_users",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.c(n|om)\\/portal\\.php\\?a=get_searching_info",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.c(n|om)\\/portal\\.php\\?a=treehole&auth=",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/\\d/push\\/daily",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/huati\\/(discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/bootrealtime\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/realtime",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/bootpreload\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/preload",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/card\\.weibo\\.com\\/article\\/m\\/aj\\/(reward|uvead)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/weibo\\.com\\/ttarticle\\/x\\/m\\/aj\\/(reward|uvead)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/huati\\/discovery_home_bottom_channels",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/chaohua\\/discovery\\/home_bottom\\/switch",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/was\\/finder\\/searchbarchange\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/push\\/info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "微博移除发现页广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/search\\/(finder|container_timeline|container_discover)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博热搜页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/(page|flowpage)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博话题页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/searchall\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博超话页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_timeline_topicpage\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博超话tab页净化",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_timeline_topic\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博详情页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/extend\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博详情页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_detail\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博最顶部的tab页分组",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/groups\\/allgroups\\/v2",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博评论区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/comments\\/mix_comments\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博评论区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/(container_detail_comment|container_detail_mix)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博转发区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_detail_forward\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博转发区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/repost_timeline\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博去广告以及去除各部分推广模块",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)/2/(cardlist|searchall|page|messageflow|statuses/(unread_)?friends(/|_)timeline|groups/timeline|statuses/(container_timeline|container_timeline_hot|unread_hot_timeline|extend|video_mixtimeline)|profile/(me|container_timeline)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|(\\!/)?live/media_homelist|comments/build_comments|container/get_item)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博去广告以及去除各部分推广模块",
+        "script_path": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "自定义tab皮肤",
+        "script_path": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/client\\/light_skin",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "非会员设置tab皮肤",
+        "script_path": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/new\\.vip\\.weibo\\.c(n|om)\\/littleskin\\/preview",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "解锁微博会员APP图标",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/weibo/weibo_vip.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/new\\.vip\\.weibo\\.c(n|om)\\/aj\\/appicon\\/list",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "微信阅读精简",
+  "description": "去除微信阅读扰人提示(beta)",
+  "mitm": {
+    "hosts": [
+      "i.weread.qq.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "WeRead",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/WeRead/weread.js",
+        "pattern": "https:\\/\\/i\\.weread\\.qq\\.com\\/(book\\/(reading[sS]tat|chapterReview)|user\\/profile|groups\\/readerEntrance|review\\/list|mobileSync)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

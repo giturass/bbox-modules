@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Harness Enhance",
+  "description": "Enhance harness.io experience.",
+  "mitm": {
+    "hosts": [
+      "*.harness.io",
+      "proxy-free.ff.harness.io"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https://.+.harness.io/api/csp/csp-report",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https://proxy-free.ff.harness.io/metrics/",
+        "action": "reject"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "pattern": "^https://.+.harness.io/auth/assets/",
+        "phase": "response",
+        "operation": "delete",
+        "header": "Cache-Control"
+      }
+    ]
+  }
+}

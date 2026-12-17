@@ -1,0 +1,46 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Sub-Sync 订阅同步",
+  "description": "填入机场 Surge 托管链接 (/nodes.list) 与 DoH/Host 模块 (/module.sgmodule)",
+  "dns": {
+    "rules": [
+      {
+        "domain": "sub.sync",
+        "query_type": "A",
+        "action": "predefined",
+        "answer": [
+          "sub.sync. 60 IN A 198.18.0.1"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Sub-Sync",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-Sync/Moore/Sub-Sync.js",
+        "timeout_ms": 30000,
+        "argument": "none|||true|||override",
+        "pattern": "^http://sub\\.sync/(module\\.sgmodule|nodes\\.list)(?:\\?.*)?$",
+        "phase": "request"
+      }
+    ],
+    "generic": [
+      {
+        "name": "Sub-Sync-Panel",
+        "script_path": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Module/Panel/Sub-Sync/Moore/Sub-Sync.js",
+        "timeout_ms": 30000,
+        "argument": "none|||true|||override"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Sub-Sync-Panel",
+      "title": "Sub-Sync · 待同步",
+      "content": "点击右上角刷新同步缓存",
+      "script": "Sub-Sync-Panel"
+    }
+  ]
+}

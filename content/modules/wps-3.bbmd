@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WPS",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "ios.wps.cn",
+      "mobile-pic.cache.iciba.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/ios\\.wps\\.cn\\/ad-statistics-service",
+        "action": "reject"
+      }
+    ]
+  }
+}

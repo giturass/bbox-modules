@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "扫描全能王",
+  "description": "解锁扫描全能王",
+  "mitm": {
+    "hosts": [
+      "ap*.intsig.net"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "扫描全能王",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/CamScanner.js",
+        "pattern": "https:\\/\\/(api|api-cs)\\.intsig\\.net\\/purchase\\/cs\\/query_property\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

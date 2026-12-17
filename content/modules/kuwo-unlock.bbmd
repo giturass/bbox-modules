@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷我音乐会员",
+  "description": "听书+下载+解锁数字专辑",
+  "mitm": {
+    "hosts": [
+      "*.kuwo.cn",
+      "*.lrts.me"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "酷我音乐完美解锁",
+        "script_path": "https://raw.githubusercontent.com/nameking77/Qx/main/rewrite/kw.js",
+        "pattern": "^https?:\\/\\/.*\\.(kuwo|lrts)\\.(cn|me)\\/(a\\.p|music\\.pay|(vip\\/(v2|enc)\\/(theme|user\\/vip))|(EcomResource|(Mobile)?Ad)Serv(er|ice)).*",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

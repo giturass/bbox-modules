@@ -1,0 +1,37 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "YouTube Shorts Cleanup",
+  "description": "Intended for desktop YouTube web only. Removes the Shorts shelf from the home feed and search results, along with any loose Shorts card in either. Works in two layers: a script injected into the document handles the first screen of the home feed, which YouTube server-renders into ytInitialData, and a response filter handles the browse and search APIs behind every later page. The watch page sidebar is not filtered — no captured response served Shorts there.",
+  "mitm": {
+    "hosts": [
+      "www.youtube.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "youtube-page-cleanup",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/youtube_shorts_cleanup_frontend.js",
+        "pattern": "^https:\\/\\/www\\.youtube\\.com\\/(?:$|[?#]|results(?:[?#]|$)|watch(?:[?#]|$)|feed\\/|@|channel\\/|playlist(?:[?#]|$))",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 10485760
+      },
+      {
+        "name": "youtube-browse-cleanup",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/youtube_shorts_cleanup.js",
+        "pattern": "^https:\\/\\/www\\.youtube\\.com\\/youtubei\\/v1\\/browse(?:[?#]|$)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "youtube-search-cleanup",
+        "script_path": "https://raw.githubusercontent.com/cyberenchanter/surge-scripts/main/js/youtube_shorts_cleanup.js",
+        "pattern": "^https:\\/\\/www\\.youtube\\.com\\/youtubei\\/v1\\/search(?:[?#]|$)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

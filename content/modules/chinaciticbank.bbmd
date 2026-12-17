@@ -1,0 +1,40 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中信银行",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "wap.bank.ecitic.com",
+      "imcs.citicbank.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/imcs\\.citicbank\\.com\\/cloud\\/([a-fA-F0-9]{32})\\.(jpg|png)",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/wap.bank\\.ecitic\\.com:6443\\/NMBFOServer\\/cbframework\\.do\\?act=CUBEPAGEDATA",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/imcs\\.citicbank\\.com\\/cloud\\/.+(1125.+2436|1242.+2688|750.+1638|563.+1218)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

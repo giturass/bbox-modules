@@ -1,0 +1,192 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "芒果TV",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-mangotv-reject",
+        "rules": [
+          {
+            "domain": [
+              "dflow.bz.mgtv.com",
+              "encounter.bz.mgtv.com",
+              "floor.bz.mgtv.com",
+              "img.da.mgtv.com",
+              "layer.bz.mgtv.com",
+              "mob.bz.mgtv.com",
+              "mobile.da.mgtv.com",
+              "rc-topic-api.bz.mgtv.com",
+              "v2.da.mgtv.com",
+              "video.da.mgtv.com",
+              "vip.bz.mgtv.com",
+              "ys.da.mgtv.com"
+            ],
+            "domain_suffix": [
+              "mobile2.da.mgtv.com",
+              "cdn.cmop.mgtv.com",
+              "cmop.mgtv.com",
+              "imgaliyun.da.mgtv.com",
+              "imgaliyun.res.mgtv.com",
+              "m2.da.mgtv.com",
+              "mobaliyun.res.mgtv.com",
+              "pc.da.mgtv.com",
+              "pc1.da.mgtv.com",
+              "pcvideoaliyun.titan.mgtv.com",
+              "pcvideoyd.titan.mgtv.com",
+              "pcweb.v1.mgtv.com",
+              "py.da.mgtv.com",
+              "web.da.mgtv.com",
+              "x.da.mgtv.com",
+              "y.da.mgtv.com",
+              "da.mgtv.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-mangotv-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.mgtv.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/[\\d\\.]+:\\d{5}\\/\\?cmd=indexes",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/[\\d\\.]+\\/odin\\/c1\\/(channel\\/ads|skin\\/config)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/damang\\.api\\.mgtv\\.com\\/station\\/album\\/red\\/dot\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/hb-boom\\.api\\.mgtv\\.com\\/release\\/pullReleaseInfo",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mobile\\.api\\.mgtv\\.com\\/v2\\/mobile\\/checkUpdate\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mobileso\\.bz\\.mgtv\\.com\\/spotlight\\/search\\/v1\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "芒果TV我的页面",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/me\\.bz\\.mgtv\\.com\\/v3\\/module\\/list\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "芒果TV首页信息流,顶部tab",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/mob-st\\.bz\\.mgtv\\.com\\/odin\\/c1\\/channel\\/index\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "芒果TV",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/dc2?\\.bz\\.mgtv\\.com\\/dynamic\\/v1\\/channel\\/(index|vrsList)\\/\\w",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "芒果TV底部tab",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/mobile\\.api\\.mgtv\\.com\\/mobile\\/config\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "芒果TV播放详情页",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/mobile\\.api\\.mgtv\\.com\\/v10\\/video\\/info\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "芒果TV播放详情页",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/mobile-thor\\.api\\.mgtv\\.com\\/v1\\/vod\\/info\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "芒果TV搜索框填充词",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/mobileso\\.bz\\.mgtv\\.com\\/mobile\\/recommend\\/v2\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "豆瓣影视",
+  "description": "Web版豆瓣电影和电视剧添加便捷播放源按钮",
+  "mitm": {
+    "hosts": [
+      "m.douban.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "豆瓣影视",
+        "script_path": "https://raw.githubusercontent.com/I-am-R-E/Surge/main/JavaScript/DouBan.js",
+        "timeout_ms": 10000,
+        "pattern": "^https?:\\/\\/m\\.douban\\.com\\/movie\\/subject\\/\\d+\\/",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

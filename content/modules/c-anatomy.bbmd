@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "C. Anatomy",
+  "description": "Enable professional features",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-c-anatomy-reject",
+        "rules": [
+          {
+            "domain": [
+              "3d4medical.count.ly"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-c-anatomy-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "ca.3d4medical.com"
+    ]
+  }
+}

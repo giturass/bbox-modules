@@ -1,0 +1,159 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "番茄小说去广告",
+  "description": "番茄小说去广告：拦截广告素材、广告 SDK 与统计回传域名，保留正文、书架与抖音商城等共享电商链路。番茄存在证书固定，模块以域名与规则集为主，不依赖脚本改写接口。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-fanqie-reject",
+        "rules": [
+          {
+            "domain": [
+              "frontier-aweme.snssdk.com",
+              "mon.snssdk.com",
+              "toblog.ctobsnssdk.com",
+              "mssdk.zijieapi.com",
+              "lf26-cdn-tos.bytegecko.com",
+              "p6-ad-sign.byteimg.com",
+              "p9-ad-sign.byteimg.com",
+              "zlink.ugsdk.cn",
+              "dig.bdurl.net",
+              "activity-ag.awemeughun.com",
+              "ads5-normal-hl.zijieapi.com",
+              "ads3-normal-hl.zijieapi.com",
+              "ads5-normal.zijieapi.com",
+              "ads3-normal.zijieapi.com",
+              "abtest3-misc.zijieapi.com",
+              "abtest3-misc-hl.zijieapi.com",
+              "abtest3-misc-lf.zijieapi.com",
+              "mssdk3-normal-lf.zijieapi.com",
+              "ads5-normal-lf.zijieapi.com",
+              "ads3-normal-lf.zijieapi.com",
+              "frontier100-toutiao-lf.fqnovel.com"
+            ],
+            "domain_suffix": [
+              "pangolin-sdk-toutiao.com",
+              "pglstatp-toutiao.com",
+              "toutiaocloud.com",
+              "toutiaocloud.net",
+              "sjxydc.com",
+              "fqnovelvod.com",
+              "ad.toutiao.com",
+              "ad.zijieapi.com",
+              "ads.zijieapi.com",
+              "mon.zijieapi.com",
+              "log-api.pangolin-sdk-toutiao.com",
+              "log-api.pangolin-sdk-toutiao-b.com",
+              "gromore.pangolin-sdk-toutiao.com",
+              "api-access.pangolin-sdk-toutiao1.com",
+              "api-access.pangolin-sdk-toutiao-b.com",
+              "pangolin.snssdk.com",
+              "jdjr.jd.com",
+              "jr.jd.com",
+              "ccc-x.jd.com",
+              "knicks.jd.com",
+              "p3-ad-sign.byteimg.com",
+              "yingt.fun",
+              "ndcpp.com"
+            ],
+            "domain_keyword": [
+              "applog-lf.fqnovel.com",
+              "applog-hl.fqnovel.com",
+              "applog-lq.fqnovel.com",
+              "misc-lf.fqnovel.com",
+              "misc-hl.fqnovel.com",
+              "misc-lq.fqnovel.com",
+              "applog.zijieapi.com",
+              "-misc-lf.amemv.com",
+              "applog-lf.amemv.com",
+              "webcast-gr-sourcecdn",
+              "gr-sourcecdn",
+              "dy-sourcecdn",
+              "webcastcdn-tos",
+              "webcast-cdn-tos",
+              "-ad.ecombdimg.com",
+              "luckycat.byteimg.com",
+              "mgsdk-sign.byteimg.com",
+              "-open.douyin.com",
+              "-open-lf.douyin.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-fanqie-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "reading.snssdk.com",
+      "ichannel.snssdk.com",
+      "*.pangolin-sdk-toutiao.com",
+      "api-access.pangolin-sdk-toutiao.com",
+      "*.pglstatp-toutiao.com",
+      "*.pstatp.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/.+\\.pangolin-sdk-toutiao\\.com\\/api\\/ad\\/union\\/sdk\\/(get_ads|stats|settings)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api-access\\.pangolin-sdk-toutiao\\.com\\/api\\/ad\\/union\\/sdk\\/(get_ads|stats|settings)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pglstatp-toutiao\\.com\\/.+\\/toutiao\\.mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/(obj|img)\\/(ad-app-package|ad)\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/(obj|img)\\/web\\.business\\.image\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/obj\\/ad-pattern\\/renderer",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/(ad-app-package|ad)\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pstatp\\.com\\/obj\\/mosaic-legacy\\/.+\\?from\\=ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pstatp\\.com\\/bytecom\\/resource\\/track_log\\/src\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gurd\\.snssdk\\.com\\/src\\/server\\/v3\\/package",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.snssdk\\.com\\/video\\/play\\/1\\/toutiao\\/.+\\/mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.snssdk\\.com\\/api\\/ad\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.snssdk\\.com\\/motor\\/operation\\/activity\\/display\\/config\\/V2\\/",
+        "action": "reject"
+      }
+    ]
+  }
+}

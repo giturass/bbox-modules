@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "今日入账",
+  "description": "今日入账面板：显示今日收入、预计总额、计薪工时、工作进度、两段用餐休息与下班倒计时，以及本月累计与含本班合计；纯本地计算，每 60 秒刷新。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "salary-widget-remote",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/salary-widget-panel.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 10000,
+        "argument": "WORK_START=-|LUNCH_START=-|LUNCH_END=-|DINNER_START=-|DINNER_END=-|WORK_END=-|REST_DAYS=-|CUSTOM_DAYS=-|HOURLY_WAGE=-"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "今日入账",
+      "script": "salary-widget-remote",
+      "update_interval": 60
+    }
+  ]
+}

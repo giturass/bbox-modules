@@ -1,0 +1,21 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "微信图片外链修复",
+  "description": "修复\"此图片来自微信公众平台 未经允许不可引用\"",
+  "mitm": {
+    "hosts": [
+      "mmbiz.qpic.cn"
+    ]
+  },
+  "http_rewrite": {
+    "header_rewrite": [
+      {
+        "pattern": "^https://mmbiz\\.qpic\\.cn/",
+        "phase": "request",
+        "operation": "delete",
+        "header": "Referer"
+      }
+    ]
+  }
+}

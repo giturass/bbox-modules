@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "百度云加速",
+  "description": "百度云倍速播放",
+  "mitm": {
+    "hosts": [
+      "pan.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "百度云加速",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/BaiduCloud.js",
+        "pattern": "https:\\/\\/pan\\.baidu\\.com\\/rest\\/2\\.0\\/membership\\/user",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

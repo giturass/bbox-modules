@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "起点App去广告",
+  "description": "Surge和Loon可以完美去广告.但qx需全程开启代理软件才可以去广告",
+  "mitm": {
+    "hosts": [
+      "magev6.if.qidian.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "起点json",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/qidian.js",
+        "pattern": "^https:\\/\\/magev6\\.if\\.qidian\\.com\\/argus\\/api\\/(v4\\/client\\/getsplashscreen|v2\\/(deeplink\\/geturl|dailyrecommend\\/getdailyrecommend)|v1\\/(client\\/getconf$|bookshelf\\/getHoverAdv|adv\\/getadvlistbatch\\?positions=iOS_tab))",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

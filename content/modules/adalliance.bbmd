@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "快手联盟,优量汇,穿山甲「广告联盟」",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api-access.pangolin-sdk-toutiao.com",
+      "mi.gdt.qq.com",
+      "open.e.kuaishou.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "快手联盟,优量汇,穿山甲「广告联盟」",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/adsense.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/(api-access\\.pangolin-sdk-toutiao\\.com\\/api\\/ad\\/union\\/sdk\\/get_ads|open\\.e\\.kuaishou\\.com\\/rest\\/e\\/v3\\/open\\/univ$|mi\\.gdt\\.qq\\.com\\/gdt_mview\\.fcg\\?)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "拉卡拉",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "gmp.lakala.com",
+      "wallet.lakala.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/(?:gmp|wallet)\\.lakala\\.com\\/(?:gmp\\/openapi\\/v2\\/resource_space\\/getResourceSpace|m\\/(?:a\\/lama\\/mgt\\/activity\\/biz\\/query\\/byMerInfo|lama\\/mgt\\/activity\\/(?:bank|biz)\\/query\\/list))",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

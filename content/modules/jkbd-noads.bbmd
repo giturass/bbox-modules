@@ -1,0 +1,55 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "驾考宝典 去广告",
+  "description": "按驾考宝典官方《第三方SDK目录》里登记的广告 SDK 做域名拦截：穿山甲（头条广告）、百度联盟、优量汇（腾讯广告）、移动安全联盟监测，以及开屏广告域名 scs.kakamobi.cn。仅拦截广告素材与广告请求，不动题库、视频课、登录等业务域名。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-jkbd-noads-reject",
+        "rules": [
+          {
+            "domain": [
+              "scs.kakamobi.cn",
+              "ads3-normal.zijieapi.com",
+              "ads3-normal-lf.zijieapi.com",
+              "ads3-normal-lq.zijieapi.com",
+              "ads5-normal.zijieapi.com",
+              "ads5-normal-hl.zijieapi.com",
+              "ads5-normal-lf.zijieapi.com",
+              "ads5-normal-lq.zijieapi.com",
+              "starkgame.zijieapi.com"
+            ],
+            "domain_suffix": [
+              "ad.kakamobi.cn",
+              "pangolin-sdk-toutiao.com",
+              "pglstatp-toutiao.com",
+              "gromore.cn",
+              "csjplatform.com",
+              "oceanengine.com",
+              "union.baidu.com",
+              "mobads.baidu.com",
+              "cpro.baidu.com",
+              "pos.baidu.com",
+              "gdt.qq.com",
+              "e.qq.com",
+              "adsmind.3g.qq.com",
+              "admobile.top",
+              "bayescom.com",
+              "voiceads.cn",
+              "adkwai.com",
+              "adukwai.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-jkbd-noads-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

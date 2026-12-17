@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "机场流量信息",
+  "description": "直接复制机场订阅地址进去就行",
+  "scripts": {
+    "generic": [
+      {
+        "name": "订阅面板",
+        "script_path": "https://raw.githubusercontent.com/IBL3ND/MK/refs/heads/main/subscription-info.js",
+        "timeout_ms": 20000,
+        "argument": "title1=订阅A名称&url1=订阅A地址&resetDay1=重置日&title2=订阅B名称&url2=订阅B地址&resetDay2=重置日&title3=订阅C名称&url3=订阅C地址&resetDay3=重置日&title4=订阅D名称&url4=订阅D地址&resetDay4=重置日&title5=订阅E名称&url5=订阅E地址&resetDay5=重置日"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "订阅流量",
+      "script": "订阅面板",
+      "update_interval": 3600
+    }
+  ]
+}

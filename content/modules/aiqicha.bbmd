@@ -1,0 +1,96 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "爱企查",
+  "description": "爱企查去广告及VIP",
+  "mitm": {
+    "hosts": [
+      "aiqicha.baidu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/180\\.76\\.76\\.112\\/v\\d\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/app\\/commonstatusAjax",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/app\\/bannerPicAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/app\\/getPopConfigAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/app\\/getHotTopicAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/app\\/getNewsReportAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/app\\/getExpertVideoAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/apps\\/getHotRecommendV2Ajax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/m\\/getLoginWordsAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/app\\/getAppPopSettingAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/apps\\/getHomeMonitorDataAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/aiqicha\\.baidu\\.com\\/apps\\/searchRecommendAjax",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "爱企查 VIP",
+        "script_path": "https://raw.githubusercontent.com/litieyin/AD_VIP/main/Script/aiqicha.js",
+        "pattern": "^https:\\//aiqicha.baidu.com\\/usercenter\\/getvipinfoajax",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

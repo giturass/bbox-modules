@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿里网盘crack 测试 @zqzess",
+  "description": "阿里网盘fake vip 测试",
+  "mitm": {
+    "hosts": [
+      "api.aliyundrive.com",
+      "member.aliyundrive.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "阿里网盘crack",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/debug/aDriveCrack/aDriveCrack_test.js",
+        "pattern": "^https:\\/\\/(api|member)\\.aliyundrive\\.com\\/(adrive|v1|v2|business|databox)\\/.+\\/(me|vip|feature|info|get_personal_info|driveCapacityDetails)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

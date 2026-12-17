@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "面板-汽油价格",
+  "description": "展示当地汽油价格",
+  "scripts": {
+    "generic": [
+      {
+        "name": "QiYou",
+        "script_path": "https://raw.githubusercontent.com/cc63/Surge/main/Module/Panel/QiYou/Moore/YJ.js",
+        "timeout_ms": 5000,
+        "argument": "shandong"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "QiYou",
+      "script": "QiYou",
+      "update_interval": 43200
+    }
+  ]
+}

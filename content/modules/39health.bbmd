@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "39健康网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-39health-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "app-g.39.net",
+              "d.39.net",
+              "dpvc.39.net",
+              "thetestpage.39.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-39health-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

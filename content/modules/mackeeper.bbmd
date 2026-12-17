@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "MacKeeper",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-mackeeper-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "mackeeper.com",
+              "download.mackeeper.com",
+              "event.mackeeper.com",
+              "mackeeperapp.mackeeper.com",
+              "zryydi.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-mackeeper-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

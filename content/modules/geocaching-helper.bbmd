@@ -1,0 +1,47 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Geocaching 助手",
+  "description": "用于修正 Geocaching 的 GPS 坐标、翻译 log / describe",
+  "mitm": {
+    "hosts": [
+      "api.groundspeak.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Geocaching cache",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.groundspeak\\.com\\/mobile\\/v\\d\\/geocaches\\/GC[A-Z0-9]{5}(?:\\/(geocachelogs|userwaypoints|additionalwaypoints))?(?:\\?.*)?$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Geocaching map",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.groundspeak\\.com\\/mobile\\/v\\d\\/map\\/search\\?adventuresTake",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Geocaching unlock",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.groundspeak\\.com\\/mobile\\/v\\d\\/profileview",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Adventure Lab",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/geocaching_helper.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.groundspeak\\.com\\/adventuresmobile\\/v\\d\\/public\\/adventures\\/[a-zA-Z0-9-]+",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

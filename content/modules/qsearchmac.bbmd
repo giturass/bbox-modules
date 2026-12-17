@@ -1,0 +1,186 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "聚合搜索mac版 @zqzess",
+  "description": "全能搜索，适配多浏览器(需要把的搜索引擎设置为：百度)，搜索示例:gg 充电宝",
+  "mitm": {
+    "hosts": [
+      "www.baidu.com",
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=wk\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://zh.wikipedia.org/wiki/$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=wk\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://zh.wikipedia.org/wiki/$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=wk%20([^&]+)",
+        "action": "302",
+        "replacement": "https://zh.wikipedia.org/wiki/$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=wiki\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://wikipedia.org/wiki/$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=wiki\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://wikipedia.org/wiki/$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=wiki%20([^&]+)",
+        "action": "302",
+        "replacement": "https://wikipedia.org/wiki/$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=sof\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://stackoverflow.com/search?q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=sof\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://stackoverflow.com/search?q=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=sof%20([^&]+)",
+        "action": "302",
+        "replacement": "https://stackoverflow.com/search?q=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=yd\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://dict.youdao.com/search?q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=yd\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://dict.youdao.com/search?q=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=yd%20([^&]+)",
+        "action": "302",
+        "replacement": "https://dict.youdao.com/search?q=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=gh\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://github.com/search?q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=gh\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://github.com/search?q=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=gh%20([^&]+)",
+        "action": "302",
+        "replacement": "https://github.com/search?q=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=wb\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://s.weibo.com/weibo/$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=wb\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://s.weibo.com/weibo/$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=wb%20([^&]+)",
+        "action": "302",
+        "replacement": "https://s.weibo.com/weibo/$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=wx\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://weixin.sogou.com/weixinwap?query=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=wx\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://weixin.sogou.com/weixinwap?query=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=wx%20([^&]+)",
+        "action": "302",
+        "replacement": "https://weixin.sogou.com/weixinwap?query=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=ytb\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://www.youtube.com/results?search_query=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=ytb\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://www.youtube.com/results?search_query=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=ytb%20([^&]+)",
+        "action": "302",
+        "replacement": "https://www.youtube.com/results?search_query=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=bi\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://cn.bing.com/search?q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=bi\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://cn.bing.com/search?q=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=bi%20([^&]+)",
+        "action": "302",
+        "replacement": "https://cn.bing.com/search?q=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=ddg\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://duckduckgo.com/?ia=about&q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=ddg\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://duckduckgo.com/?ia=about&q=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=ddg%20([^&]+)",
+        "action": "302",
+        "replacement": "https://duckduckgo.com/?ia=about&q=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com/s\\?wd=gg\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://www.google.com/search?q=$1"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/baidu\\?tn=(.+)&ie=(.+)&wd=gg\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://www.google.com/search?q=$3"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.baidu\\.com\\/s\\?ie=(.+)&wd=gg%20([^&]+)",
+        "action": "302",
+        "replacement": "https://www.google.com/search?q=$2"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.google\\.com\\/search\\?q=bd\\+([^&]+)",
+        "action": "302",
+        "replacement": "https://www.baidu.com/s?ie=utf-8&wd=$1"
+      }
+    ]
+  }
+}

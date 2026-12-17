@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Musixmatch",
+  "description": "Musixmatch解锁",
+  "mitm": {
+    "hosts": [
+      "apic.musixmatch.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Musixmatch",
+        "script_path": "https://raw.githubusercontent.com/Marol62926/MarScrpt/main/musixmatch.js",
+        "pattern": "https://apic.musixmatch.com/ws/1.1/config.get",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "番茄小说",
+  "description": "番茄小说广告屏蔽",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-fanqienovel-2-reject",
+        "rules": [
+          {
+            "domain": [
+              "p6-ad-sign.byteimg.com",
+              "p9-ad-sign.byteimg.com",
+              "i.snssdk.com",
+              "i-lq.snssdk.com",
+              "dig.bdurl.net",
+              "activity-ag.awemeughun.com",
+              "mcs.snssdk.com",
+              "tnc3-alisc1.snssdk.com",
+              "security-lq.snssdk.com",
+              "tnc3-aliec2.snssdk.com",
+              "is.snssdk.com",
+              "msync-im1-vip6-std.easemob.com",
+              "apd-pcdnwxlogin.teg.tencent-cloud.net",
+              "api.iegadp.qq.com",
+              "sf3-ttcdn-tos.pstatp.com",
+              "v6-novelapp.ixigua.com"
+            ],
+            "domain_suffix": [
+              "pglstatp-toutiao.com",
+              "byteorge.com",
+              "bytegoofy.com",
+              "bytedance.com"
+            ],
+            "domain_keyword": [
+              "zijieapi"
+            ],
+            "ip_cidr": [
+              "49.71.37.101/32",
+              "117.71.105.23/32",
+              "218.94.207.205/32",
+              "117.92.229.188/32",
+              "101.36.166.16/32",
+              "180.96.2.114/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-fanqienovel-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.pangolin-sdk-toutiao",
+      "*.pangolin-sdk-toutiao.*",
+      "*.pstatp.com",
+      "*.pstatp.com.*",
+      "*.pglstatp-toutiao.com.*",
+      "*.pglstatp-toutiao.com",
+      "gurd.snssdk.com",
+      "gurd.snssdk.com.*",
+      "*default.ixigua.com",
+      "adim.pinduoduo.com",
+      "*.fqnovelvod.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/.+\\.byteimg\\.com\\/ad-app-package",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/.+\\.byteimg\\.com\\/web\\.business\\.image",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pangolin-sdk-toutiao\\.com\\/api\\/ad\\/union\\/sdk\\/(get_ads|stats|settings)\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pglstatp-toutiao\\.com\\/.+\\/toutiao\\.mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/(obj|img)\\/(ad-app-package|ad)\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/(obj|img)\\/web\\.business\\.image\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/obj\\/ad-pattern\\/renderer",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/gurd\\.snssdk\\.com\\/src\\/server\\/v3\\/package",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.byteimg.com/tos-cn-i-1yzifmftcy\\/(.+)-jpeg\\.jpeg",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pstatp\\.com\\/obj\\/mosaic-legacy\\/.+\\?from\\=ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.pstatp\\.com\\/bytecom\\/resource\\/track_log\\/src\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.snssdk\\.com\\/video\\/play\\/1\\/toutiao\\/.+\\/mp4",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.snssdk.com\\/api\\/ad\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+?\\.snssdk\\.com\\/motor\\/operation\\/activity\\/display\\/config\\/V2\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.(pglstatp-toutiao|pstatp)\\.com\\/(ad-app-package|ad)\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/adim\\.pinduoduo\\.com\\/.+\\/toutiao\\?.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/v(\\d)+-novelapp\\.fqnovelvod\\.com\\/.+\\/video\\/.+",
+        "action": "reject"
+      }
+    ]
+  }
+}

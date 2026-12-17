@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Spotify解锁",
+  "description": "iOS必须>=iOS15系统,音质不能设置为超高(建议登录后再打开脚本,重启app等待脚本生效)",
+  "mitm": {
+    "hosts": [
+      "spclient.wg.spotify.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Spotify Json",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js",
+        "pattern": "^https:\\/\\/spclient\\.wg\\.spotify\\.com\\/(artistview\\/v1\\/artist|album-entity-view\\/v2\\/album)\\/",
+        "phase": "request"
+      },
+      {
+        "name": "Spotify Proto",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js",
+        "script_update_interval": 0,
+        "pattern": "^https:\\/\\/spclient\\.wg\\.spotify\\.com\\/(bootstrap\\/v1\\/bootstrap|user-customization-service\\/v1\\/customize)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      }
+    ]
+  }
+}

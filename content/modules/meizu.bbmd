@@ -1,0 +1,47 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "魅族 (Meizu)",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-meizu-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "api-flow.flyme.cn",
+              "bro.flyme.cn",
+              "t-e.flyme.cn",
+              "t-flow.flyme.cn",
+              "aider-res.meizu.com",
+              "api-game.meizu.com",
+              "api-push.meizu.com",
+              "cal.meizu.com",
+              "game-res.meizu.com",
+              "infocenter.meizu.com",
+              "openapi-news.meizu.com",
+              "reader.meizu.com",
+              "tongji-res1.meizu.com",
+              "uxip.meizu.com",
+              "umid.orion.meizu.com",
+              "ebook.res.meizu.com",
+              "game.res.meizu.com",
+              "push.res.meizu.com",
+              "reader.res.meizu.com",
+              "upush.res.meizu.com",
+              "aries.mzres.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-meizu-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

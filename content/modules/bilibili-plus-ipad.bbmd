@@ -1,0 +1,132 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bilibili-Plus-iPad",
+  "description": "去除b站广告，对app页面进行精简，解锁大会员画质",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-bilibili-plus-ipad-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "cm.bilibili.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-bilibili-plus-ipad-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "app.bilibili.com",
+      "api.bilibili.com",
+      "api.live.bilibili.com",
+      "api.vc.bilibili.com",
+      "grpc.biliapi.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/x\\/v2\\/dm\\/ad",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/season\\/app\\/related\\/recommend\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.comic\\/flash",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/search_svr\\/v\\d\\/Search\\/recommend_words",
+        "action": "reject-dict"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/season\\/app\\/related\\/recommend\\?",
+        "action": "reject-dict"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/Flash",
+        "action": "reject-dict"
+      },
+      {
+        "pattern": "^https?:\\/\\/manga\\.bilibili\\.com\\/twirp\\/comic\\.v\\d\\.Comic\\/ListFlash",
+        "action": "reject-dict"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "BiliBili_追番去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/page\\/bangumi",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_直播去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/app-room\\/v1\\/index\\/getInfoByRoom",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_动态去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/api\\.vc\\.bilibili\\.com\\/dynamic_svr\\/v1\\/dynamic_svr\\/dynamic_(history|new)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_开屏去广告",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/splash\\/list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "BiliBili_我的页面处理",
+        "script_path": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/archive/bilibili/bilibili_plus.js",
+        "pattern": "^https?:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/account\\/mine",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bili-proto",
+        "script_path": "https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js",
+        "timeout_ms": 10000,
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.app\\.(viewunite\\.v1\\.View\\/View|dynamic\\.v2\\.Dynamic\\/DynAll)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "BiliBili_HD",
+        "script_path": "https://raw.githubusercontent.com/GoodHolidays/Scripts/master/Script/BiliHD.js",
+        "pattern": "https:\\/\\/ap(p|i)\\.bilibili\\.com\\/((pgc\\/player\\/api\\/playurl)|(x\\/v2\\/account\\/myinfo\\?)|(x\\/v2\\/account/mine\\?))",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bilibili.interaction",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.beta.js",
+        "pattern": "https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmView",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

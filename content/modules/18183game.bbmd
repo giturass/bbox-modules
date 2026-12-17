@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "18183游戏网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-18183game-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "img1.18183.com",
+              "eezdx.erc.18183.com",
+              "zpe.klre.18183.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-18183game-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

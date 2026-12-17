@@ -1,0 +1,25 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "TB搜索广告再见",
+  "description": "去除TB搜索广告",
+  "mitm": {
+    "hosts": [
+      "guide-acs.m.taobao.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "tbSearch",
+        "script_path": "https://raw.githubusercontent.com/androidcn/userscripts/main/tbSearch.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.relationrecommend\\.mtoprecommend\\.recommend\\/",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 3145728
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AV去广告",
+  "description": "missav,jable 网页净化",
+  "mitm": {
+    "hosts": [
+      "missav.live",
+      "missav.ws",
+      "missav.ai",
+      "missav.com",
+      "netflav.com",
+      "jable.tv"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "https?:\\/\\/[0-9a-zA-Z]{10,16}\\.cloudfront\\.net\\/\\?[a-z]{3,7}=\\d{4,8}",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://creative.live.missav\\.(com|ai|ws)/widgets/Spot/lib.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "https://imasdk.googleapis.com/js/sdkloader/ima3.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "HereByAD",
+        "action": "reject"
+      },
+      {
+        "pattern": "herebyad",
+        "action": "reject"
+      },
+      {
+        "pattern": "ad-provider.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "ad.*\\.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "filemoon\\.sx.*/js/baf.js",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/mmfl02\\.com\\/assets\\/jquery\\/p2adult\\.js.*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/mmfl02\\.com\\/.*?\\&ads",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Missav(missav.com)",
+        "script_path": "https://limbopro.com/Adguard/Adblock4limbo.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/missav\\.(ws|live|com|ai)\\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))))).*",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Jable_MultiDomain",
+        "script_path": "https://limbopro.com/Adguard/Adblock4limbo.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/(?:[a-zA-Z0-9-]+\\.)*(?:91jable\\.(?:top|sbs)|jable\\.(?:cfd|tv)|jable1\\.(?:com|net|art|nl)|jable888\\.(?:com|net))\\/(?!(?:.*\\?(?:mode|login|cdn-cgi|verify|auth|captch)|.*\\.(?:js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf)$)).*",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "Netflav(netflav|netflav5|.com)",
+        "script_path": "https://limbopro.com/Adguard/Adblock4limbo.js",
+        "script_update_interval": 0,
+        "pattern": "^https?:\\/\\/(netflav|netflav5)\\.com\\/(?!(.*(cdn-cgi|verify|auth|captch|(\\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))))).*",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Twitter/Telegram 检测面板",
+  "description": "TG & X 连通性检测面板",
+  "scripts": {
+    "generic": [
+      {
+        "name": "📡 社交服务检测",
+        "script_path": "https://raw.githubusercontent.com/ty7817/surge-scripts/main/TgTwitterCheck.js",
+        "timeout_ms": 15000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "社交检测面板",
+      "title": "Twitter/Telegram检测",
+      "content": "请刷新",
+      "script": "📡 社交服务检测",
+      "update_interval": 300
+    }
+  ]
+}

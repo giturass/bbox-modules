@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "赶集网",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-ganji-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "jiaoben.ganji.cn",
+              "wuliao.ganji.cn",
+              "ad.ganji.com",
+              "ganjituiguang.ganji.com",
+              "sta.ganji.com",
+              "tralog.ganji.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-ganji-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

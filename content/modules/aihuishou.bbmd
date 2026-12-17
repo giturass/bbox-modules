@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "爱回收",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "gw.aihuishou.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/gw\\.aihuishou\\.com\\/app-portal\\/home\\/getadvertisement",
+        "action": "reject"
+      }
+    ]
+  }
+}

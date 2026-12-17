@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for ipinfo: ipinfo.io",
+  "description": "Prefix search query with \"ipinfo \" to search https://ipinfo.io/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=ipinfo(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://ipinfo.io/$1"
+      }
+    ]
+  }
+}

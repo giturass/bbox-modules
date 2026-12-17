@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for gm: www.google.com/maps/",
+  "description": "Prefix search query with \"gm \" to search www.google.com/maps/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=gm(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.google.com/maps/search/$1"
+      }
+    ]
+  }
+}

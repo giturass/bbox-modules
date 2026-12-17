@@ -1,0 +1,45 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Youtube (Music) Enhance",
+  "description": "适用于 Youtube & Youtube Music",
+  "mitm": {
+    "hosts": [
+      "*.googlevideo.com",
+      "youtubei.googleapis.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "youtube.response",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js",
+        "argument": "{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShorts\":false,\"debug\":false}",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/(youtubei\\/v1\\/(browse|next|player|search|reel\\/reel_watch_sequence|guide|account\\/get_setting|get_watch|log_event|config))(\\?(.*))?$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "youtube.request.init",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js",
+        "argument": "{\"captionLang\":\"off\"}",
+        "pattern": "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/initplayback.+&ack.*",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      },
+      {
+        "name": "youtube.request.log_event",
+        "script_path": "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js",
+        "pattern": "^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/log_event",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": -1
+      }
+    ]
+  }
+}

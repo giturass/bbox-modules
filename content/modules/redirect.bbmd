@@ -1,0 +1,446 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Redirect",
+  "description": "最后更新时间 2024-04-29 13:37:18",
+  "mitm": {
+    "hosts": [
+      "abbyychina.com",
+      "aicoin.cn",
+      "alienskins.cn",
+      "anydeskchina.cn",
+      "app.biliintl.com",
+      "bartender.cc",
+      "beyondcompare.cc",
+      "bingdianhuanyuan.cn",
+      "chemdraw.com.cn",
+      "cn.ultraiso.net",
+      "codesoftchina.com",
+      "coreldrawchina.com",
+      "crossoverchina.com",
+      "ditu.google.cn",
+      "dongmansoft.com",
+      "earmasterchina.cn",
+      "easyrecoverychina.com",
+      "ediuschina.com",
+      "firefox.com.cn",
+      "flstudiochina.com",
+      "folxchina.cn",
+      "formysql.com",
+      "g.cn",
+      "google.cn",
+      "guitarpro.cc",
+      "huishenghuiying.com.cn",
+      "hypeapp.cn",
+      "hypersnap.mairuan.com",
+      "iconworkshop.cn",
+      "idmchina.net",
+      "ign.xn--fiqs8s",
+      "imazingchina.com",
+      "imindmap.cc",
+      "jd.com",
+      "jihehuaban.com.cn",
+      "kingdeecn.cn",
+      "logoshejishi.com",
+      "logoshejishi.mairuan.com",
+      "luping.net.cn",
+      "map.google.cn",
+      "mathtype.cn",
+      "mi.com",
+      "mindmanager.cc",
+      "mindmanager.cn",
+      "mindmapper.cc",
+      "mycleanmymac.com",
+      "nicelabel.cc",
+      "ntfsformac.cn",
+      "officesoftcn.com",
+      "overturechina.com",
+      "passport.biliintl.com",
+      "passwordrecovery.cn",
+      "pdfexpert.cc",
+      "photozoomchina.com",
+      "shankejingling.com",
+      "suning.com",
+      "taobao.com",
+      "vegaschina.cn",
+      "www.abbyychina.com",
+      "www.aicoin.cn",
+      "www.alienskins.cn",
+      "www.anydeskchina.cn",
+      "www.bartender.cc",
+      "www.betterzip.com",
+      "www.betterzip.net",
+      "www.betterzipcn.com",
+      "www.betterzipcn.net",
+      "www.beyondcompare.cc",
+      "www.bingdianhuanyuan.cn",
+      "www.chemdraw.com.cn",
+      "www.codesoftchina.com",
+      "www.coreldrawchina.com",
+      "www.crossoverchina.com",
+      "www.dongmansoft.com",
+      "www.earmasterchina.cn",
+      "www.easyrecoverychina.com",
+      "www.ediuschina.com",
+      "www.firefox.com.cn",
+      "www.flstudiochina.com",
+      "www.folxchina.cn",
+      "www.formysql.com",
+      "www.g.cn",
+      "www.google.cn",
+      "www.guitarpro.cc",
+      "www.huishenghuiying.com.cn",
+      "www.hypeapp.cn",
+      "www.iconworkshop.cn",
+      "www.idmchina.net",
+      "www.ign.xn--fiqs8s",
+      "www.imazingchina.com",
+      "www.imindmap.cc",
+      "www.jd.com",
+      "www.jihehuaban.com.cn",
+      "www.kingdeecn.cn",
+      "www.logoshejishi.com",
+      "www.luping.net.cn",
+      "www.mathtype.cn",
+      "www.mi.com",
+      "www.mindmanager.cc",
+      "www.mindmanager.cn",
+      "www.mindmapper.cc",
+      "www.mycleanmymac.com",
+      "www.nicelabel.cc",
+      "www.ntfsformac.cn",
+      "www.officesoftcn.com",
+      "www.overturechina.com",
+      "www.passwordrecovery.cn",
+      "www.pdfexpert.cc",
+      "www.photozoomchina.com",
+      "www.shankejingling.com",
+      "www.suning.com",
+      "www.xitongqingli.com",
+      "www.xshellcn.com",
+      "www.yhd.com",
+      "www.yuanchengxiezuo.com",
+      "www.zbrushcn.com",
+      "xitongqingli.com",
+      "xshellcn.com",
+      "yhd.com",
+      "you.163.com",
+      "yuanchengxiezuo.com",
+      "zbrushcn.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"(^https?:\\/\\/app\\.biliintl\\.com\\/(x\\/)?(intl|dm|reply|history|v\\d\\/(fav|msgfeed)).+?)(&s_locale=zh-Hans_[A-Z]{2})(.+?)(&sim_code=\\d+)(.+)\"",
+        "action": "302",
+        "replacement": "$1&s_locale=zh-Hans_PH$6&sim_code=51503$8"
+      },
+      {
+        "pattern": "\"(^https?:\\/\\/passport\\.biliintl\\.com\\/x\\/intl\\/passport-login\\/.+)(&s_locale=zh-Hans_[A-Z]{2})(.+)(&sim_code=\\d+)(.+)\"",
+        "action": "302",
+        "replacement": "$1&s_locale=zh-Hans_PH$35&sim_code=51503$5"
+      },
+      {
+        "pattern": "\"^http:\\/\\/(www.)?aicoin\\.cn\\/$\"",
+        "action": "302",
+        "replacement": "https://www.aicoin.com/"
+      },
+      {
+        "pattern": "\"^http:\\/\\/(www.)?jd\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.jd.com/"
+      },
+      {
+        "pattern": "\"^http:\\/\\/(www.)?mi\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.mi.com/"
+      },
+      {
+        "pattern": "\"^http:\\/\\/(www.)?suning\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://suning.com/"
+      },
+      {
+        "pattern": "\"^http:\\/\\/(www.)?taobao\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://taobao.com/"
+      },
+      {
+        "pattern": "\"^http:\\/\\/(www.)?yhd\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://yhd.com/"
+      },
+      {
+        "pattern": "\"^http:\\/\\/you\\.163\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://you.163.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(ditu|maps).google\\.cn\"",
+        "action": "302",
+        "replacement": "https://maps.google.com"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?(betterzipcn|betterzip)\\.(com|net)\\/\"",
+        "action": "302",
+        "replacement": "https://macitbetter.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?(g|google)\\.cn\"",
+        "action": "302",
+        "replacement": "https://www.google.com"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?(mycleanmymac|xitongqingli)\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://macpaw.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?abbyychina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.abbyy.cn/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?alienskins\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://exposure.software/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?anydeskchina\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://anydesk.com/zhs"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?bartender\\.cc\\/\"",
+        "action": "302",
+        "replacement": "https://www.macbartender.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?beyondcompare\\.cc\\/\"",
+        "action": "302",
+        "replacement": "https://www.scootersoftware.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?bingdianhuanyuan\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.faronics.com/zh-hans/products/deep-freeze"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?chemdraw\\.com\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.perkinelmer.com.cn/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?codesoftchina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.teklynx.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?coreldrawchina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.coreldraw.com/cn/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?crossoverchina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.codeweavers.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?dongmansoft\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.udongman.cn/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?earmasterchina\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.earmaster.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?easyrecoverychina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.ontrack.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?ediuschina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.grassvalley.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?firefox\\.com\\.cn\\/(download\\/)?$\"",
+        "action": "302",
+        "replacement": "https://www.mozilla.org/zh-CN/firefox/new/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?flstudiochina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.image-line.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?folxchina\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://mac.eltima.com/cn/download-manager.html"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?formysql\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.navicat.com.cn/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?guitarpro\\.cc\\/\"",
+        "action": "302",
+        "replacement": "https://www.guitar-pro.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?huishenghuiying\\.com\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.coreldraw.com/cn/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?hypeapp\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://tumult.com/hype/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?iconworkshop\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.axialis.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?idmchina\\.net\\/\"",
+        "action": "302",
+        "replacement": "https://www.internetdownloadmanager.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?ign\\.xn--fiqs8s\\/\"",
+        "action": "302",
+        "replacement": "http://cn.ign.com/ccpref/us"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?imazingchina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://imazing.com/zh"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?imindmap\\.cc\\/\"",
+        "action": "302",
+        "replacement": "https://www.ayoa.com/previously-imindmap/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?jihehuaban\\.com\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.chartwellyorke.com/sketchpad/x24795.html"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?kingdeecn\\.cn\\/\"",
+        "action": "302",
+        "replacement": "http://www.kingdee.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?logoshejishi\\.com\"",
+        "action": "302",
+        "replacement": "https://www.sothink.com/product/logo-design-software/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?luping\\.net\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.techsmith.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?mathtype\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.dessci.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?mindmanager\\.(cc|cn)\\/\"",
+        "action": "302",
+        "replacement": "https://www.mindjet.com/cn/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?mindmapper\\.cc\\/\"",
+        "action": "302",
+        "replacement": "https://www.mindmapper.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?nicelabel\\.cc\\/\"",
+        "action": "302",
+        "replacement": "https://www.nicelabel.com/zh/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?ntfsformac\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://china.paragon-software.com/home-mac/ntfs-for-mac/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?officesoftcn\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.microsoft.com/zh-cn/microsoft-365"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?overturechina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://sonicscores.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?passwordrecovery\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://cn.elcomsoft.com/aopr.html"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?pdfexpert\\.cc\\/\"",
+        "action": "302",
+        "replacement": "https://pdfexpert.com/zh"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?photozoomchina\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.benvista.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?shankejingling\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.sothink.com/product/flashdecompiler/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?vegaschina\\.cn\\/\"",
+        "action": "302",
+        "replacement": "https://www.vegascreativesoftware.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?xshellcn\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.netsarang.com/zh/xshell/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?yuanchengxiezuo\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.teamviewer.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?zbrushcn.com/\"",
+        "action": "302",
+        "replacement": "https://pixologic.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/(www.)?zbrushcn\\.com/\"",
+        "action": "302",
+        "replacement": "https://pixologic.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/cn\\.ultraiso\\.net\\/\"",
+        "action": "302",
+        "replacement": "https://cn.ezbsystems.com/ultraiso/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/hypersnap\\.mairuan\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.keyshot.com/"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/logoshejishi\\.mairuan\\.com\\/\"",
+        "action": "302",
+        "replacement": "https://www.sothink.com/product/logo-design-software/"
+      }
+    ]
+  }
+}

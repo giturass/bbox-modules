@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for hiltonzh: www.hilton.com/zh-hans/",
+  "description": "Prefix search query with \"hiltonzh \" to search www.hilton.com/zh-hans/search/",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=hiltonzh(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.hilton.com/zh-hans/search/?query=$1"
+      }
+    ]
+  }
+}

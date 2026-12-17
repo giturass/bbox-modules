@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿水ai签到",
+  "description": "适用于阿水ai 签到  https://ai.ashuiai.com   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
+  "mitm": {
+    "hosts": [
+      "api22.xiabb.chat"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "阿水ai获取ck",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/asai.js",
+        "pattern": "^https:\\/\\/api22.xiabb\\.chat\\/chatapi\\/auth\\/memberInfo",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "阿水ai签到",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/asai.js",
+        "cron": "0 0 * * *"
+      }
+    ]
+  }
+}

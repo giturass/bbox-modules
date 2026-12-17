@@ -1,0 +1,81 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国移动云盘",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-chinamobileclouddrive-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad.mcloud.139.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-chinamobileclouddrive-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "mcmm.caiyun.feixin.10086.cn",
+      "mrp.mcloud.139.com",
+      "ad.mcloud.139.com",
+      "middle.yun.139.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/mcmm\\.caiyun\\.feixin\\.10086\\.cn:80\\/mcmm\\/api\\/IAdvert",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/mcmm\\.caiyun\\.feixin\\.10086\\.cn:80\\/mcmm\\/api\\/v\\d\\/getAdverts",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/middle\\.yun\\.139\\.com\\/openapi\\/cardConfig\\/queryCardInfoV3",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/ad\\.mcloud\\.139\\.com\\/advertapi\\/adv-filter\\/adv-filter\\/AdInfoFilter\\/getAdInfos",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mrp\\.mcloud\\.139\\.com\\/mc\\/mc-client-service\\/openapi\\/letter\\/query",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  }
+}

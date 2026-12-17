@@ -1,0 +1,30 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🐻 快看漫画 [签到]",
+  "description": "每日定时签到，模块参数可调整签到时间。\\n打开快看漫画APP点击\"我的\"即可获取cookie.",
+  "mitm": {
+    "hosts": [
+      "api.kkmh.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "快看漫画[Cookie]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/KuaiKan-DailyBonus/KKMH.js",
+        "pattern": "^https?:\\/\\/api\\.kkmh\\.com\\/v\\d\\/passport\\/user",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "快看漫画[签到]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/KuaiKan-DailyBonus/KKMH.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "cron": "10 9 * * *"
+      }
+    ]
+  }
+}

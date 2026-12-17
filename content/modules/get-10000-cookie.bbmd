@@ -1,0 +1,24 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "中国电信 Cookie",
+  "description": "自动抓取中国电信 Cookie，登录入口：http://u3v.cn/5uwtIP",
+  "mitm": {
+    "hosts": [
+      "e.189.cn",
+      "open.e.189.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "中国电信 Cookie",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/get_10000_cookie.js",
+        "script_update_interval": 0,
+        "timeout_ms": 1000000,
+        "pattern": "^https:\\/\\/(e\\.189\\.cn\\/store\\/user|open\\.e\\.189\\.cn\\/api\\/logbox\\/oauth2\\/loginSubmit\\.do)",
+        "phase": "request"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "酷安",
+  "description": "酷安去广告&推广",
+  "mitm": {
+    "hosts": [
+      "api.coolapk.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.coolapk\\.com\\/v6\\/search\\?.*type=hotSearch",
+        "data_type": "text",
+        "data": "https://raw.githubusercontent.com/BlackSpacee/Surge/main/Module/AdBlock/Policy/reject-dict.json"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "移除酷安广告",
+        "script_path": "https://kelee.one/Resource/Script/CoolApk/CoolApk_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.coolapk\\.com\\/v6\\/feed\\/(detail|replyList)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除酷安广告",
+        "script_path": "https://kelee.one/Resource/Script/CoolApk/CoolApk_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.coolapk\\.com\\/v6\\/main\\/(dataList|indexV8|init)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除酷安广告",
+        "script_path": "https://kelee.one/Resource/Script/CoolApk/CoolApk_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.coolapk\\.com\\/v6\\/page\\/dataList\\?",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

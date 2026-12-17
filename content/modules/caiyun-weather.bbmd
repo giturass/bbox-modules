@@ -1,0 +1,91 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "彩云天气VIP解锁",
+  "description": "彩云天气净化与会员解锁：拦截广告请求，清空首页活动与推荐位，改写会员接口返回长期 SVIP，为卫星云图与 48 小时预报请求补充鉴权头。",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-caiyun-weather-reject",
+        "rules": [
+          {
+            "domain": [
+              "gather.colorfulclouds.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-caiyun-weather-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.cyapi.cn",
+      "*.caiyunapp.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/ad\\.cyapi\\.cn\\/v2\\/req\\?app_name=weather",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "base64",
+        "data": "e30="
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "彩云活动净化",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 30000,
+        "pattern": "^https:\\/\\/(?:biz|wrapper|starplucker)\\.(?:cyapi|caiyunapp)\\.(?:cn|com)\\/v\\d\\/activity\\?app_name=weather",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "彩云广告净化",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 30000,
+        "pattern": "^https:\\/\\/(?:biz|wrapper|starplucker)\\.(?:cyapi|caiyunapp)\\.(?:cn|com)\\/(?:.+\\/)?v\\d\\/(?:trial_card\\/info|entries|friend_cards|operation|banners)|(?:banners|conditions)\\?app_name=weather",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "彩云会员解锁",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 30000,
+        "pattern": "^https:\\/\\/(?:biz|wrapper|starplucker)\\.(?:cyapi|caiyunapp)\\.(?:cn|com)\\/(?:v\\d\\/user\\?app_name|.+\\/v\\d\\/(?:vip_info|user_detail|user_info|privileges))",
+        "phase": "response",
+        "requires_body": true,
+        "max_body_bytes": 1048576
+      },
+      {
+        "name": "彩云云图鉴权",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 30000,
+        "pattern": "^https:\\/\\/(?:api|wrapper)\\.(?:cyapi|caiyunapp)\\.(?:cn|com)\\/v\\d\\/(?:satellite|nafp\\/origin_images)",
+        "phase": "request"
+      }
+    ]
+  }
+}

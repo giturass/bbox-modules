@@ -1,0 +1,64 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "迅雷",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-thunder-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "adsp.xunlei.com",
+              "static-xl9-ssl.xunlei.com",
+              "biz.live.xunlei.com",
+              "ct.niu.xunlei.com",
+              "mou.niu.xunlei.com",
+              "scene.vip.xunlei.com",
+              "tw13b093.sandai.net",
+              "xlmc.sandai.net",
+              "cpm.cm.sandai.net",
+              "master.wap.dphub.sandai.net",
+              "idx.m.hub.sandai.net",
+              "liveupdate.mac.sandai.net",
+              "hub5pn.wap.sandai.net",
+              "etl.xlmc.sandai.net",
+              "test.api.xlmc.sandai.net",
+              "pre.api.tw06.xlmc.sandai.net"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-thunder-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "images.client.vip.xunlei.com",
+      "api-shoulei-ssl.xunlei.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/images\\.client\\.vip\\.xunlei\\.com\\/.+?\\/advert\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/api-shoulei-ssl\\.xunlei\\.com\\/flowhub\\/v\\d\\/slots:batchGet",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

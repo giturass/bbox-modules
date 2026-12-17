@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "LinkWiFi",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-linkwifi-reject",
+        "rules": [
+          {
+            "domain": [
+              "a.wkanx.com",
+              "cwx.lianwangtech.com",
+              "c1wx.lianwangtech.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-linkwifi-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

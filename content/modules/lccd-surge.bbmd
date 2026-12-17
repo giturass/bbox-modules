@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "莱充充电签到",
+  "description": "微信公众号搜索莱充充电小程序 自动完成签到任务",
+  "mitm": {
+    "hosts": [
+      "shop.laichon.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "莱充充电Cookie",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/lccd.js",
+        "pattern": "^https:\\/\\/shop\\.laichon\\.com\\/api\\/v1\\/member\\/userinfo",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "莱充充电签到",
+        "script_path": "https://raw.githubusercontent.com/anyehttp/quantumult-x/main/task/lccd.js",
+        "cron": "0 0 * * *"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🍿️ DualSubs: 🇳 Netflix β",
+  "description": "(BETA) Netflix字幕增强及双语模块",
+  "mitm": {
+    "hosts": [
+      "*.netflix.com",
+      "*.oca.nflxvideo.net"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/(ios|tvos|win10)(-anycast)?\\.prod\\.(ftl|http1|cloud)\\.netflix\\.com\\/msl\\/playapi\\/(ios|cadmium)\\/(manifest|logblob|event)$",
+        "action": "reject"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "DualSubs.Netflix.Manifest.response.json",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Netflix/beta/js/DualSubs.Netflix.Manifest.response.beta.js",
+        "debug": true,
+        "pattern": "^https?:\\/\\/(ios|tvos|win10)\\.prod\\.(ftl|http1|cloud)\\.netflix\\.com\\/playapi\\/(ios|cadmium)\\/manifest$",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "DualSubs.Netflix.Translate.Subtitles.response",
+        "script_path": "https://raw.githubusercontent.com/DualSubs/Universal/main/archive/js/v1.4/Translate.response.beta.js",
+        "argument": "Switch=true&Languages[0]=AUTO&Languages[1]=ZH&ShowOnly=false",
+        "debug": true,
+        "pattern": "^https?:\\/\\/(.+)\\.oca\\.nflxvideo\\.net\\/\\?o=\\d+&v=\\d+&e=\\d+&t=.+",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

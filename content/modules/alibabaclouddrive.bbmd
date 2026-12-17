@@ -1,0 +1,60 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "阿里云盘",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "api.alipan.com",
+      "member.alipan.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/api\\.alipan\\.com\\/adrive\\/v1\\/file\\/getTopFolders",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/member\\.alipan\\.com\\/v2\\/activity\\/sign_in_luckyBottle",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "阿里云盘",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/api\\.alipan\\.com\\/apps\\/v2\\/users\\/home\\/(news|widgets)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "阿里云盘",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/member\\.alipan\\.com\\/v1\\/users\\/onboard_list",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

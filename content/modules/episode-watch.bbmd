@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "追更提醒",
+  "description": "追更提醒：从 360 影视、优酷、腾讯视频搜索中文剧，Bangumi 与 TVmaze 补充信息，仅匹配精确的正片更新标记，首次静默、跨源去重后通知。",
+  "scripts": {
+    "cron": [
+      {
+        "name": "episode-watch-cron",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/episode-watch.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 75000,
+        "argument": "cron|-",
+        "cron": "*/30 * * * *"
+      }
+    ],
+    "generic": [
+      {
+        "name": "episode-watch-panel",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/episode-watch.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 75000,
+        "argument": "panel|-"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "追更提醒",
+      "title": "追更提醒",
+      "content": "只填剧名即可自动追更；首次静默，之后新集通知",
+      "script": "episode-watch-panel",
+      "update_interval": 1800
+    }
+  ]
+}

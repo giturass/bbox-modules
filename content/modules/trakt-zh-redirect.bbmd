@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Trakt 中文与播放器跳转",
+  "description": "为 Trakt 电影、剧集与单集详情补全简体中文标题和简介，并在简介中添加 Infuse、Forward 与 Rex 搜索跳转链接。",
+  "mitm": {
+    "hosts": [
+      "api.trakt.tv"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Trakt 中文与播放器跳转",
+        "script_path": "https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/trakt.js",
+        "script_update_interval": 86400,
+        "pattern": "^https?:\\/\\/api\\.trakt\\.tv\\/(movies|shows)\\/.+",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

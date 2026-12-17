@@ -1,0 +1,68 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "驾校一点通",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-jiaxiaoyidiantong-reject",
+        "rules": [
+          {
+            "domain": [
+              "richmanapi.jxedt.com",
+              "richmanmain.jxedt.com",
+              "richmanrules.jxedt.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-jiaxiaoyidiantong-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "richmanrules.ksedt.com",
+      "api.jxedt.com",
+      "richmanapi.jxedt.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/richmanrules\\.ksedt\\.com\\/intellectWaterfall(Bidding)?\\/find",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.jxedt\\.com\\/ad\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/richmanapi\\.jxedt\\.com\\/api\\/(ad|adplus|banadplus)\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.jxedt\\.com\\/jump\\/EMiCcDNp",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/richmanmain\\.jxedt\\.com\\/advertisement\\/fallback",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

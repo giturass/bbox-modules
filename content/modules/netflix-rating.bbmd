@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Netflix IMDB 評分",
+  "description": "在 Netflix App 顯示評分。 v20200627",
+  "mitm": {
+    "hosts": [
+      "ios.prod.ftl.netflix.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "netflix_rating",
+        "script_path": "https://kinta.ma/surge/scripts/netflix_rating.js",
+        "pattern": "^https?://ios\\.prod\\.ftl\\.netflix\\.com/iosui/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "request"
+      },
+      {
+        "name": "netflix_rating",
+        "script_path": "https://kinta.ma/surge/scripts/netflix_rating.js",
+        "pattern": "^https?://ios\\.prod\\.ftl\\.netflix\\.com/iosui/user/.+path=%5B%22videos%22%2C%\\d+%22%2C%22summary%22%5D",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

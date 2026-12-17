@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "节假日倒计时",
+  "description": "通过panel显示节假日倒计时，节日当天早上有提醒。by @smartmimi",
+  "scripts": {
+    "generic": [
+      {
+        "name": "节假日倒计时",
+        "script_path": "https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/TimeCard.js",
+        "timeout_ms": 10000
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "节假日倒计时",
+      "script": "节假日倒计时",
+      "update_interval": 3600
+    }
+  ]
+}

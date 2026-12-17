@@ -1,0 +1,29 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "笔趣阁",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-biquge-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "j.biquge520.cc",
+              "m.biquge5200.cc",
+              "tt.biquge.la"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-biquge-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

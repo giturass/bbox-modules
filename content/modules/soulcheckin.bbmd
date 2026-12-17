@@ -1,0 +1,39 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Soul 自动签到",
+  "description": "捕获一次真实签到请求后每日自动重放；含面板手动执行",
+  "mitm": {
+    "hosts": [
+      "api-user.soulapp.cn",
+      "api-a.soulapp.cn",
+      "api.soulapp.cn",
+      "api-play.soulapp.cn",
+      "api-ucc.soulapp.cn",
+      "soul-permanent.soulapp.cn",
+      "app.soulapp.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "soul_sign_capture",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/soul_sign_capture.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?://[^/]*soulapp\\.cn/.*(sign|task|gift|reward|checkin)",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true,
+        "max_body_bytes": 262144
+      }
+    ],
+    "cron": [
+      {
+        "name": "soul_sign_cron",
+        "script_path": "https://raw.githubusercontent.com/mickeu/surge/main/Scripts/soul_sign_run.js",
+        "timeout_ms": 30000,
+        "cron": "5 8 * * *"
+      }
+    ]
+  }
+}

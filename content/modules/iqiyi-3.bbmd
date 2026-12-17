@@ -1,0 +1,16 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "爱奇艺签到",
+  "description": "by nubida",
+  "scripts": {
+    "cron": [
+      {
+        "name": "爱奇艺签到",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/iQIYI-DailyBonus/iQIYI.js",
+        "timeout_ms": 120000,
+        "cron": "10 0 * * *"
+      }
+    ]
+  }
+}

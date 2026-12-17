@@ -1,0 +1,32 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Oupeng (欧朋)",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-oupeng-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "ezine.oupeng.com",
+              "img-ad.oupeng.com",
+              "notify.oupeng.com",
+              "startup.oupeng.com",
+              "c.bxb.oupeng.com",
+              "r.bxb.oupeng.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-oupeng-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}

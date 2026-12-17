@@ -1,0 +1,58 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Cloudflare 一键优选（预览版）",
+  "description": "一键优选 10 个通过 YouTube Premium 检测的节点，自动同步后台。默认省流，完成后刷新订阅即可。",
+  "scripts": {
+    "generic": [
+      {
+        "name": "CF-AutoRank-Run",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.22.js",
+        "timeout_ms": 3600000,
+        "argument": "start|{{{backend}}}|lite|160|{{{admin_password}}}"
+      },
+      {
+        "name": "CF-AutoRank-Status",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.22.js",
+        "timeout_ms": 5000,
+        "argument": "status|{{{backend}}}|lite|160|"
+      },
+      {
+        "name": "CF-AutoRank-Cancel",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.22.js",
+        "timeout_ms": 5000,
+        "argument": "cancel|{{{backend}}}|lite|160|"
+      },
+      {
+        "name": "CF-AutoRank-Verify",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.22.js",
+        "timeout_ms": 180000,
+        "argument": "verify|{{{backend}}}|lite|160|{{{admin_password}}}"
+      },
+      {
+        "name": "CF-AutoRank-Rename",
+        "script_path": "https://raw.githubusercontent.com/nuvora-f44c84/surge-modules/main/scripts/CF-AutoRank-0.1.22.js",
+        "timeout_ms": 600000,
+        "argument": "rename|{{{backend}}}|lite|160|{{{admin_password}}}"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "CF-AutoRank-Overview",
+      "title": "Cloudflare 一键优选",
+      "content": "v0.1.22 模块已载入\\n点击开始；进度见下方",
+      "style": "info",
+      "script": "CF-AutoRank-Run",
+      "update_interval": 1
+    },
+    {
+      "name": "CF-AutoRank-Progress",
+      "title": "Cloudflare 测速进度",
+      "content": "v0.1.22 模块已载入\\n刷新查看进度",
+      "style": "info",
+      "script": "CF-AutoRank-Status",
+      "update_interval": 1
+    }
+  ]
+}

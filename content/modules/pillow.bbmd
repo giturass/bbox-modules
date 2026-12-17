@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Pillow Unlock",
+  "description": "Unlock Pillow, provided by an anonymous friend.",
+  "mitm": {
+    "hosts": [
+      "api.revenuecat.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "pillow.js",
+        "script_path": "https://raw.githubusercontent.com/cpphut/surge-scripts/main/js/pillow.js",
+        "pattern": "^https?:\\/\\/api\\.revenuecat\\.com\\/v1\\/(subscribers|receipts)",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

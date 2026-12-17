@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "波点音乐",
+  "description": "波点音乐解锁VIP/净化",
+  "mitm": {
+    "hosts": [
+      "bd-api.kuwo.cn"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "波点音乐",
+        "script_path": "https://raw.githubusercontent.com/chxm1023/Rewrite/main/bodian.js",
+        "timeout_ms": 60000,
+        "pattern": "^https:\\/\\/bd-api\\.kuwo\\.cn\\/api\\/(ucenter\\/users|play\\/listening\\/user|service\\/(home\\/index|banner\\/myPage|advert\\/watch))",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

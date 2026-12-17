@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "建行生活签到",
+  "description": "建行生活",
+  "mitm": {
+    "hosts": [
+      "yunbusiness.ccb.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "建行数据",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jhsh_checkIn.js",
+        "pattern": "^https:\\/\\/yunbusiness\\.ccb\\.com\\/(clp_coupon|clp_service)\\/txCtrl\\?txcode=(A3341A038|autoLogin)",
+        "phase": "request",
+        "requires_body": true
+      }
+    ],
+    "cron": [
+      {
+        "name": "建行生活",
+        "script_path": "https://raw.githubusercontent.com/FoKit/Scripts/main/scripts/jhsh_checkIn.js",
+        "script_update_interval": 0,
+        "timeout_ms": 60000,
+        "cron": "17 7 * * *"
+      }
+    ]
+  }
+}

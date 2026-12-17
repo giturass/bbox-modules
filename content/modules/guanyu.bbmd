@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "冠寓",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "guanyu.longfor.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/guanyu\\.longfor\\.com\\/app-server\\/api\\/v1\\/main\\/start",
+        "action": "reject"
+      }
+    ]
+  }
+}

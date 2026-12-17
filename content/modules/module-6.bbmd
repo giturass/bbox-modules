@@ -1,0 +1,74 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "WeChat优化",
+  "description": "广告过滤，外部链接解锁",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-module-6-reject",
+        "rules": [
+          {
+            "domain": [
+              "wxa.wxs.qq.com",
+              "wximg.wxs.qq.com",
+              "wxsmw.wxs.qq.com"
+            ],
+            "domain_suffix": [
+              "wxs.qq.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-module-6-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "wxa.wxs.qq.com",
+      "wximg.wxs.qq.com",
+      "wxsmw.wxs.qq.com",
+      "wxs.qq.com",
+      "wxsnsdy.wxs.qq.com",
+      "wxsmsdy.video.qq.com",
+      "wxsnsdythumb.wxs.qq.com",
+      "ccmsupport-sz.tenpay.com",
+      "mp.weixin.qq.com",
+      "ecard.shenzhentong.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https:\\/\\/ccmsupport-sz\\.tenpay\\.com\\/cgi-bin\\/common\\/ccm_page_element.cgi",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^http:\\/\\/\\w+\\.wxs\\.qq\\.com\\/\\d+\\/\\d+\\/(snscosdownload|snssvpdownload)\\/(SH|SZ)\\/reserved\\/\\w+",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\\?",
+        "status": 200,
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/ecard\\.shenzhentong\\.com\\/wxweb\\/bwxppub2\\/QryAdvertList\\.do",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      }
+    ]
+  }
+}

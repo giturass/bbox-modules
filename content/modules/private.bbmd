@@ -1,0 +1,88 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "private ads",
+  "description": "some private ad rules",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-private-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "adkwai.com",
+              "dreport.meituan.net",
+              "wreport1.meituan.net",
+              "report.meituan.com",
+              "hreport.meituan.com",
+              "api.neixin.cn",
+              "catdot.dianping.com",
+              "medusa.dianping.com",
+              "portal-portm.meituan.com",
+              "sankuai.com",
+              "c.xiaohongshu.com",
+              "t.xiaohongshu.com",
+              "t2.xiaohongshu.com",
+              "t2-test.xiaohongshu.com",
+              "as.xiaohongshu.com",
+              "lng.xiaohongshu.com",
+              "apm-track.xiaohongshu.com",
+              "apm-track-test.xiaohongshu.com",
+              "fse.xiaohongshu.com",
+              "fse.devops.xiaohongshu.com",
+              "fesentry.xiaohongshu.com",
+              "ads-img-al.xhscdn.com",
+              "ads-video-al.xhscdn.com",
+              "ads-video-qc.xhscdn.com",
+              "t-ads.xiaohongshu.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-private-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.xiaohongshu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/s3plus\\.meituan\\.net\\/v1\\/[0-9a-zA-Z-_=/?.]*\\/brandcpt-vedio\\/[0-9a-zA-Z-_=/?.]*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net/bizad/bizad_brandCpt_[0-9]*\\.jpg\\.webp@1284w_1l",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/p[0-9]\\.meituan\\.net[0-9a-zA-Z-_=/?.]*\\/bizad[0-9a-zA-Z-_=/?.]*",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/ads\\/apple\\/record",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/tag\\/ads_engage",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/www\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/ads\\/resource",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/pages\\.xiaohongshu\\.com\\/data\\/native\\/matrix_switches",
+        "action": "reject"
+      }
+    ]
+  }
+}

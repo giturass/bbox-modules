@@ -1,0 +1,85 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Talkatone",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-talkatone-reject",
+        "rules": [
+          {
+            "domain_suffix": [
+              "tappx.com",
+              "impression.link",
+              "jampp.com",
+              "adrta.com",
+              "googlesyndication-cn.com",
+              "doubleclick-cn.net",
+              "fonts.gstatic.cn",
+              "pomodoromedia.com",
+              "zemanta.com",
+              "mobilefuse.com",
+              "outbrainimg.com",
+              "trustarc.com",
+              "truste.com",
+              "adsrvr.org",
+              "outbrain.com",
+              "inhousedsp.com",
+              "i.sng.link",
+              "inner-active.mobi",
+              "richmob.cn",
+              "amazon-adsystem.com",
+              "ads.pubmatic.com",
+              "bidder.criteo.com",
+              "gum.criteo.com",
+              "smaato.net",
+              "spadsync.com",
+              "ads.inmobi.com",
+              "tpc.googlesyndication.com",
+              "googleadsserving.cn",
+              "googleads.g.doubleclick.net",
+              "4dvertible.com",
+              "smadex.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-talkatone-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "alt-r.my.com",
+      "imgx.jampp.com"
+    ]
+  },
+  "http_rewrite": {
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/alt-r\\.my\\.com\\/mobile",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/imgx\\.jampp\\.com\\/imgsrv\\/tn",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

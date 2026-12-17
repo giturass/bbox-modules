@@ -1,0 +1,28 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Bing",
+  "description": "Bing积分",
+  "mitm": {
+    "hosts": [
+      "rewards.bing.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Bing积分cookie",
+        "script_path": "https://raw.githubusercontent.com/lowking/Scripts/master/bing/bingPoint.js",
+        "pattern": "https:\\/\\/rewards\\.bing\\.com",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "Bing积分",
+        "script_path": "https://raw.githubusercontent.com/lowking/Scripts/master/bing/bingPoint.js",
+        "cron": "0 10 * * *"
+      }
+    ]
+  }
+}

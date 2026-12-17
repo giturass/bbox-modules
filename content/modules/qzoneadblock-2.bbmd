@@ -1,0 +1,47 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "qq空间广告屏蔽",
+  "description": "qq空间广告屏蔽",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-qzoneadblock-2-reject",
+        "rules": [
+          {
+            "domain": [
+              "d3g.qq.com",
+              "bsrv.qq.com",
+              "sq.bls.mdt.qq.com",
+              "adsmind.gdtimg.com",
+              "xj-landing.gdtimg.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-qzoneadblock-2-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^http:\\/\\/(rpt|v|c)\\.gdt\\.qq\\.com\\/(creative_view|gdt_stats|gdt_clickwap)\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/pgdt\\.gtimg\\.cn\\/gdt\\/.+",
+        "action": "reject"
+      },
+      {
+        "pattern": "^http:\\/\\/pgdt\\.gtimg\\.cn\\/.+\\/snscosdownload\\/SH\\/reserved\\/.+",
+        "action": "reject"
+      }
+    ]
+  }
+}

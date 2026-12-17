@@ -1,0 +1,67 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "📺 BiliIntl: 🌐 Global",
+  "description": "哔哩国际：全球模式                                   （国际版内容聚合及自动线路）",
+  "mitm": {
+    "hosts": [
+      "www.bilibili.tv",
+      "api.bilibili.tv",
+      "app.biliintl.com",
+      "passport.biliintl.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "BiliIntl.Global.anime.html",
+        "script_path": "https://raw.githubusercontent.com/Biliverse/Global/main/js/BiliIntl.Global.request.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?:\\/\\/www\\.bilibili\\.tv\\/([a-z]{2})\\/anime?(\\?.+)?$",
+        "phase": "request"
+      },
+      {
+        "name": "BiliIntl.Global.play.html",
+        "script_path": "https://raw.githubusercontent.com/Biliverse/Global/main/js/BiliIntl.Global.request.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?:\\/\\/www\\.bilibili\\.tv\\/([a-z]{2})\\/play\\/\\d+(\\/\\d+)?(\\?.+)?$",
+        "phase": "request"
+      },
+      {
+        "name": "BiliIntl.Global.season.json",
+        "script_path": "https://raw.githubusercontent.com/Biliverse/Global/main/js/BiliIntl.Global.request.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?:\\/\\/app\\.biliintl\\.com\\/intl\\/gateway\\/v2\\/ogv\\/view\\/app\\/season2(\\?.+)?$",
+        "phase": "request"
+      },
+      {
+        "name": "BiliIntl.Global.playurl.json",
+        "script_path": "https://raw.githubusercontent.com/Biliverse/Global/main/js/BiliIntl.Global.request.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?:\\/\\/app\\.biliintl\\.com\\/intl\\/gateway\\/v2\\/ogv\\/playurl(\\?.+)?$",
+        "phase": "request"
+      },
+      {
+        "name": "BiliIntl.Global.playurl.web.json",
+        "script_path": "https://raw.githubusercontent.com/Biliverse/Global/main/js/BiliIntl.Global.request.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?:\\/\\/api\\.bilibili\\.tv\\/intl\\/gateway\\/web\\/playurl(\\?.+)?$",
+        "phase": "request"
+      },
+      {
+        "name": "BiliIntl.Global.search.json",
+        "script_path": "https://raw.githubusercontent.com/Biliverse/Global/main/js/BiliIntl.Global.request.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?:\\/\\/app\\.biliintl\\.com\\/intl\\/gateway\\/v2\\/app\\/search\\/(type|v2)(\\?.+)?$",
+        "phase": "request"
+      },
+      {
+        "name": "BiliIntl.Global.all.json",
+        "script_path": "https://raw.githubusercontent.com/Biliverse/Global/main/js/BiliIntl.Global.request.js",
+        "timeout_ms": 15000,
+        "pattern": "^https?:\\/\\/(app|passport)\\.biliintl\\.com\\/(.+)?$",
+        "phase": "request"
+      }
+    ]
+  }
+}

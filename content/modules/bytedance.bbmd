@@ -1,0 +1,102 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "字节跳动",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-bytedance-reject",
+        "rules": [
+          {
+            "domain": [
+              "ad.zijieapi.com",
+              "applog.zijieapi.com"
+            ],
+            "domain_suffix": [
+              "-normal-lq.zijieapi.com",
+              "dm.bytedance.com",
+              "xlog-va.byteoversea.com",
+              "tosv.byted.org",
+              "tosv.boe.byted.org",
+              "extlog.snssdk.com",
+              "sdfp.snssdk.com",
+              "temai.snssdk.com",
+              "xlog.snssdk.com",
+              "ad.toutiao.com",
+              "dm.toutiao.com",
+              "dsp.toutiao.com",
+              "nativeapp.toutiao.com",
+              "partner.toutiao.com",
+              "track.toutiao.com",
+              "dm.pstatp.com",
+              "pb3.pstatp.com",
+              "s3a.pstatp.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-bytedance-reject",
+        "action": "reject"
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.pstatp.com",
+      "amemv.com",
+      "musical.com",
+      "snssdk.com",
+      "tiktokv.com",
+      "dsp.toutiao.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/[\\w-]+\\.amemv\\.com\\/aweme\\/v\\d\\/ad\\/",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/[\\w-]+\\.snssdk\\.com\\/.+_ad\\/",
+        "action": "reject"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https?:\\/\\/.+\\.(amemv|musical|snssdk|tiktokv)\\.com\\/(api|motor)\\/ad\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.snssdk\\.com\\/motor\\/operation\\/activity\\/display\\/config\\/V2\\/",
+        "status": 200,
+        "data_type": "text",
+        "data": " "
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.amemv\\.com\\/.+app_log",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.amemv\\.com\\/.+report",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/.+\\.amemv\\.com\\/.+stats",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    ]
+  }
+}

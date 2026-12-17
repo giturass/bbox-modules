@@ -1,0 +1,22 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": " Response Geo Services to 🇭🇰HK",
+  "description": "(V1) 只作用于检测地区，不修改Apple Maps和Apple News，可以通过搭配使用其他模块达成混合效果。",
+  "mitm": {
+    "hosts": [
+      "gspe1-ssl.ls.apple.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "Geo Services",
+        "script_path": "https://raw.githubusercontent.com/NSRingo/MapKit/main/archive/js/Geo_Services.js",
+        "argument": "GeoCountryCode=HK",
+        "pattern": "^https?:\\/\\/gspe\\d*-ssl\\.ls\\.apple\\.com(\\/pep\\/gcc)",
+        "phase": "request"
+      }
+    ]
+  }
+}

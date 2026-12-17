@@ -1,0 +1,2856 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "AppRemoveAds",
+  "description": "app去广告模块(bilibili,微博,菜鸟,12306,淘宝,阿里云盘,拼多多,小红书,高德地图,滴滴出行,彩云天气,闲鱼,keep,微信,爱优腾芒,汽水音乐,微博,快手,qq音乐)",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-appremoveads-reject",
+        "rules": [
+          {
+            "domain": [
+              "api.biliapi.com",
+              "app.biliapi.com",
+              "api.biliapi.net",
+              "app.biliapi.net",
+              "adashx.m.taobao.com",
+              "ossgw.alicdn.com",
+              "ems.youku.com",
+              "hudong.alicdn.com",
+              "h-adashx.ut.taobao.com",
+              "ut.taobao.com",
+              "titan.pinduoduo.com",
+              "xg.pinduoduo.com",
+              "cdl-1.pddpic.com",
+              "cdl-p2.pddpic.com",
+              "cd-1.pddpic.com",
+              "apm.pinduoduo.com",
+              "th-b.pinduoduo.com",
+              "ta.pinduoduo.com",
+              "th.pinduoduo.com",
+              "th-a.pinduoduo.com",
+              "ta-a.pinduoduo.com",
+              "meta.pinduoduo.com",
+              "apm-a.pinduoduo.com",
+              "amap-aos-info-nogw.amap.com",
+              "free-aos-cdn-image.amap.com",
+              "gwp.xiaojukeji.com",
+              "abyss.cyapi.cn",
+              "ad.cyapi.cn",
+              "gather.colorfulclouds.net",
+              "kad.gotokeep.com",
+              "api.iqiyi.com",
+              "access.if.iqiyi.com",
+              "credits.bz.mgtv.com",
+              "credits2.bz.mgtv.com",
+              "credits3.bz.mgtv.com",
+              "dflow.bz.mgtv.com",
+              "encounter.bz.mgtv.com",
+              "floor.bz.mgtv.com",
+              "layer.bz.mgtv.com",
+              "mob.bz.mgtv.com",
+              "rc-topic-api.bz.mgtv.com",
+              "rprain.bz.mgtv.com",
+              "rprain.log.mgtv.com",
+              "vip.bz.mgtv.com",
+              "ad.tencentvideo.com",
+              "adstats.tencentvideo.com",
+              "adsmind.gdtimg.com",
+              "info4.video.qq.com",
+              "info6.video.qq.com",
+              "ios.video.mpush.qq.com",
+              "otheve.beacon.qq.com",
+              "pgdt.gtimg.cn",
+              "tpns.qq.com",
+              "vv6.video.qq.com",
+              "adx-core.youku.com",
+              "adx-open-service.youku.com",
+              "yk-ssp.ad.youku.com",
+              "cad.youku.com",
+              "ykad-data.youku.com",
+              "amdc.m.youku.com",
+              "nbsdk-baichuan.alicdn.com",
+              "youku-crm-product.youku.com",
+              "dr-danmu.youku.com",
+              "group-ssl-danmu-ori.youku.com",
+              "m.atm.youku.com",
+              "mc.atm.youku.com",
+              "vali-g1.cp31.ott.cibntv.net",
+              "vali-ugc.cp31.ott.cibntv.net",
+              "adsmind.ugdtimg.com",
+              "pre-acs.youku.com",
+              "youku-acs.m.taobao.com",
+              "huodong.weibo.cn",
+              "bootpreload.uve.weibo.com",
+              "datacollection.uve.weibo.com",
+              "adpinpai.video.weibocdn.com",
+              "adstats.tencentmusic.com",
+              "ad.tencentmusic.com",
+              "adcdn.tencentmusic.com",
+              "adcdn6.tencentmusic.com",
+              "adexpo.tencentmusic.com",
+              "adclick.tencentmusic.com",
+              "mc.tencentmusic.com",
+              "monitor.music.qq.com",
+              "tmead.y.qq.com",
+              "tmeadbak.y.qq.com",
+              "tmeadquic.y.qq.com",
+              "mistat.xiaomi.com"
+            ],
+            "domain_suffix": [
+              "v.smtcdns.com",
+              "wxs.qq.com",
+              "da.mgtv.com",
+              "gdtimg.com",
+              "ugdtimg.com",
+              "gdt.qq.com",
+              "l.qq.com",
+              "iyes.youku.com",
+              "biz.weibo.com",
+              "fastimage.uve.weibo.com",
+              "adimg.vue.weibo.com",
+              "zymo.mps.weibo.com",
+              "weibomingzi.com",
+              "sdkapp.uve.weibo.com",
+              "promote.biz.weibo.cn",
+              "gw5.push.mcp.weibo.cn",
+              "gw6.push.mcp.weibo.cn",
+              "game.weibo.cn",
+              "adimg.uve.weibo.com",
+              "game.weibo.com",
+              "ads.viber.com",
+              "ads-d.viber.com",
+              "ads.aws.viber.com",
+              "alitui.weibo.com",
+              "dp.im.weibo.cn",
+              "biz.weibo.com.cn",
+              "click.uve.weibo.com",
+              "wax.weibo.com",
+              "wbapp.uve.weibo.com",
+              "widget.weibo.com",
+              "dsp.edm.weibo.cn",
+              "alitui.weibo.com.cn",
+              "tui.weibo.com",
+              "wax.weibo.com.cn",
+              "ad.weibo.com",
+              "meituan.xn",
+              "meituan.yoga",
+              "meituangov.cn",
+              "report.meituan.com",
+              "analytics.meituan.net",
+              "wmlog.meituan.com",
+              "ad.e.waimai.sankuai.com",
+              "mads.meituan.com",
+              "dreport.meituan.net",
+              "d.meituan.net"
+            ],
+            "domain_keyword": [
+              "trace.qq.com",
+              "trace.video.qq.com",
+              "p3-pack.byteimg.com",
+              "p6-pack.byteimg.com"
+            ],
+            "ip_cidr": [
+              "203.107.1.1/24",
+              "103.44.59.54/32",
+              "111.63.147.158/32",
+              "116.211.198.237/32",
+              "47.110.187.87/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-appremoveads-reject",
+        "action": "reject"
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "chat.bilibili.com",
+        "domain_keyword": [
+          "stun",
+          "tracker",
+          "p2p"
+        ]
+      },
+      {
+        "action": "reject",
+        "domain_suffix": "chat.bilibili.com",
+        "domain_keyword": [
+          "stun",
+          "tracker"
+        ]
+      }
+    ]
+  },
+  "mitm": {
+    "hosts": [
+      "*.amap.com",
+      "*.iqiyi.com",
+      "*.weibo.cn",
+      "*.weibo.com",
+      "112.53.55.225",
+      "113.46.225.*",
+      "116.85.*",
+      "120.241.142.*",
+      "120.241.143.*",
+      "123.207.209.*",
+      "139.199.240.84",
+      "162.14.157.*",
+      "852b95d36.xwlpk.cn",
+      "acs.m.goofish.com",
+      "acs.m.taobao.com",
+      "ad.12306.cn",
+      "api.alipan.com",
+      "api.bilibili.com",
+      "api.caiyunapp.com",
+      "api.cc.163.com",
+      "api.gotokeep.com",
+      "api.live.bilibili.com",
+      "api.pinduoduo.com",
+      "api.qishui.com",
+      "api.udache.com",
+      "api.ys7.com",
+      "api5-lq.qishui.com",
+      "apissl.gifshow.com",
+      "apissl.ksapisrv.com",
+      "app-v1.ecoliving168.com",
+      "app.bilibili.com",
+      "appapi.cc.163.com",
+      "apps.api.ke.com",
+      "as.xiaojukeji.com",
+      "az*-api-idc.ksapisrv.com",
+      "az*-api-js.gifshow.com",
+      "az*-api.ksapisrv.com",
+      "az*-live.ksapisrv.com",
+      "az4-api-idc.ksapisrv.com",
+      "beta-luna.douyin.com",
+      "biz.cyapi.cn",
+      "bizapi.alipan.com",
+      "cc.163.com",
+      "cdn-w.caiyunapp.com",
+      "ci.xiaohongshu.com",
+      "cn-acs.m.cainiao.com",
+      "common.diditaxi.com.cn",
+      "conf.diditaxi.com.cn",
+      "ct.xiaojukeji.com",
+      "damang.api.mgtv.com",
+      "dc?.bz.mgtv.com",
+      "e2e-mtop.cainiao.com",
+      "edith.xiaohongshu.com",
+      "flowplus.meituan.net",
+      "g-acs.m.goofish.com",
+      "grpc.biliapi.net",
+      "guide-acs.m.taobao.com",
+      "hb-boom.api.mgtv.com",
+      "heic.alicdn.com",
+      "i.ys7.com",
+      "img.meituan.net",
+      "info.mina.xiaoaisound.com",
+      "line3-h5-mobile-api.biligame.com",
+      "lion.didialift.com",
+      "longquan-mtop.cainiao.com",
+      "marketing-aibox.v.mitvos.com",
+      "me.bz.mgtv.com",
+      "member.alipan.com",
+      "mobile-thor.api.mgtv.com",
+      "mobile.12306.cn",
+      "mobile.api.hunantv.com",
+      "mobile.api.mgtv.com",
+      "mobileso.bz.mgtv.com",
+      "mp.weixin.qq.com",
+      "mshare.cc.163.com",
+      "nbcps-mtop.cainiao.com",
+      "netflow-mtop.cainiao.com",
+      "poplayer.template.alibaba.com",
+      "push.m.youku.com",
+      "rec.xiaohongshu.com",
+      "res.xiaojukeji.com",
+      "s3plus.meituan.net",
+      "so.xiaohongshu.com",
+      "starplucker.cyapi.cn",
+      "tnc*-*.zijieapi.com",
+      "un-acs.youku.com",
+      "vv.video.qq.com",
+      "webcast-open.douyin.com",
+      "weibo.com",
+      "www.xiaohongshu.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "\"^http:\\/\\/[\\d\\.:]*\\/?(defaultts\\.tc|vmind\\.qqvideo\\.tc|finderpdd\\.video)\\.qq\\.com\\/\\w+\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/apd-vlive\\.apdcdn\\.tc\\.qq\\.com\\/vmind\\.qqvideo\\.tc\\.qq\\.com\\/\\w+\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^http:\\/\\/apd-\\w+\\.v\\.smtcdns\\.com\\/(defaultts|omts|vmind\\.qqvideo)\\.tc\\.qq\\.com\\/\\w+\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/api\\.weibo\\.cn\\/2\\/(push\\/active|client\\/addlog_batch|ad\\/preload)\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "\"^https?:\\/\\/api-cloudim\\.api\\.weibo\\.com\\/v1\\/log\\/\"",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/nbcps-mtop\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.nbcps\\.presentation\\.fetch\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/netflow-mtop\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.index",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/cn-acs\\.m\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.adkeyword\\.get\\.cn",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/cn-acs\\.m\\.cainiao\\.com\\/gw\\/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.m?show",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/cc\\.163\\.com\\/act\\/m\\/daily\\/ad_",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.ys7\\.com\\/api\\/ads",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/(get-lbs-cell-info\\.php|sdkconfig\\.php)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/logservice\\/service\\?",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(info\\.mina\\.xiaoaisound|marketing-aibox\\.v\\.mitvos)\\.com\\/advertise(?!\\/banner)",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/(info\\.mina\\.xiaoaisound|marketing-aibox\\.v\\.mitvos)\\.com\\/payGuide\\/userCenter",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/apps\\.api\\.ke\\.com\\/config\\/config\\/(bootpage|getactivityconfig)",
+        "action": "reject"
+      }
+    ],
+    "header_rewrite": [
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(interface\\.v1\\.(Teenagers\\/ModeStatus|Search\\/DefaultWords)|view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/(PlayPause|ViewEndPage))$",
+        "phase": "response",
+        "operation": "add",
+        "header": "grpc-status",
+        "value": "0"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(interface\\.v1\\.(Teenagers\\/ModeStatus|Search\\/DefaultWords)|view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/ViewEndPage)$",
+        "phase": "response",
+        "operation": "add",
+        "header": "grpc-status",
+        "value": "0"
+      }
+    ],
+    "map_local": [
+      {
+        "pattern": "^https:\\/\\/line3-h5-mobile-api\\.biligame\\.com\\/game\\/live\\/large_card_material\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/e-commerce-interface\\/v1\\/ecommerce-user\\/get_shopping_info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/app\\.bilibili\\.com\\/x\\/v2\\/splash\\/list\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"pull_interval\":31536000,\"keep_ids\":[],\"show\":[],\"list\":[{}],\"splash_request_id\":\"\"}}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.bilibili\\.com\\/pgc\\/activity\\/deliver\\/material\\/receive\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":0,\"data\":{\"closeType\":\"close_win\",\"container\":[],\"showTime\":\"\"},\"message\":\"success\"}"
+      },
+      {
+        "pattern": "^https:\\/\\/ap[ip]\\.bilibili\\.com\\/x\\/(resource\\/(top\\/activity|patch\\/tab(\\/v2)?)|v2\\/search\\/square|vip\\/ads\\/materials)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "text",
+        "data": "{\"code\":-404,\"message\":\"-404\",\"ttl\":1,\"data\":null}"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.interface\\.v1\\.Teenagers\\/ModeStatus$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA"
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.interface\\.v1\\.Search\\/DefaultWords$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE="
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/(PlayPause|ViewEndPage))$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAAAA="
+      },
+      {
+        "pattern": "^https:\\/\\/grpc\\.biliapi\\.net\\/bilibili\\.app\\.(view\\.v1\\.View\\/TFInfo|viewunite\\.v1\\.View\\/ViewEndPage)$",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "data_type": "base64",
+        "data": "AAAAAAA="
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.fliggy\\.crm\\.screen\\.(allresource|predict)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.alibaba\\.advertisementservice\\.getadv",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.alimama\\.etao\\.config\\.query\\/.+?etao_advertise",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.alimusic\\.common\\.mobileservice\\.startinit",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.etao\\.noah\\.query\\/.+tao_splash",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.film\\.mtopadvertiseapi\\.queryadvertise",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.o2o\\.ad\\.gateway\\.get",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.idle\\.home\\.welcome",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.trip\\.activity\\.querytmsresources",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(?:gw|heic)\\.alicdn\\.com\\/imgextra\\/i\\d\\/\\d*\\/?[\\w!]+-\\d-(?:octopus|tps)-(?:1080|1125)-\\d{4}\\.(?:jpg|png)_(?:1\\d{3}|9\\d{2})x(?:\\d|1\\d{3}|9\\d{2})q[59]0",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.(volvo\\.secondfloor\\.getconfig|wireless\\.home\\.newface\\.awesome\\.get)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/member\\.alipan\\.com\\/v2\\/activity\\/sign_in_luckyBottle",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.alipan\\.com\\/adrive\\/v1\\/file\\/getTopFolders",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/aristotle\\/unrated_order_for_unreceived_tab\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/aristotle\\/query_order_list_tabs_element\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/aquarius\\/hungary\\/global\\/homepage\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/caterham\\/v3\\/query\\/order_express_group\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/search_hotquery\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/zaire_biz\\/chat\\/resource\\/get_list_data\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/caterham\\/v3\\/query\\/new_chat_group\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/alexa\\/goods\\/back_up\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/caterham\\/v3\\/query\\/personal\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/brand-olay\\/goods_detail\\/bybt_guide\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/engels\\/reviews\\/require\\/append\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/caterham\\/v3\\/query\\/my_order_group\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/caterham\\/v3\\/query\\/likes\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/phantom\\/gbdbpdv\\/extra\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/manufacturer\\/cross\\/shortcut\\/list\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/dunkirk\\/liveactivity\\/push\\/create\\/url\\/report\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/growth\\/nagato\\/app\\/index\\/gather\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/engels\\/wait\\/receive\\/review\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/buffon\\/nasus\\/recommend\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/ci\\.xiaohongshu\\.com\\/system_config\\/watermark",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/surprisebox\\/(?:get_style|open|submit_action)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.xiaohongshu\\.com\\/api\\/marketing\\/box\\/trigger\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/(?:v2\\/guide\\/user_banner|v3\\/note\\/guide)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/www\\.xiaohongshu\\.com\\/api\\/sns\\/(?:v1\\/ads\\/resource|v2\\/hey\\/\\w+\\/hey_gallery)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/ride\\/home\\/page\\/get_commuting_card\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_business\\/process\\/orderList\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search\\/new_hotword\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/card-service-(?:car-end|route-plan)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_poi\\/tips_adv\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/oss\\.amap\\.com\\/ws\\/banner\\/lists\\/\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/ai\\.amap\\.com\\/v1\\/ai_rec\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/aos\\/main\\/page\\/product\\/list\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/(?:main-page-assets|main-page-location|ridewalk-end-fc|usr-profile-fc\\/homeV2)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/(?:mapapi\\/hint_text\\/offline_data|message\\/notice\\/list|shield\\/search\\/new_hotword)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/scene\\/recommend\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/weather\\/v2\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/sns\\.amap\\.com\\/ws\\/msgbox\\/pull_mp\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(?:order\\/car\\/(?:feedback\\/get_card_questions|feedback\\/viptips|king_toolbox_car_bubble|remark\\/satisfactionConf|rights_information)|tips\\/onscene_visual_optimization)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(?:pay\\/web\\/paySuccess\\/info\\/request|transportation\\/diversion\\/resource\\/driving)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/mget",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/lion\\.didialift\\.com\\/broker\\/\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v1\\/other\\/slow\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/ct\\.xiaojukeji\\.com\\/agent\\/v3\\/feeds\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/dynamic\\/conf",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/poi\\.map\\.xiaojukeji\\.com\\/mapapi\\/recommend\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/biz\\.cyapi\\.cn\\/(p\\/v1\\/entries|p\\/v1\\/trial_card\\/info|v2\\/product)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/starplucker\\.cyapi\\.cn\\/v3\\/(config\\/cypage\\/\\w+\\/conditions|notification\\/message_center|operation\\/homefeatures)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlecommerce\\.splash\\.ads\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.user\\.strategy\\.list\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.item\\.recommend\\.list\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.local\\.near\\.by\\.corner\\.info\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.item\\.buy\\.feeds\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idlemtopsearch\\.search\\.shade\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.taobao\\.idle\\.playboy\\.recommend\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/op-engine-webapp\\/v1\\/ad\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v6\\/default\\/keyword\\/list\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/twins\\/v4\\/feed\\/followPage\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/twins\\/union\\/feed\\/function\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/guide-webapp\\/v1\\/popup\\/getPopUp\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v5\\/hotCourse\\/list$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v4\\/hotHashtag\\/list$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v4\\/hotword\\/list\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/relatedsearchword",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^http:\\/\\/mshare\\.cc\\.163\\.com\\/mshare\\/startadv_mobile_v\\d\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/appapi\\.cc\\.163\\.com\\/v\\d\\/mixfloatingwindow\\/floating_windows\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^http:\\/\\/api\\.cc\\.163\\.com\\/v1\\/mpopuprecommend\\/exit_room_conf$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/iface2\\.iqiyi\\.com\\/control\\/3\\.0\\/init_proxy\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/act\\.vip\\.iqiyi\\.com\\/interact\\/api\\/v2\\/show\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/iface2\\.iqiyi\\.com\\/ivos\\/interact\\/video\\/data\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/iface2\\.iqiyi\\.com\\/video\\/3\\.0\\/v_interface_proxy\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/iface2\\.iqiyi\\.com\\/views_pop\\/3\\.0\\/pop_control\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/dc\\.bz\\.mgtv\\.com\\/dynamic\\/v\\d\\/skin\\/config\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/dc\\.bz\\.mgtv\\.com\\/dynamic\\/v\\d\\/channel\\/ads\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^http:\\/\\/mobileso\\.bz\\.mgtv\\.com\\/spotlight\\/search\\/v\\d\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/damang\\.api\\.mgtv\\.com\\/station\\/album\\/red\\/dot\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/hb-boom\\.api\\.mgtv\\.com\\/release\\/pullReleaseInfo$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/mobile\\.api\\.mgtv\\.com\\/v\\d\\/mobile\\/checkUpdate\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/mobileso\\.bz\\.mgtv\\.com\\/mobile\\/recommend\\/v\\d\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/vv\\.video\\.qq\\.com\\/(diff|get)vmind",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/i\\.ys7\\.com\\/api\\/user\\/tabList",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.ys7\\.com\\/v3\\/config\\/service\\/entrance\\/bannerInfo",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.ys7\\.com\\/v3\\/intelligent-app\\/apps\\/linkage",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.ys7\\.com\\/v3\\/configurations\\/gray\\/info\\?grayTypes=185",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.ys7\\.com\\/v3\\/videoclips\\/square\\/video\\/query",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/commerce\\/upsells_config\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(api|api5-lq)\\.qishui\\.com\\/luna\\/ads\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/ads\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/webcast-open\\.douyin\\.com\\/webcast\\/openapi\\/feed\\/\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/treasure\\/entrance\\/config\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/activities\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/media_ads\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/commerce\\/upsells\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/commerce\\/v2\\/commerce_info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/listen-video\\/reminder\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/(?:ug\\/checkin\\/list|push\\/daily|push\\/info)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/!\\/live\\/media_homelist\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/comments\\/bullet_screens\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/photo\\/info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/statuses\\/(?:container_positive|push_info)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/vote\\/get_vote_detail\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/!\\/chaohua\\/discovery\\/home_bottom\\/switch\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/!\\/huati\\/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/!\\/wbox\\/\\w+\\/(?:home_bottom_modal|interest_category)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/search\\/(?:container_discover|finder_nav_polling)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/hot\\/hours_spotlight\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/video\\/redpacket\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/!\\/(?:search\\/finder_nav_polling|sug\\/list\\/finderchange|was\\/finder\\/searchbarchange)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/video\\/tiny_video_info_show\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/bootrealtime\\.uve\\.weibo\\.com\\/v[23]\\/ad\\/realtime",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/(?:get-lbs-cell-info\\.php|sdkconfig\\.php)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/card\\.weibo\\.com\\/article\\/m\\/aj\\/(?:reward|uvead)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/weibo\\.com\\/ttarticle\\/x\\/m\\/aj\\/(?:reward|uvead)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/api\\.weibo\\.c(n|om)\\/\\d\\/(cardlist\\?v_f=\\d|ad\\/weibointl\\?)",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.c(n|om)\\/portal\\.php\\?a=hot_search_users",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.c(n|om)\\/portal\\.php\\?a=get_searching_info",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/weibointl\\.api\\.weibo\\.c(n|om)\\/portal\\.php\\?a=treehole&auth=",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/\\d/push\\/daily",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/huati\\/(discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/bootrealtime\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/realtime",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/bootpreload\\.uve\\.weibo\\.com\\/v\\d\\/ad\\/preload",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/card\\.weibo\\.com\\/article\\/m\\/aj\\/(reward|uvead)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/weibo\\.com\\/ttarticle\\/x\\/m\\/aj\\/(reward|uvead)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/huati\\/discovery_home_bottom_channels",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/chaohua\\/discovery\\/home_bottom\\/switch",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/was\\/finder\\/searchbarchange\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/push\\/info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(apissl|az\\d-api(-js|-idc)?)\\.(gifshow|ksapisrv)\\.com\\/rest\\/n\\/nearby\\/widget\\/info\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(apissl|az\\d-api(-js|-idc)?)\\.(gifshow|ksapisrv)\\.com\\/rest\\/n\\/taskCenter\\/task\\/report\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(apissl|az\\d-api(-js|-idc)?)\\.(gifshow|ksapisrv)\\.com\\/rest\\/n\\/ad\\/",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https:\\/\\/(apissl|az\\d-api(-js|-idc)?)\\.(gifshow|ksapisrv)\\.com\\/rest\\/n\\/live\\/feed\\/info\\/simplelive\\/card\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(info\\.mina\\.xiaoaisound|marketing-aibox\\.v\\.mitvos)\\.com\\/popup",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/wmapi\\.meituan\\.com\\/api\\/v7\\/(loadInfo|openscreen|startpicture)\\?",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/(s3plus|flowplus)\\.meituan\\.net\\/v\\d\\/\\w+\\/linglong\\/\\w+\\.(gif|jpg|mp4)",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/bizad\\/bizad_brandCpt_\\d+\\.jpg",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/img\\.meituan\\.net\\/goodsawardpic\\/[a-f0-9]+\\.png\\.webp",
+        "status": 200,
+        "data_type": "base64",
+        "data": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      },
+      {
+        "pattern": "^https?:\\/\\/s3plus\\.meituan\\.net\\/ocean-blk-index\\/index\\/blk_conf_73\\.json",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^https?:\\/\\/s3plus\\.meituan\\.net\\/v1\\/mss_\\w+\\/(brandcpt-vedio|waimai-alita)\\/\\w+\\.zip$",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      },
+      {
+        "pattern": "^http:\\/\\/59\\.82\\.113\\.10\\/amdc\\/mobileDispatch\\?appkey=213807&",
+        "status": 200,
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "data_type": "text",
+        "data": "{}"
+      }
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "空降助手",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js",
+        "timeout_ms": 10000,
+        "argument": "[{{{logLevel}}}]",
+        "pattern": "^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "请求处理",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js",
+        "timeout_ms": 10000,
+        "argument": "[{{{purifyComment}}}, {{{logLevel}}}]",
+        "pattern": "^https:\\/\\/(?:grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(?:app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "ProtoBuf处理",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js",
+        "argument": "[{{{displayUpList}}}, {{{purifyComment}}}, {{{sponsorBlock}}}, {{{logLevel}}}]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "移除直播间广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_json_kokoryh.js",
+        "pattern": "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/(?:app-interface\\/v2\\/index\\/feed|app-room\\/v1\\/index\\/getInfoBy(?:Room|User))\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bilibili.airborne",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js",
+        "timeout_ms": 10000,
+        "argument": "[{{{logLevel}}}]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.community\\.service\\.dm\\.v1\\.DM\\/DmSegMobile$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "bilibili.request",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js",
+        "timeout_ms": 10000,
+        "argument": "[{purifyComment}, {{{logLevel}}}]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.viewunite\\.v1\\.View\\/View|main\\.community\\.reply\\.v1\\.Reply\\/MainList)$",
+        "phase": "request",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "bilibili.live",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.json.js",
+        "pattern": "^https:\\/\\/api\\.live\\.bilibili\\.com\\/xlive\\/(app-interface\\/v2\\/index\\/feed|app-room\\/v1\\/index\\/getInfoBy(Room|User))\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "bilibili.protobuf",
+        "script_path": "https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.response.js",
+        "argument": "[{displayUpList}, {purifyComment}, {{{sponsorBlock}}}, {{{logLevel}}}]",
+        "pattern": "^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.(app\\.(show\\.v1\\.Popular\\/Index|dynamic\\.v2\\.Dynamic\\/DynAll|view(unite)?\\.v1\\.View\\/(View|ViewProgress|RelatesFeed)|playurl\\.v1\\.PlayURL\\/PlayView|playerunite\\.v1\\.Player\\/PlayViewUnite)|polymer\\.app\\.search\\.v1\\.Search\\/SearchAll|community\\.service\\.dm\\.v1\\.DM\\/DmView|main\\.community\\.reply\\.v1\\.Reply\\/MainList|pgc\\.gateway\\.player\\.v2\\.PlayURL\\/PlayView)$",
+        "phase": "response",
+        "requires_body": true,
+        "binary_body": true
+      },
+      {
+        "name": "移除12306开屏广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/12306/12306_remove_splashscreen_ads.js",
+        "pattern": "^https:\\/\\/ad\\.12306\\.cn\\/ad\\/ser\\/getAdList$",
+        "phase": "request",
+        "requires_body": true
+      },
+      {
+        "name": "移除12306应用内广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js",
+        "pattern": "^https:\\/\\/mobile\\.12306\\.cn\\/otsmobile\\/app\\/mgs\\/mgw\\.htm$",
+        "phase": "request"
+      },
+      {
+        "name": "移除淘宝开屏广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js",
+        "pattern": "^https:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.(cloudvideo\\.video\\.query|wireless\\.home\\.splash\\.awesome\\.get)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除淘宝开屏广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js",
+        "pattern": "^https:\\/\\/poplayer\\.template\\.alibaba\\.com\\/\\w+\\.json",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除阿里云盘广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js",
+        "pattern": "^https:\\/\\/(biz)?api\\.alipan\\.com\\/apps\\/v\\d\\/users?\\/home\\/(news|widgets)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除阿里云盘广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js",
+        "pattern": "^https:\\/\\/member\\.alipan\\.com\\/v1\\/users\\/onboard_list",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除图片和实况照片水印",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/note\\/(?:imagefeed|live_photo\\/save)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除界面整体配置",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/system\\/service\\/ui\\/config\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除开屏广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v1\\/system_service\\/config\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除开屏广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v2\\/system_service\\/splash_config",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除详情页小部件、关注页感兴趣的人",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v2\\/(?:note\\/widgets|user\\/followings\\/followfeed)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除信息流广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v4\\/followfeed\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除详情页感兴趣的人",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/v5\\/recommend\\/user\\/follow_recommend\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除评论区实况照片水印",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/(?:v1\\/interaction\\/comment\\/video\\/download|v5\\/note\\/comment\\/list)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除图片和视频水印",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/edith\\.xiaohongshu\\.com\\/api\\/sns\\/(?:v2\\/note\\/feed|v3\\/note\\/videofeed)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除信息流广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/(?:edith|rec)\\.xiaohongshu\\.com\\/api\\/sns\\/v6\\/homefeed\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除搜索页广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/(?:edith|so)\\.xiaohongshu\\.com\\/api\\/sns\\/v10\\/search\\/notes\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除视频水印",
+        "script_path": "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js",
+        "pattern": "^https:\\/\\/(?:edith|rec|www)\\.xiaohongshu\\.com\\/api\\/sns\\/(?:v4\\/note\\/videofeed|v10\\/note\\/video\\/save)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除路线规划推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/aos\\/perception\\/publicTravel\\/beforeNavi\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除路线规划、导航结束页推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/bus\\/plan\\/integrate\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页底部酒店、处理附近页",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/c3frontend\\/(?:af-(?:hotel|launch)\\/page\\/main|af-nearby\\/nearby)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除路线规划推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/perception\\/drive\\/(?:routeInfo|routePlan)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除搜索栏推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_bff\\/hotword\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除搜索详情页推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search_poi\\/(?:mps|search\\/sp|sug|tips_operation_location)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除首页推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/(?:card-service-plan-home|main-page)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除首页推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/frogserver\\/aocs\\/updatable\\/1\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除我的页面推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/dsp\\/profile\\/index\\/nodefaasv3\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除附近页推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/shield\\/search\\/nearbyrec_smart\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除开屏广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除打车页推广卡片、弹窗",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/boss\\/(?:car\\/order\\/content_info|order_web\\/friendly_information)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除打车页红点角标、天气图标",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/m5-zb\\.amap\\.com\\/ws\\/promotion-web\\/resource(\\/home)?\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除导航详情页推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Amap/Amap_remove_ads.js",
+        "pattern": "^https:\\/\\/(?:info|m5)\\.amap\\.com\\/ws\\/shield\\/search\\/(?:common\\/coupon\\/info|poi\\/detail)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "彩云天气去广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/ColorfulClouds/ColorfulClouds_remove_ads.js",
+        "pattern": "^https:\\/\\/(wrapper\\.cyapi\\.cn|api\\.caiyunapp\\.com|cdn-w\\.caiyunapp\\.com)\\/v1\\/activity\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除播放页面视频流",
+        "script_path": "https://kelee.one/Resource/JavaScript/SodaMusic/SodaMusic_remove_ads.js",
+        "pattern": "^https:\\/\\/(beta-luna\\.douyin|api5-lq\\.qishui)\\.com\\/luna\\/me\\/recently-played-media\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除首页推广",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/(?:checkin\\/show|client\\/publisher_list|push\\/active)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除首页顶部标签",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/groups\\/allgroups\\/v2\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除信息流广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/(?:cardlist|page)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除评论区广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/comments\\/build_comments\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除个人微博详情页广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/(?:container\\/asyn|flowlist|flowpage)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除关注、取消关注弹窗",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/friendships\\/(?:create|destroy)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除个人主页广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/profile\\/(?:container_timeline|dealatt|me|statuses\\/tab|userinfo)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除超话搜索页广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/shproxy\\/chaohua\\/discovery\\/searchactive\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除信息流广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/statuses\\/(?:container_detail(_comment)?|container_timeline(?:_hot|_topic|_topicpage|_unread)?|repost_timeline|unread_hot_timeline)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除微博详情页广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/statuses\\/(?:extend|show)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除视频流广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/video\\/(?:full_screen_stream|tiny_stream_mid_detail|tiny_stream_video_list)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除超话顶部标签",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/!\\/huati\\/discovery_home_bottom_channels\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除消息页列表广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/direct_messages\\/user_list\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除消息页提醒",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/messageflow\\/notice\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除热门微博信息流广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/search\\/(?:container_timeline|finder)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除发现页搜索结果广告",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/api\\.weibo\\.cn\\/2\\/searchall\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除开屏广告 preload",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/bootpreload\\.uve\\.weibo\\.com\\/v[12]\\/ad\\/preload",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除开屏广告 sdkad",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/sdkad\\.php",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "移除开屏广告 wbapplua",
+        "script_path": "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js",
+        "pattern": "^https:\\/\\/wbapp\\.uve\\.weibo\\.com\\/(?:preload\\/get_ad|wbapplua\\/wbpullad\\.lua)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博移除发现页广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/search\\/(finder|container_timeline|container_discover)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博热搜页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/(page|flowpage)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博话题页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/searchall\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博超话页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_timeline_topicpage\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博超话tab页净化",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_timeline_topic\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博详情页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/extend\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博详情页面广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_detail\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博最顶部的tab页分组",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/groups\\/allgroups\\/v2",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博评论区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/comments\\/mix_comments\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博评论区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/(container_detail_comment|container_detail_mix)\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博转发区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/container_detail_forward\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博转发区广告",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/statuses\\/repost_timeline\\?",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博去广告以及去除各部分推广模块",
+        "script_path": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)/2/(cardlist|searchall|page|messageflow|statuses/(unread_)?friends(/|_)timeline|groups/timeline|statuses/(container_timeline|container_timeline_hot|unread_hot_timeline|extend|video_mixtimeline)|profile/(me|container_timeline)|video/(community_tab|remind_info|tiny_stream_video_list)|checkin/show|(\\!/)?live/media_homelist|comments/build_comments|container/get_item)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "微博去广告以及去除各部分推广模块",
+        "script_path": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/(sdk|wb)app\\.uve\\.weibo\\.com(/interface/sdk/sdkad.php|/wbapplua/wbpullad.lua)",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "自定义tab皮肤",
+        "script_path": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/m?api\\.weibo\\.c(n|om)\\/2\\/!\\/client\\/light_skin",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "非会员设置tab皮肤",
+        "script_path": "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_main.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/new\\.vip\\.weibo\\.c(n|om)\\/littleskin\\/preview",
+        "phase": "response",
+        "requires_body": true
+      },
+      {
+        "name": "解锁微博会员APP图标",
+        "script_path": "https://github.com/fmz200/wool_scripts/raw/main/Scripts/weibo/weibo_vip.js",
+        "timeout_ms": 60000,
+        "pattern": "^https?:\\/\\/new\\.vip\\.weibo\\.c(n|om)\\/aj\\/appicon\\/list",
+        "phase": "response",
+        "requires_body": true
+      }
+    ]
+  }
+}

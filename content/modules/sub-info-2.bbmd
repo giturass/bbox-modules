@@ -1,0 +1,36 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "面板-机场信息",
+  "description": "流量信息/智能提醒/到期日期",
+  "scripts": {
+    "generic": [
+      {
+        "name": "1号机场",
+        "script_path": "https://raw.githubusercontent.com/cc63/Surge/main/Module/Panel/Sub-info/Moore/Sub-info.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 5000,
+        "argument": "url=编码后的订阅链接&title=机场名字&reset_day=重置日期&icon=tornado&color=#DF4688"
+      },
+      {
+        "name": "2号机场",
+        "script_path": "https://raw.githubusercontent.com/cc63/Surge/main/Module/Panel/Sub-info/Moore/Sub-info.js",
+        "script_update_interval": 86400,
+        "timeout_ms": 5000,
+        "argument": "url=编码后的订阅链接&title=机场名字&reset_day=重置日期&icon=waveform&color=#EF6D20"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "name": "Sub-info",
+      "script": "1号机场",
+      "update_interval": 7200
+    },
+    {
+      "name": "Sub-info-2",
+      "script": "2号机场",
+      "update_interval": 7200
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Google Search for amap: www.amap.com",
+  "description": "Prefix search query with \"amap \" to search www.amap.com",
+  "mitm": {
+    "hosts": [
+      "www.google.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?://www\\.google\\.com/search\\?(?:.*&)?q=amap(?:\\+|%20)([^&]+).*",
+        "action": "302",
+        "replacement": "https://www.amap.com/search?query=$1"
+      }
+    ]
+  }
+}

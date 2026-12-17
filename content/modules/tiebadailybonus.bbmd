@@ -1,0 +1,31 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "🐻 百度贴吧 [签到]",
+  "description": "每日定时签到，模块参数可调整签到时间。\\n打开百度贴吧APP点击\"我的\"即可获取cookie.",
+  "mitm": {
+    "hosts": [
+      "c.tieba.baidu.com",
+      "tiebac.baidu.com"
+    ]
+  },
+  "scripts": {
+    "http": [
+      {
+        "name": "百度贴吧[Cookie]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js",
+        "pattern": "^https?:\\/\\/(c\\.tieba|tiebac)\\.baidu\\.com\\/c\\/s\\/login",
+        "phase": "request"
+      }
+    ],
+    "cron": [
+      {
+        "name": "百度贴吧[签到]",
+        "script_path": "https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js",
+        "script_update_interval": 0,
+        "timeout_ms": 600000,
+        "cron": "40 8 * * *"
+      }
+    ]
+  }
+}

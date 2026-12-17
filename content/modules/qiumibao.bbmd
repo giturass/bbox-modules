@@ -1,0 +1,23 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "球迷报",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "a.qiumibao.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/a\\.qiumibao\\.com\\/activities\\/config\\.php",
+        "action": "reject"
+      },
+      {
+        "pattern": "^https?:\\/\\/a\\.qiumibao\\.com\\/ios\\/config\\/\\?version_code=",
+        "action": "reject"
+      }
+    ]
+  }
+}

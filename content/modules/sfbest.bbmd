@@ -1,0 +1,19 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "顺丰优选",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "mitm": {
+    "hosts": [
+      "mapi.sfbest.com"
+    ]
+  },
+  "http_rewrite": {
+    "url_rewrite": [
+      {
+        "pattern": "^https?:\\/\\/mapi\\.sfbest\\.com\\/brokerservice-server\\/cms\\/getPositionById.*",
+        "action": "reject"
+      }
+    ]
+  }
+}

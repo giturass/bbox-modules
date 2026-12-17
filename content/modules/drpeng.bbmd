@@ -1,0 +1,27 @@
+{
+  "format": "b-box-module",
+  "version": 1,
+  "name": "Dr.Peng",
+  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "route": {
+    "rule_set": [
+      {
+        "type": "inline",
+        "tag": "bbox-drpeng-reject",
+        "rules": [
+          {
+            "ip_cidr": [
+              "211.161.101.110/32"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "bbox-drpeng-reject",
+        "action": "reject"
+      }
+    ]
+  }
+}
