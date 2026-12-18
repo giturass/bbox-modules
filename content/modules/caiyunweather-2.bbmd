@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "彩云天气Notification🥳",
-  "description": "随时了解天气状况☁️使用Surge通知您身边的天气怎么样",
+  "description": "随时了解天气状况☁️B-box 通知您身边的天气怎么样",
   "mitm": {
     "hosts": [
       "weather-data.apple.com",

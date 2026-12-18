@@ -19,7 +19,7 @@
             "value": "text/html; charset=utf-8"
           }
         ],
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/Keywos/rule/master/script/baidu_index/html/index.html"
       }
     ]

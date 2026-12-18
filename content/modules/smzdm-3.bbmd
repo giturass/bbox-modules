@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Remove some ADs in SMZDM",
-  "description": "https://github.com/kokoryh/Script/blob/master/Surge/module/smzdm_ads.sgmodule",
+  "description": "",
   "mitm": {
     "hosts": [
       "app-api.smzdm.com",

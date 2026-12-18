@@ -14,27 +14,27 @@
     "map_local": [
       {
         "pattern": "^http:\\/\\/wmapi\\.meituan\\.com\\/api\\/v7\\/(loadInfo|openscreen|startpicture)\\?",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
       },
       {
         "pattern": "^https:\\/\\/flowplus\\.meituan\\.net\\/v1\\/mss_\\w+\\/linglong\\/\\d+\\.jpg",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
       },
       {
         "pattern": "^https:\\/\\/img\\.meituan\\.net\\/bizad\\/bizad_brandCpt_\\d+\\.jpg",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
       },
       {
         "pattern": "^https:\\/\\/s3plus\\.meituan\\.net\\/ocean-blk-index\\/index\\/blk_conf_73\\.json",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
       },
       {
         "pattern": "^https:\\/\\/s3plus\\.meituan\\.net\\/v1\\/mss_\\w+\\/(brandcpt-vedio|waimai-alita)\\/\\w+\\.zip$",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
       }
     ]

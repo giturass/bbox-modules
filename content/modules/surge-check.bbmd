@@ -1,8 +1,8 @@
 {
   "format": "b-box-module",
   "version": 1,
-  "name": "Surge 功能檢查",
-  "description": "前往 https://kinta.ma/surge，找到「功能檢查頁面」，點擊頁面觀看結果 v20220114",
+  "name": "功能檢查",
+  "description": "前往 https://kinta.ma/，找到「功能檢查頁面」，點擊頁面觀看結果 v20220114",
   "mitm": {
     "hosts": [
       "kinta.ma"

@@ -1,7 +1,7 @@
 {
   "format": "b-box-module",
   "version": 1,
-  "name": "ASurge: 谷歌中国重定向",
+  "name": "谷歌中国重定向",
   "description": "将 google.cn 的请求重定向到 google.com",
   "mitm": {
     "hosts": [

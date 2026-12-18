@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Troubleshoot",
-  "description": "故障排除/规则统计 访问 http://trouble.shoot  http://surge.tool https://app.linkey.store/st https://🍉.eu.org/st 查看",
+  "description": "故障排除/规则统计 访问 http://trouble.shoot http://.tool https://app.linkey.store/st https://🍉.eu.org/st 查看",
   "mitm": {
     "hosts": [
       "trouble.shoot",

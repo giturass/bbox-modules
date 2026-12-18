@@ -69,11 +69,6 @@
       {
         "pattern": "^https?:\\/\\/api\\.bilibili\\.com\\/pgc\\/season\\/app\\/related\\/recommend\\?",
         "action": "reject"
-      },
-      {
-        "pattern": "(^https?:\\/\\/app\\.biliintl\\.com\\/intl\\/.+)(&sim_code=\\d+)(.+)",
-        "action": "302",
-        "replacement": "$1$3"
       }
     ]
   },

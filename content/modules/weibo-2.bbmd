@@ -18,22 +18,22 @@
     "map_local": [
       {
         "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/fhy_dongtu\\.gif$",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://hub.nan.ge/Mock/Weibo/hy_dongtu.gif"
       },
       {
         "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/bianjijiantou\\.png$",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://hub.nan.ge/Mock/Weibo/jiantougaocheng.png"
       },
       {
         "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/Vip\\.png$",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://hub.nan.ge/Mock/Weibo/avatar_vip_golden.png"
       },
       {
         "pattern": "^https?:\\/\\/h5\\.sinaimg\\.cn\\/upload\\/.+\\/vip[0-9]_default\\.png$",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://hub.nan.ge/Mock/Weibo/feed_icon_100vip_7_default.png"
       }
     ]

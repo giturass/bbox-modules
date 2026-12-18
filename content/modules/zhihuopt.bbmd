@@ -21,11 +21,6 @@
         "pattern": "^https://oia\\.zhihu\\.com/answers/([0-9]+)\\?.*",
         "action": "307",
         "replacement": "https://www.zhihu.com/answer/$1"
-      },
-      {
-        "pattern": "^https?://link\\.zhihu\\.com/\\?target=(https?)%3A//(.*)",
-        "action": "307",
-        "replacement": "$1://$2"
       }
     ],
     "header_rewrite": [

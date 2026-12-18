@@ -12,7 +12,7 @@
     "map_local": [
       {
         "pattern": "^https?:\\/\\/baimiao\\.uzero\\.cn\\/api\\/v2\\.user\\/c(heckLoginClient|leanAccount)",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/BlackSpacee/Surge/main/Module/AdBlock/Policy/reject-array.json"
       }
     ]

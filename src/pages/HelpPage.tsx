@@ -46,10 +46,10 @@ export function HelpPage({ privacy = false }: { privacy?: boolean }) {
                 找到目标模块，点击「复制导入链接」（形如 <code>https://your-domain/raw/xxx.bbmd</code>）。
               </li>
               <li>
-                打开 B-box，依次进入 <strong>配置文件 → 修改 → 脚本 → 模块 → + → 通过 URL 导入</strong>，粘贴链接即可（B-box 原生支持空格或换行分隔多个 URL 批量导入）。
+                打开 B-box，依次进入 <strong>配置 → 编辑 → 模块</strong>（位于「脚本」下方）→ 右上角添加 → <strong>通过URL导入</strong>，粘贴链接即可（支持空格或换行分隔多个 URL 批量导入）。
               </li>
               <li>
-                也可点击「下载 .bbmd」保存到本机，在 B-box 模块页选择 <strong>文件导入</strong>。
+                也可点击「下载 .bbmd」保存到本机，在 B-box 模块页选择 <strong>通过文件导入</strong>。
               </li>
             </ol>
           </section>
@@ -58,8 +58,7 @@ export function HelpPage({ privacy = false }: { privacy?: boolean }) {
             <h2 className="text-[15px] font-semibold text-fg">2. B-box .bbmd 规范摘要（v1）</h2>
             <p className="mt-2">
               B-box 模块必须是 UTF-8 JSON，且根对象包含 <code>"format": "b-box-module"</code> 与{' '}
-              <code>"version": 1</code>。不允许未知字段、重复键或 Surge <code>.sgmodule</code>{' '}
-              文本。
+              <code>"version": 1</code>，不允许未知字段或重复键。
             </p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full border-collapse text-left text-[12px]">

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell } from 'lucide-react';
-import { siteConfig } from '../config/site';
 import { cn } from '../lib/utils';
 import { useI18n } from '../i18n';
 import { Container } from './Ui';
@@ -17,9 +16,8 @@ export function NoticeTicker() {
   const { t } = useI18n();
   const notices = useMemo<Notice[]>(
     () => [
-      { text: t('欢迎访问 {name}（仅适配 B-box .bbmd 原生模块）。', { name: siteConfig.name }), to: '/' },
       { text: t('支持按名称、作者或标签搜索，快速查找 .bbmd 模块。'), to: '/discover' },
-      { text: t('复制 .bbmd 导入链接，在 B-box「模块 → 通过 URL 导入」中直接使用。'), to: '/help' },
+      { text: t('复制 .bbmd 导入链接，在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中粘贴即可。'), to: '/help' },
       { text: t('含脚本的新模块在 B-box 中默认关闭，导入后请审阅源码再启用。'), to: '/validator' },
     ],
     [t],

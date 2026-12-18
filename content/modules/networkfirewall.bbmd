@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "网络防火墙",
-  "description": "启用后，如果设备从\"蜂窝网络\"切换至\"WiFi\"，则断网15秒，Apple/Surge除外。",
+  "description": "启用后，如果设备从\"蜂窝网络\"切换至\"WiFi\"，则断网15秒，Apple/除外。",
   "scripts": {
     "event": [
       {

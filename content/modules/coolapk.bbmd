@@ -12,7 +12,7 @@
     "map_local": [
       {
         "pattern": "^https:\\/\\/api\\.coolapk\\.com\\/v6\\/search\\?.*type=hotSearch",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/BlackSpacee/Surge/main/Module/AdBlock/Policy/reject-dict.json"
       }
     ]

@@ -10,15 +10,6 @@
       "*.tik-tokapi.com"
     ]
   },
-  "http_rewrite": {
-    "url_rewrite": [
-      {
-        "pattern": "(^h.+v5\\/)(.+)",
-        "action": "302",
-        "replacement": "$1"
-      }
-    ]
-  },
   "scripts": {
     "http": [
       {

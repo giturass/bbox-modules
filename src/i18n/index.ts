@@ -22,14 +22,13 @@ const EN_DICT: Record<string, DictEntry> = {
   回到顶部: 'Back to top',
   跳到底部: 'Jump to bottom',
   站点公告: 'Site notices',
-  '欢迎访问 {name}（仅适配 B-box .bbmd 原生模块）。':
-    'Welcome to {name} (strictly for native B-box .bbmd modules).',
+  '欢迎访问 {name}（仅适配 B-box .bbmd 原生模块）。': 'Welcome to {name}.',
   '支持按名称、作者或标签搜索，快速查找 .bbmd 模块。':
-    'Search by name, author or tag to find .bbmd modules quickly.',
-  '复制 .bbmd 导入链接，在 B-box「模块 → 通过 URL 导入」中直接使用。':
-    'Copy a .bbmd URL and paste it into B-box → Modules → Import from URL.',
+    'Search by name, author or tag to find .bbmd modules.',
+  '复制 .bbmd 导入链接，在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中粘贴即可。':
+    'Copy a .bbmd URL and paste in B-box → Profiles → Edit → Modules → Import from URL.',
   '含脚本的新模块在 B-box 中默认关闭，导入后请审阅源码再启用。':
-    'Scripted modules stay disabled on import in B-box until you review and enable them.',
+    'New scripted modules stay disabled on import in B-box until enabled.',
   导航: 'Navigation',
   '{name} 首页': '{name} home',
   'GitHub 仓库': 'GitHub repository',
@@ -72,8 +71,8 @@ const EN_DICT: Record<string, DictEntry> = {
   '独立 B-box .bbmd 模块索引': 'Independent B-box .bbmd index',
   '让 B-box 模块': 'Finding B-box',
   发现更简单: '.bbmd modules, made simple',
-  '浏览、搜索、校验与收藏原生 B-box .bbmd JSON 模块，一键复制导入链接或合并为单个合集，无 Surge 兼容包袱。':
-    'Browse, search, validate and collect native B-box .bbmd JSON modules — copy import URLs or merge into one Serverless collection.',
+  '浏览、搜索、校验与收藏 B-box 原生 .bbmd 模块，复制链接或合并为单个合集直接导入。':
+    'Browse, search, validate and collect native B-box .bbmd modules — copy URLs or merge into one collection.',
   探索模块: 'Explore modules',
   浏览分类: 'Browse categories',
   在线校验: 'Validate .bbmd',
@@ -93,28 +92,29 @@ const EN_DICT: Record<string, DictEntry> = {
   进入发现页: 'Open discover page',
   关于平台: 'About',
   '一个专注 B-box 的模块索引。': 'One index built strictly for B-box.',
-  '拒绝 Surge 文本转换与历史包袱。只收录符合 format: "b-box-module" 的原生 JSON 模块，支持 Vercel 等 Serverless 零运维部署。':
-    'No legacy Surge INI conversion. Strictly native JSON format: "b-box-module" v1 modules, ready for Vercel Serverless deployment.',
+  '所有模块均按 B-box 原生 JSON 规范（v1）校验，支持直链、批量与 Serverless 合集导入。':
+    'Every module is validated as B-box native JSON v1, supporting direct, batch and Serverless collection import.',
   使用说明: 'User guide',
   隐私说明: 'Privacy notice',
   反馈问题: 'Report an issue',
-  独立索引: 'Native .bbmd only',
-  '严格对照 B-box 核心 ui_modules.go 规则校验，仅支持原生 JSON 模块（version 1）。':
-    'Strictly validated against B-box core ui_modules.go — native JSON version 1 only.',
+  原生格式: 'Native .bbmd v1',
+  '严格按 B-box 核心规范校验，仅收录合法的 JSON 模块。':
+    'Strictly validated against B-box core module schema (JSON v1).',
   一键导入: 'URL & Batch Import',
-  '复制直链或批量链接，直接粘贴到 B-box「配置 → 修改 → 脚本 → 模块 → 通过 URL 导入」。':
-    'Copy direct or batch URLs and paste into B-box → Profile → Edit → Modules → Import from URL.',
+  '在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中粘贴单条或多条链接即可导入。':
+    'Paste one or multiple URLs in B-box → Profiles → Edit → Modules → Import from URL.',
   'Serverless 合集': 'Serverless Collection',
-  '挑选多个 .bbmd 自动处理资源隔离与面板绑定冲突，生成实时合并 URL 或本地下载。':
-    'Merge multiple .bbmd files with automatic resource & panel isolation via Vercel Serverless or client download.',
+  '挑选多个 .bbmd 自动处理资源隔离与面板命名冲突，生成实时合并 URL 或本地下载。':
+    'Merge multiple .bbmd files with automatic resource & panel isolation via Serverless URL or download.',
   本地收藏: 'Local favorites',
-  '收藏、语言与主题保存在本机浏览器，支持 JSON 备份导入导出与一键批量复制导入链接。':
-    'Favorites stay in your browser with JSON backup/restore and one-click batch URL copy.',
+  '收藏、语言与主题保存在本机浏览器，支持 JSON 备份导入导出与批量复制导入链接。':
+    'Favorites stay in your browser with JSON backup/restore and batch URL copy.',
   复制导入链接: 'Copy .bbmd URL',
   '下载 .bbmd': 'Download .bbmd',
   详情配置: 'Details',
   已复制导入链接: 'Import URL copied',
-  '在 B-box「模块 → 通过 URL 导入」中粘贴即可': 'Paste in B-box → Modules → Import from URL',
+  '在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中粘贴即可':
+    'Paste in B-box → Profiles → Edit → Modules → Import from URL',
   精选: 'Featured',
   含脚本: 'Scripts',
   含面板: 'Panel',
@@ -175,7 +175,7 @@ const EN_DICT: Record<string, DictEntry> = {
     'Paste or upload any module document to validate against B-box core ui_modules.go (.bbmd v1 JSON).',
   开始校验: 'Validate',
   加载官方示例: 'Load official example',
-  测试拒绝Surge: 'Test Surge rejection',
+  测试无效格式: 'Test invalid input',
   上传文件: 'Upload .bbmd file',
   校验通过: 'Valid B-box .bbmd v1',
   校验未通过: 'Validation failed',

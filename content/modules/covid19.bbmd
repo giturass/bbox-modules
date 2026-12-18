@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "COVID-19面板 @zqzess",
-  "description": "新冠疫情信息监控面板, 切换城市或省需要boxjs, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/covid19",
+  "description": "新冠疫情信息监控面板, 切换城市或省需要boxjs, 详情见",
   "scripts": {
     "generic": [
       {

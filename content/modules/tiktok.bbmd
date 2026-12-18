@@ -9,14 +9,5 @@
       "*.tiktokv.com",
       "*.tik-tokapi.com"
     ]
-  },
-  "http_rewrite": {
-    "url_rewrite": [
-      {
-        "pattern": "^(https?:\\/\\/(tnc|dm)[\\w-]+\\.\\w+\\.com\\/.+)(\\?)(.+)",
-        "action": "302",
-        "replacement": "$1$4"
-      }
-    ]
   }
 }

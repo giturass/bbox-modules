@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Steampy监控-自动下单",
-  "description": "在boxjs中添加数据 boxjs：https://raw.githubusercontent.com/anyehttp/quantumult-x/main/boxjs/anye_boxjs.json  群组：https://t.me/+A1cOYwvOdeI4MWNl 频道：https://t.me/IPAs_share",
+  "description": "在boxjs中添加数据 boxjs： 群组：https://t.me/+A1cOYwvOdeI4MWNl 频道：https://t.me/IPAs_share",
   "mitm": {
     "hosts": [
       "steampy.com"

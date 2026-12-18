@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "DNS 清理缓存",
-  "description": "一键刷新 Surge DNS 缓存：卡片显示缓存条目数与上次刷新时间，点击后执行刷新并回读条目数核对，成功、未生效或失败都如实显示。",
+  "description": "一键刷新 DNS 缓存：卡片显示缓存条目数与上次刷新时间，点击后执行刷新并回读条目数核对，成功、未生效或失败都如实显示。",
   "scripts": {
     "generic": [
       {

@@ -4,7 +4,7 @@
       "id": "cat-adblock",
       "slug": "adblock",
       "name": "广告拦截",
-      "description": "在 DNS 与路由层拦截网页与 App 内的广告、统计与追踪域名。",
+      "description": "在 DNS 与路由层拦截广告与追踪域名。",
       "icon": "shield",
       "sortOrder": 1
     },
@@ -12,7 +12,7 @@
       "id": "cat-app-clean",
       "slug": "app-clean",
       "name": "应用净化",
-      "description": "移除开屏广告、信息流推荐与多余的运营弹窗。",
+      "description": "移除开屏广告、信息流推荐与弹窗。",
       "icon": "sparkles",
       "sortOrder": 2
     },
@@ -20,7 +20,7 @@
       "id": "cat-unlock",
       "slug": "unlock",
       "name": "应用解锁",
-      "description": "功能增强、会员界面优化与限制解除类模块。",
+      "description": "功能增强与界面优化模块。",
       "icon": "key",
       "sortOrder": 3
     },
@@ -28,7 +28,7 @@
       "id": "cat-streaming",
       "slug": "streaming",
       "name": "流媒体",
-      "description": "流媒体平台的解锁、增强、去广告与播放优化。",
+      "description": "流媒体平台增强与播放优化。",
       "icon": "play",
       "sortOrder": 4
     },
@@ -36,49 +36,41 @@
       "id": "cat-scripts",
       "slug": "scripts",
       "name": "脚本增强",
-      "description": "定时任务、自动签到、信息面板与 HTTP 脚本增强。",
+      "description": "定时任务、自动签到、信息面板与 HTTP 脚本。",
       "icon": "code",
       "sortOrder": 5
-    },
-    {
-      "id": "cat-apple",
-      "slug": "apple",
-      "name": "Apple 服务",
-      "description": "Apple 网络服务增强：Siri、地图、天气、News、TestFlight 等。",
-      "icon": "globe",
-      "sortOrder": 6
     },
     {
       "id": "cat-subtitles",
       "slug": "subtitles",
       "name": "字幕翻译",
-      "description": "为流媒体自动挂载双语字幕或翻译页面内容。",
+      "description": "流媒体双语字幕与页面翻译模块。",
       "icon": "layers",
-      "sortOrder": 7
+      "sortOrder": 6
     },
     {
       "id": "cat-routing",
       "slug": "routing",
       "name": "规则分流",
-      "description": "补充域名规则、内联规则集与更细粒度的分流判断。",
+      "description": "域名规则与内联规则集分流模块。",
       "icon": "waypoints",
-      "sortOrder": 8
+      "sortOrder": 7
     },
     {
       "id": "cat-privacy",
       "slug": "privacy",
       "name": "隐私防护",
-      "description": "阻断设备指纹、追踪像素、HTTPDNS 与遥测上报。",
+      "description": "阻断追踪遥测与 HTTPDNS 绕过。",
       "icon": "eyeoff",
-      "sortOrder": 9
+      "sortOrder": 8
     },
     {
       "id": "cat-network",
       "slug": "network",
       "name": "网络工具",
-      "description": "IP 信息面板、网络诊断、重定向修正与调试工具。",
+      "description": "IP 信息面板、网络诊断与调试工具。",
       "icon": "terminal",
-      "sortOrder": 10
+      "sortOrder": 9
     }
   ],
   "modules": [
@@ -320,7 +312,6 @@
       "updatedAt": "2026-12-03T13:01:06Z",
       "isFeatured": true,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -401,7 +392,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T12:10:39Z",
           "kind": "added",
-          "changelog": "ASurge: Test Emby：覆盖 mb3admin.com，引用 1 个脚本。"
+          "changelog": "Test Emby：覆盖 mb3admin.com，引用 1 个脚本。"
         }
       ]
     },
@@ -422,7 +413,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T12:10:25Z",
           "kind": "added",
-          "changelog": "ASurge: Test Pixiv：覆盖 oauth.secure.pixiv.net 等 2 个域名，引用 1 个脚本。"
+          "changelog": "Test Pixiv：覆盖 oauth.secure.pixiv.net 等 2 个域名，引用 1 个脚本。"
         }
       ]
     },
@@ -440,13 +431,12 @@
       "updatedAt": "2026-11-10T12:10:23Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 77,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-10T12:10:23Z",
           "kind": "added",
-          "changelog": "ASurge: DNS Mapping：模块内容见原始配置。"
+          "changelog": "DNS Mapping：模块内容见原始配置。"
         }
       ]
     },
@@ -555,13 +545,12 @@
       "updatedAt": "2026-11-10T10:49:15Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:49:15Z",
           "kind": "added",
-          "changelog": "先關閉 Surge，打開 Chipper 後再打開 Surge，選擇 Chipper 右上角個人資料，出現通知之後回到 Surge 執行「[Chipper]取得 USDT 入金地址」腳本 v20240701"
+          "changelog": "先關閉 ，打開 Chipper 後再打開 ，選擇 Chipper 右上角個人資料，出現通知之後B-box 執行「[Chipper]取得 USDT 入金地址」腳本 v20240701"
         }
       ]
     },
@@ -658,96 +647,6 @@
       ]
     },
     {
-      "id": "mod-hiraku-info",
-      "slug": "hiraku-info",
-      "file": "hiraku-info.bbmd",
-      "author": "Black-Magic-Lab",
-      "repositoryUrl": "https://github.com/Black-Magic-Lab/Surge",
-      "categorySlug": "network",
-      "tags": [
-        "面板"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:47:26Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:47:26Z",
-          "kind": "added",
-          "changelog": "皮樂今天翻車了嗎：引用 1 个脚本。"
-        }
-      ]
-    },
-    {
-      "id": "mod-iphone-check-store",
-      "slug": "iphone-check-store",
-      "file": "iphone-check-store.bbmd",
-      "author": "Black-Magic-Lab",
-      "repositoryUrl": "https://github.com/Black-Magic-Lab/Surge",
-      "categorySlug": "scripts",
-      "tags": [
-        "定时任务"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:49:10Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:49:10Z",
-          "kind": "added",
-          "changelog": "每分鐘檢查一次直營店庫存。 v20250916"
-        }
-      ]
-    },
-    {
-      "id": "mod-iphone-get-model",
-      "slug": "iphone-get-model",
-      "file": "iphone-get-model.bbmd",
-      "author": "Black-Magic-Lab",
-      "repositoryUrl": "https://github.com/Black-Magic-Lab/Surge",
-      "categorySlug": "adblock",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:47:31Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:47:31Z",
-          "kind": "added",
-          "changelog": "請用非 Safari 瀏覽器開啟 Apple 官網，出現安全警告時按進階選項繞過警告，再將您要的機型加入購物車，獲得機型代號後即可關閉此模組。若無法繞過警告，請多換幾個瀏覽器試試，部分用戶需試 3~4 種瀏覽器才成功。 v20230921"
-        }
-      ]
-    },
-    {
-      "id": "mod-kagi",
-      "slug": "kagi",
-      "file": "kagi.bbmd",
-      "author": "Black-Magic-Lab",
-      "repositoryUrl": "https://github.com/Black-Magic-Lab/Surge",
-      "categorySlug": "adblock",
-      "tags": [],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:47:34Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:47:34Z",
-          "kind": "added",
-          "changelog": "替換搜尋 Ecosia 引擎為 Kagi。v20261104"
-        }
-      ]
-    },
-    {
       "id": "mod-line-ad",
       "slug": "line-ad",
       "file": "line-ad.bbmd",
@@ -804,7 +703,6 @@
       "updatedAt": "2026-11-10T10:48:58Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -961,7 +859,6 @@
       "updatedAt": "2026-11-10T10:49:10Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -988,7 +885,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:49:13Z",
           "kind": "added",
-          "changelog": "在可以登入 Ozan 的裝置安裝此模組。開啟 Ozan 看到跳 Surge 通知後，到 Surge 腳本編輯器，選擇左下角齒輪 → $persistentStore → OzanUUID，然後複製所有內容。 v20221125"
+          "changelog": "在可以登入 Ozan 的裝置安裝此模組。開啟 Ozan 看到跳 通知後，到 腳本編輯器，選擇左下角齒輪 → $persistentStore → OzanUUID，然後複製所有內容。 v20221125"
         }
       ]
     },
@@ -1073,7 +970,6 @@
       "updatedAt": "2026-11-10T10:47:16Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -1104,7 +1000,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:47:10Z",
           "kind": "added",
-          "changelog": "每天自動做水滴任務，接近隔天午夜會自動把今天任務的獎勵全部用掉。每小時自動澆水，每次換作物後需先手動澆水一次，讓 Surge 紀錄目前的作物。道具商店水滴需先手動領一次，往後會自動領。需要同時開啟每日自動簽到以獲得 token。 v20230502"
+          "changelog": "每天自動做水滴任務，接近隔天午夜會自動把今天任務的獎勵全部用掉。每小時自動澆水，每次換作物後需先手動澆水一次，讓 紀錄目前的作物。道具商店水滴需先手動領一次，往後會自動領。需要同時開啟每日自動簽到以獲得 token。 v20230502"
         }
       ]
     },
@@ -1221,7 +1117,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:47:14Z",
           "kind": "added",
-          "changelog": "前往 https://kinta.ma/surge，找到「功能檢查頁面」，點擊頁面觀看結果 v20220114"
+          "changelog": "前往 https://kinta.ma/，找到「功能檢查頁面」，點擊頁面觀看結果 v20220114"
         }
       ]
     },
@@ -1288,7 +1184,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:46:59Z",
           "kind": "added",
-          "changelog": "https://github.com/tasi788/Whosis-Sayings"
+          "changelog": "首次收录"
         }
       ]
     },
@@ -1615,7 +1511,6 @@
       "updatedAt": "2026-11-11T21:04:24Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -1815,7 +1710,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "file-removed",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -2048,29 +1942,6 @@
       ]
     },
     {
-      "id": "mod-testflight-account",
-      "slug": "testflight-account",
-      "file": "testflight-account.bbmd",
-      "author": "BlackSpacee",
-      "repositoryUrl": "https://github.com/BlackSpacee/Surge",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:48:39Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:48:39Z",
-          "kind": "added",
-          "changelog": "自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight APP."
-        }
-      ]
-    },
-    {
       "id": "mod-vvebo-repair",
       "slug": "vvebo-repair",
       "file": "vvebo-repair.bbmd",
@@ -2114,31 +1985,6 @@
           "releasedAt": "2026-11-10T10:48:43Z",
           "kind": "added",
           "changelog": "解锁微信外部链接访问限制，跳过中间界面。支付宝链接、被封禁链接进行通知弹窗跳转，在微信中用快照显示被封禁的链接（可选），在微信中进行强制重定向（可选），群聊及扫码均可使用，可选项可在脚本的2~3行更改，也可在BoxJs中更改。"
-        }
-      ]
-    },
-    {
-      "id": "mod-adblockerpro",
-      "slug": "adblockerpro",
-      "file": "adblockerpro.bbmd",
-      "author": "@Yu9191",
-      "repositoryUrl": "https://github.com/BlackSpacee/Surge",
-      "categorySlug": "adblock",
-      "tags": [
-        "去广告",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:48:47Z",
-      "isFeatured": false,
-      "health": "broken",
-      "healthReason": "repo-removed",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:48:47Z",
-          "kind": "added",
-          "changelog": "AdBlockerPro for Safari浏览器的广告拦截器"
         }
       ]
     },
@@ -2626,7 +2472,6 @@
       "updatedAt": "2026-11-10T10:48:14Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -2726,29 +2571,6 @@
           "releasedAt": "2026-11-10T10:48:12Z",
           "kind": "added",
           "changelog": "Functionstatus：引用 1 个脚本。"
-        }
-      ]
-    },
-    {
-      "id": "mod-gofans",
-      "slug": "gofans",
-      "file": "gofans.bbmd",
-      "author": "BlackSpacee",
-      "repositoryUrl": "https://github.com/BlackSpacee/Surge",
-      "categorySlug": "apple",
-      "tags": [
-        "面板"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:46:36Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:46:36Z",
-          "kind": "added",
-          "changelog": "限免App面板。在appCount=后面填上想要显示的条数 不填默认8条"
         }
       ]
     },
@@ -2858,13 +2680,12 @@
       "updatedAt": "2026-11-10T10:48:21Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:48:21Z",
           "kind": "added",
-          "changelog": "启用后，如果设备从\"蜂窝网络\"切换至\"WiFi\"，则断网15秒，Apple/Surge除外。"
+          "changelog": "启用后，如果设备从\"蜂窝网络\"切换至\"WiFi\"，则断网15秒，Apple/除外。"
         }
       ]
     },
@@ -2907,7 +2728,6 @@
       "updatedAt": "2026-11-10T10:48:16Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -2962,7 +2782,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:46:43Z",
           "kind": "added",
-          "changelog": "故障排除/规则统计 访问 http://trouble.shoot  http://surge.tool https://app.linkey.store/st https://🍉.eu.org/st 查看"
+          "changelog": "故障排除/规则统计 访问 http://trouble.shoot http://.tool https://app.linkey.store/st https://🍉.eu.org/st 查看"
         }
       ]
     },
@@ -3119,7 +2939,6 @@
       "updatedAt": "2026-11-10T10:46:40Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 19,
       "versions": [
         {
           "version": "1.0.0",
@@ -3144,7 +2963,6 @@
       "updatedAt": "2026-11-09T08:30:05Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -3477,34 +3295,12 @@
       "updatedAt": "2026-11-10T10:46:20Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:46:20Z",
           "kind": "added",
           "changelog": "去除大多数弹屏以及底栏广告, 由于有广告缓存, 因此可能需要卸载App重装. @NobyDa"
-        }
-      ]
-    },
-    {
-      "id": "mod-ipa-install",
-      "slug": "ipa-install",
-      "file": "ipa-install.bbmd",
-      "author": "NobyDa",
-      "repositoryUrl": "https://github.com/NobyDa/Script",
-      "categorySlug": "adblock",
-      "tags": [],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:46:23Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:46:23Z",
-          "kind": "added",
-          "changelog": "该模块可在iOS端辅助安装商店版或已签名IPA(需使用快捷指令 + Shu/Jsbox/pythonista), 查看脚本注释以了解具体方法; 安装演示可查看TG频道 @NobyDa"
         }
       ]
     },
@@ -3571,59 +3367,12 @@
       "updatedAt": "2026-11-10T10:46:27Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:46:27Z",
           "kind": "added",
           "changelog": "This module integrate lhie1 and ConnersHua, and some self use rewrite rules"
-        }
-      ]
-    },
-    {
-      "id": "mod-testflightaccount",
-      "slug": "testflightaccount",
-      "file": "testflightaccount.bbmd",
-      "author": "NobyDa",
-      "repositoryUrl": "https://github.com/NobyDa/Script",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T07:41:03Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T07:41:03Z",
-          "kind": "added",
-          "changelog": "自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight APP."
-        }
-      ]
-    },
-    {
-      "id": "mod-testflightdownload",
-      "slug": "testflightdownload",
-      "file": "testflightdownload.bbmd",
-      "author": "NobyDa",
-      "repositoryUrl": "https://github.com/NobyDa/Script",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:46:13Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:46:13Z",
-          "kind": "added",
-          "changelog": "该模块适用于更新TestFlight App时, 提示\"APP不可用\"问题."
         }
       ]
     },
@@ -4061,7 +3810,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T07:58:20Z",
           "kind": "added",
-          "changelog": "显示Surge的启动时间"
+          "changelog": "显示的启动时间"
         }
       ]
     },
@@ -4253,29 +4002,6 @@
       ]
     },
     {
-      "id": "mod-googlerewrite",
-      "slug": "googlerewrite",
-      "file": "googlerewrite.bbmd",
-      "author": "Rabbit-Spec",
-      "repositoryUrl": "https://github.com/Rabbit-Spec/Surge",
-      "categorySlug": "adblock",
-      "tags": [
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T07:44:44Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T07:44:44Z",
-          "kind": "added",
-          "changelog": "Safari 谷歌搜索重定向（Surge）"
-        }
-      ]
-    },
-    {
       "id": "mod-jd-price-lite",
       "slug": "jd-price-lite",
       "file": "jd-price-lite.bbmd",
@@ -4410,53 +4136,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T07:43:19Z",
           "kind": "added",
-          "changelog": "高级订阅管理工具 @Peng-YM  带 ability 参数版本"
-        }
-      ]
-    },
-    {
-      "id": "mod-testflight",
-      "slug": "testflight",
-      "file": "testflight.bbmd",
-      "author": "NobyDa",
-      "repositoryUrl": "https://github.com/Rabbit-Spec/Surge",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T07:56:49Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T07:56:49Z",
-          "kind": "added",
-          "changelog": "该模块适用于TestFlight更新时，提示\"APP不可用\"的问题。"
-        }
-      ]
-    },
-    {
-      "id": "mod-testflightaccount-2",
-      "slug": "testflightaccount-2",
-      "file": "testflightaccount-2.bbmd",
-      "author": "NobyDa",
-      "repositoryUrl": "https://github.com/Rabbit-Spec/Surge",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:46:33Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:46:33Z",
-          "kind": "added",
-          "changelog": "自动存储/合并多个TestFlight账户列表, 并可导出/分享TestFlight App。"
+          "changelog": "高级订阅管理工具 @Peng-YM 带 ability 参数版本"
         }
       ]
     },
@@ -4475,7 +4155,6 @@
       "updatedAt": "2026-11-11T22:51:02Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -4504,7 +4183,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "external-host",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -4533,7 +4211,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "external-host",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -4614,7 +4291,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "mixed",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -4691,7 +4367,6 @@
       "updatedAt": "2026-11-11T22:51:00Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 19,
       "versions": [
         {
           "version": "1.0.0",
@@ -4775,7 +4450,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "mixed",
-      "skippedSurgeLines": 4,
       "versions": [
         {
           "version": "1.0.0",
@@ -4800,7 +4474,6 @@
       "updatedAt": "2026-11-10T10:43:51Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -4825,7 +4498,6 @@
       "updatedAt": "2026-11-10T10:43:49Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -4850,7 +4522,6 @@
       "updatedAt": "2026-11-10T10:43:45Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -4875,7 +4546,6 @@
       "updatedAt": "2026-11-10T10:43:53Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -4900,7 +4570,6 @@
       "updatedAt": "2026-11-10T10:43:28Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -4949,7 +4618,6 @@
       "updatedAt": "2026-11-10T10:43:27Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 4,
       "versions": [
         {
           "version": "1.0.0",
@@ -5049,27 +4717,6 @@
       ]
     },
     {
-      "id": "mod-ipatool",
-      "slug": "ipatool",
-      "file": "ipatool.bbmd",
-      "author": "anyehttp",
-      "repositoryUrl": "https://github.com/anyehttp/quantumult-x",
-      "categorySlug": "adblock",
-      "tags": [],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:43:55Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:43:55Z",
-          "kind": "added",
-          "changelog": "App Store 低版本应用安装、已购下架应用安装"
-        }
-      ]
-    },
-    {
       "id": "mod-wyy-surge",
       "slug": "wyy-surge",
       "file": "wyy-surge.bbmd",
@@ -5115,30 +4762,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:43:34Z",
           "kind": "added",
-          "changelog": "定时查询 与 Panel 面板,改自某大佬原脚本:https://github.com/ChinaTelecomOperators/ChinaUnicom/releases/download/Prerelease-Alpha/10010.sgmodule"
-        }
-      ]
-    },
-    {
-      "id": "mod-appstore",
-      "slug": "appstore",
-      "file": "appstore.bbmd",
-      "author": "anyehttp",
-      "repositoryUrl": "https://github.com/anyehttp/quantumult-x",
-      "categorySlug": "apple",
-      "tags": [
-        "定时任务"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:43:56Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:43:56Z",
-          "kind": "added",
-          "changelog": "在boxjs中添加数据 boxjs：https://raw.githubusercontent.com/anyehttp/quantumult-x/main/boxjs/anye_boxjs.json  群组：https://t.me/+A1cOYwvOdeI4MWNl 频道：https://t.me/IPAs_share"
+          "changelog": "定时查询 与 Panel 面板,改自某大佬原脚本:"
         }
       ]
     },
@@ -5162,7 +4786,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:43:35Z",
           "kind": "added",
-          "changelog": "在boxjs中添加数据 boxjs：https://raw.githubusercontent.com/anyehttp/quantumult-x/main/boxjs/anye_boxjs.json  群组：https://t.me/+A1cOYwvOdeI4MWNl 频道：https://t.me/IPAs_share"
+          "changelog": "在boxjs中添加数据 boxjs： 群组：https://t.me/+A1cOYwvOdeI4MWNl 频道：https://t.me/IPAs_share"
         }
       ]
     },
@@ -5186,7 +4810,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:43:46Z",
           "kind": "added",
-          "changelog": "适用于阿水ai 签到  https://ai.ashuiai.com   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
+          "changelog": "适用于阿水ai 签到 https://ai.ashuiai.com 群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
         }
       ]
     },
@@ -5210,7 +4834,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:43:32Z",
           "kind": "added",
-          "changelog": "微信公众号搜索活力伊利小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
+          "changelog": "微信公众号搜索活力伊利小程序 自动完成签到任务 群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
         }
       ]
     },
@@ -5307,7 +4931,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:43:54Z",
           "kind": "added",
-          "changelog": "微信公众号搜索卫岗天天订小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
+          "changelog": "微信公众号搜索卫岗天天订小程序 自动完成签到任务 群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
         }
       ]
     },
@@ -5331,7 +4955,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:43:42Z",
           "kind": "added",
-          "changelog": "微信公众号搜索兴攀农场订小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
+          "changelog": "微信公众号搜索兴攀农场订小程序 自动完成签到任务 群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share"
         }
       ]
     },
@@ -6227,29 +5851,6 @@
       ]
     },
     {
-      "id": "mod-icloud-contacts-drop-nx-domains",
-      "slug": "icloud-contacts-drop-nx-domains",
-      "file": "icloud-contacts-drop-nx-domains.bbmd",
-      "author": "bit-kitchen",
-      "repositoryUrl": "https://github.com/bit-kitchen/sgmodule",
-      "categorySlug": "apple",
-      "tags": [
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:46:35Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:46:35Z",
-          "kind": "added",
-          "changelog": "Drop requests to non-existent domains for iCloud Contacts Sync"
-        }
-      ]
-    },
-    {
       "id": "mod-imgur-direct-link",
       "slug": "imgur-direct-link",
       "file": "imgur-direct-link.bbmd",
@@ -6423,31 +6024,6 @@
       ]
     },
     {
-      "id": "mod-old-ipa-downloader",
-      "slug": "old-ipa-downloader",
-      "file": "old-ipa-downloader.bbmd",
-      "author": "blankmagic",
-      "repositoryUrl": "https://github.com/blankmagic/Surge",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "音乐"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-11T13:58:34Z",
-      "isFeatured": false,
-      "health": "broken",
-      "healthReason": "file-removed",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-11T13:58:34Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
       "id": "mod-outbound-mode",
       "slug": "outbound-mode",
       "file": "outbound-mode.bbmd",
@@ -6539,13 +6115,12 @@
       "updatedAt": "2026-11-10T08:17:08Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-10T08:17:08Z",
           "kind": "added",
-          "changelog": "Block Advertising with scripts for Surge iOS"
+          "changelog": "Block Advertising with scripts iOS"
         }
       ]
     },
@@ -6564,7 +6139,6 @@
       "updatedAt": "2026-11-10T08:17:04Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -6612,7 +6186,6 @@
       "updatedAt": "2026-11-11T13:58:34Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 11,
       "versions": [
         {
           "version": "1.0.0",
@@ -6946,29 +6519,6 @@
       ]
     },
     {
-      "id": "mod-loonredirect",
-      "slug": "loonredirect",
-      "file": "loonredirect.bbmd",
-      "author": "cc63",
-      "repositoryUrl": "https://github.com/cc63/Surge",
-      "categorySlug": "adblock",
-      "tags": [
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:48:39Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:48:39Z",
-          "kind": "added",
-          "changelog": "重定向nsloon.com到源文件链接"
-        }
-      ]
-    },
-    {
       "id": "mod-historyprice",
       "slug": "historyprice",
       "file": "historyprice.bbmd",
@@ -6988,30 +6538,6 @@
           "releasedAt": "2026-11-10T08:07:14Z",
           "kind": "added",
           "changelog": "历史价格：覆盖 api.m.jd.com，引用 1 个脚本。"
-        }
-      ]
-    },
-    {
-      "id": "mod-qsearch",
-      "slug": "qsearch",
-      "file": "qsearch.bbmd",
-      "author": "deezertidal",
-      "repositoryUrl": "https://github.com/deezertidal/shadowrocket-rules",
-      "categorySlug": "adblock",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T08:07:12Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T08:07:12Z",
-          "kind": "added",
-          "changelog": "Safari全能搜索百度版(需要把Safari的搜索引擎设置为：百度)，搜索示例:gg 充电宝,已适配chrome，bd+搜索词可切换百度"
         }
       ]
     },
@@ -7079,7 +6605,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "file-removed",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -8366,31 +7891,6 @@
       ]
     },
     {
-      "id": "mod-apple",
-      "slug": "apple",
-      "file": "apple.bbmd",
-      "author": "奶思",
-      "repositoryUrl": "https://github.com/fmz200/wool_scripts",
-      "categorySlug": "adblock",
-      "tags": [
-        "去广告"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-12-09T09:01:26Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "fromVersion": "1.0.0",
-          "releasedAt": "2026-12-09T09:01:26Z",
-          "kind": "no-visible-change",
-          "changelog": "feature：补齐规则默认占位 icon，并同步 DB 与各平台拆分文件。",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-onstar",
       "slug": "onstar",
       "file": "onstar.bbmd",
@@ -9148,7 +8648,6 @@
       "updatedAt": "2026-12-09T09:01:43Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -10573,7 +10072,6 @@
       "updatedAt": "2026-12-09T09:02:13Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -10703,7 +10201,6 @@
       "updatedAt": "2026-12-09T09:02:16Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -12863,7 +12360,6 @@
       "updatedAt": "2026-12-09T09:03:03Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -13194,7 +12690,6 @@
       "updatedAt": "2026-12-09T09:03:10Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -17497,7 +16992,6 @@
       "updatedAt": "2026-12-09T09:04:43Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -17732,7 +17226,6 @@
       "updatedAt": "2026-12-09T09:04:48Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -18926,7 +18419,6 @@
       "updatedAt": "2026-12-09T09:05:13Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -20568,32 +20060,6 @@
       ]
     },
     {
-      "id": "mod-top-widget",
-      "slug": "top-widget",
-      "file": "top-widget.bbmd",
-      "author": "奶思",
-      "repositoryUrl": "https://github.com/fmz200/wool_scripts",
-      "categorySlug": "adblock",
-      "tags": [
-        "去广告",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-12-09T09:05:49Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "fromVersion": "1.0.0",
-          "releasedAt": "2026-12-09T09:05:49Z",
-          "kind": "no-visible-change",
-          "changelog": "feature：补齐规则默认占位 icon，并同步 DB 与各平台拆分文件。",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-ucbrowser",
       "slug": "ucbrowser",
       "file": "ucbrowser.bbmd",
@@ -21392,7 +20858,6 @@
       "updatedAt": "2026-12-09T09:06:05Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 5,
       "versions": [
         {
           "version": "1.0.0",
@@ -22204,7 +21669,6 @@
       "updatedAt": "2026-12-09T09:06:23Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -22851,7 +22315,6 @@
       "updatedAt": "2026-12-09T09:06:36Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -23311,7 +22774,6 @@
       "updatedAt": "2026-12-09T09:06:46Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -23565,7 +23027,6 @@
       "updatedAt": "2026-12-09T09:06:51Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -25802,7 +25263,6 @@
       "updatedAt": "2026-12-09T09:07:39Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -25822,7 +25282,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-04-26T01:44:25Z",
           "kind": "content",
-          "changelog": "update Surge 拆分规则",
+          "changelog": "update 拆分规则",
           "sections": {
             "URL Rewrite": {
               "added": 1,
@@ -26526,29 +25986,6 @@
       ]
     },
     {
-      "id": "mod-q-search",
-      "slug": "q-search",
-      "file": "q-search.bbmd",
-      "author": "funnyzak",
-      "repositoryUrl": "https://github.com/funnyzak/network-rules",
-      "categorySlug": "adblock",
-      "tags": [
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:43:34Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:43:34Z",
-          "kind": "added",
-          "changelog": "Safari Search Add-ons by Neurogram"
-        }
-      ]
-    },
-    {
       "id": "mod-tb-price",
       "slug": "tb-price",
       "file": "tb-price.bbmd",
@@ -26586,7 +26023,6 @@
       "updatedAt": "2026-11-11T01:17:33Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -26769,7 +26205,6 @@
       "updatedAt": "2026-11-10T10:49:08Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -27245,7 +26680,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "mixed",
-      "skippedSurgeLines": 22,
       "versions": [
         {
           "version": "1.0.0",
@@ -27331,7 +26765,6 @@
       "updatedAt": "2026-11-11T13:58:38Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 14,
       "versions": [
         {
           "version": "1.0.0",
@@ -27447,7 +26880,6 @@
       "updatedAt": "2026-11-11T13:58:38Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -27540,7 +26972,6 @@
       "updatedAt": "2026-11-10T10:46:29Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -27589,7 +27020,6 @@
       "updatedAt": "2026-11-10T10:46:24Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 6,
       "versions": [
         {
           "version": "1.0.0",
@@ -27619,34 +27049,6 @@
           "releasedAt": "2026-11-10T10:46:13Z",
           "kind": "added",
           "changelog": "🔗 [2025/2/17 01:16:28] dlm"
-        }
-      ]
-    },
-    {
-      "id": "mod-generalsettings",
-      "slug": "generalsettings",
-      "file": "generalsettings.bbmd",
-      "author": "gys619",
-      "repositoryUrl": "https://github.com/gys619/surge-tools",
-      "categorySlug": "apple",
-      "tags": [
-        "电商",
-        "视频",
-        "银行支付",
-        "面板",
-        "去广告"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:46:28Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 196,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:46:28Z",
-          "kind": "added",
-          "changelog": "GeneralSettings：重写请求与响应，覆盖 *.httpdns.pro 等 11 个域名。"
         }
       ]
     },
@@ -27741,7 +27143,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:49:00Z",
           "kind": "added",
-          "changelog": "https://github.com/Tartarus2014/For-own-use/blob/master/Surge/Bilibili.sgmodule"
+          "changelog": "首次收录"
         }
       ]
     },
@@ -27785,7 +27187,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:48:09Z",
           "kind": "added",
-          "changelog": "https://github.com/yichahucha/surge"
+          "changelog": "首次收录"
         }
       ]
     },
@@ -27830,7 +27232,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-11T01:16:29Z",
           "kind": "added",
-          "changelog": "https://github.com/zhihenglu/SurgeModule/"
+          "changelog": "首次收录"
         }
       ]
     },
@@ -27849,7 +27251,6 @@
       "updatedAt": "2026-11-10T10:46:11Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -27898,13 +27299,12 @@
       "updatedAt": "2026-11-10T10:46:09Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:46:09Z",
           "kind": "added",
-          "changelog": "https://github.com/Tartarus2014/For-own-use/blob/master/Surge/Advertising.sgmodule"
+          "changelog": "首次收录"
         }
       ]
     },
@@ -27927,7 +27327,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:46:32Z",
           "kind": "added",
-          "changelog": "https://github.com/scomper/Surge"
+          "changelog": "首次收录"
         }
       ]
     },
@@ -27946,7 +27346,6 @@
       "updatedAt": "2026-11-11T22:51:04Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -28046,7 +27445,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-11T01:15:57Z",
           "kind": "added",
-          "changelog": "https://github.com/kokoryh/Script/blob/master/Surge/module/smzdm_ads.sgmodule"
+          "changelog": "首次收录"
         }
       ]
     },
@@ -28227,7 +27626,6 @@
       "updatedAt": "2026-11-10T10:47:15Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -28636,7 +28034,6 @@
       "updatedAt": "2026-12-01T00:56:09Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 15,
       "versions": [
         {
           "version": "1.25",
@@ -29043,7 +28440,6 @@
       "updatedAt": "2026-11-10T10:49:27Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 7,
       "versions": [
         {
           "version": "1.0.0",
@@ -29071,7 +28467,6 @@
       "updatedAt": "2026-11-10T10:47:33Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -29125,7 +28520,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:49:24Z",
           "kind": "added",
-          "changelog": "新冠疫情信息监控面板, 切换城市或省需要boxjs, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/covid19"
+          "changelog": "新冠疫情信息监控面板, 切换城市或省需要boxjs, 详情见"
         }
       ]
     },
@@ -29169,7 +28564,6 @@
       "updatedAt": "2026-11-11T01:17:33Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 4,
       "versions": [
         {
           "version": "1.0.0",
@@ -29191,7 +28585,6 @@
       "updatedAt": "2026-11-10T10:49:31Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -29240,7 +28633,6 @@
       "updatedAt": "2026-11-10T10:47:31Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 4,
       "versions": [
         {
           "version": "1.0.0",
@@ -29323,30 +28715,6 @@
       ]
     },
     {
-      "id": "mod-qsearch-2",
-      "slug": "qsearch-2",
-      "file": "qsearch-2.bbmd",
-      "author": "zqzess",
-      "repositoryUrl": "https://github.com/zqzess/rule_for_quantumultX",
-      "categorySlug": "adblock",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:48:52Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:48:52Z",
-          "kind": "added",
-          "changelog": "Safari全能搜索百度版(需要把Safari的搜索引擎设置为：百度)，搜索示例:gg 充电宝,已适配chrome，bd+搜索词可切换百度"
-        }
-      ]
-    },
-    {
       "id": "mod-qsearchmac",
       "slug": "qsearchmac",
       "file": "qsearchmac.bbmd",
@@ -29367,29 +28735,6 @@
           "releasedAt": "2026-11-10T10:49:12Z",
           "kind": "added",
           "changelog": "全能搜索，适配多浏览器(需要把的搜索引擎设置为：百度)，搜索示例:gg 充电宝"
-        }
-      ]
-    },
-    {
-      "id": "mod-qsearchddg",
-      "slug": "qsearchddg",
-      "file": "qsearchddg.bbmd",
-      "author": "zqzess",
-      "repositoryUrl": "https://github.com/zqzess/rule_for_quantumultX",
-      "categorySlug": "adblock",
-      "tags": [
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-10T10:47:33Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-10T10:47:33Z",
-          "kind": "added",
-          "changelog": "改版Safari全能搜索(需要把Safari的搜索引擎设置为：DuckDuckGo)"
         }
       ]
     },
@@ -29431,7 +28776,6 @@
       "updatedAt": "2026-11-10T10:49:04Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 57,
       "versions": [
         {
           "version": "1.0.0",
@@ -29724,7 +29068,6 @@
       "updatedAt": "2026-11-10T10:47:07Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -29753,7 +29096,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-10T10:44:28Z",
           "kind": "added",
-          "changelog": "显示今日宜忌、节日等信息, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/wnCalendar"
+          "changelog": "显示今日宜忌、节日等信息, 详情见"
         }
       ]
     },
@@ -29774,7 +29117,6 @@
       "updatedAt": "2026-11-11T00:37:10Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -29799,7 +29141,6 @@
       "updatedAt": "2026-11-10T10:44:09Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -29875,7 +29216,7 @@
           "version": "v0.9",
           "releasedAt": "2026-11-10T10:44:21Z",
           "kind": "added",
-          "changelog": "显示今日的油价信息, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/gasoline"
+          "changelog": "显示今日的油价信息, 详情见"
         }
       ]
     },
@@ -29898,7 +29239,7 @@
           "version": "v0.9",
           "releasedAt": "2026-11-10T10:48:20Z",
           "kind": "added",
-          "changelog": "显示今日的油价信息, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/gasoline"
+          "changelog": "显示今日的油价信息, 详情见"
         }
       ]
     },
@@ -30060,7 +29401,6 @@
       "updatedAt": "2026-12-01T11:00:58Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -30104,29 +29444,6 @@
           "kind": "no-visible-change",
           "changelog": "模块内容更新",
           "sections": {}
-        }
-      ]
-    },
-    {
-      "id": "mod-google-2",
-      "slug": "google-2",
-      "file": "google-2.bbmd",
-      "author": "elnfnoosm",
-      "repositoryUrl": "https://github.com/elnfnoosm/iOS_network",
-      "categorySlug": "adblock",
-      "tags": [
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-12T12:09:13Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-12T12:09:13Z",
-          "kind": "added",
-          "changelog": "首次收录"
         }
       ]
     },
@@ -30555,52 +29872,6 @@
       ]
     },
     {
-      "id": "mod-dualsubs-apple-beta",
-      "slug": "dualsubs-apple-beta",
-      "file": "dualsubs-apple-beta.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/DualSubs/Universal",
-      "categorySlug": "network",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:35Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:35Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-dualsubs-apple",
-      "slug": "dualsubs-apple",
-      "file": "dualsubs-apple.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/DualSubs/Universal",
-      "categorySlug": "network",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:36Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:36Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
       "id": "mod-dualsubs-mitm",
       "slug": "dualsubs-mitm",
       "file": "dualsubs-mitm.bbmd",
@@ -30622,126 +29893,6 @@
           "releasedAt": "2026-11-14T01:46:37Z",
           "kind": "added",
           "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-dualsubs-beta",
-      "slug": "dualsubs-beta",
-      "file": "dualsubs-beta.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/DualSubs/Universal",
-      "categorySlug": "network",
-      "tags": [
-        "电商",
-        "视频",
-        "反追踪"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:37Z",
-      "isFeatured": false,
-      "health": "broken",
-      "healthReason": "file-removed",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:37Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-dualsubs",
-      "slug": "dualsubs",
-      "file": "dualsubs.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/DualSubs/Universal",
-      "categorySlug": "network",
-      "tags": [
-        "电商",
-        "视频",
-        "反追踪"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:39Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:39Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-dualsubs-universal-mitm",
-      "slug": "dualsubs-universal-mitm",
-      "file": "dualsubs-universal-mitm.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/DualSubs/Universal",
-      "categorySlug": "network",
-      "tags": [
-        "电商",
-        "视频",
-        "反追踪"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:39Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-01-20T10:47:52Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-02-02T06:10:57Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-02-04T04:42:30Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-05-23T01:38:21Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:39Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
         }
       ]
     },
@@ -31096,37 +30247,6 @@
       ]
     },
     {
-      "id": "mod-itunes",
-      "slug": "itunes",
-      "file": "itunes.bbmd",
-      "author": "@ddm1023",
-      "repositoryUrl": "https://github.com/IBL3ND/module",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:50Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-04-24T08:13:09Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:50Z",
-          "kind": "no-visible-change",
-          "changelog": "首次收录",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-netinfo",
       "slug": "netinfo",
       "file": "netinfo.bbmd",
@@ -31264,1240 +30384,6 @@
           "kind": "no-visible-change",
           "changelog": "首次收录",
           "sections": {}
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-maps-beta",
-      "slug": "apple-maps-beta",
-      "file": "apple-maps-beta.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:57Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:57Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-maps",
-      "slug": "apple-maps",
-      "file": "apple-maps.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:58Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:58Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-maps-cn",
-      "slug": "apple-maps-cn",
-      "file": "apple-maps-cn.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:46:59Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:46:59Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services",
-      "slug": "geo-services",
-      "file": "geo-services.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:00Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:00Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services-au",
-      "slug": "geo-services-au",
-      "file": "geo-services-au.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:02Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:02Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services-cn",
-      "slug": "geo-services-cn",
-      "file": "geo-services-cn.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:03Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:03Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services-hk",
-      "slug": "geo-services-hk",
-      "file": "geo-services-hk.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:04Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:04Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services-jp",
-      "slug": "geo-services-jp",
-      "file": "geo-services-jp.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:05Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:05Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services-tw",
-      "slug": "geo-services-tw",
-      "file": "geo-services-tw.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:07Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:07Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services-uk",
-      "slug": "geo-services-uk",
-      "file": "geo-services-uk.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:08Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:08Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-geo-services-us",
-      "slug": "geo-services-us",
-      "file": "geo-services-us.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:10Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:10Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-location-services-beta",
-      "slug": "location-services-beta",
-      "file": "location-services-beta.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:11Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:11Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-location-services",
-      "slug": "location-services",
-      "file": "location-services.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:12Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:12Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-location",
-      "slug": "iringo-location",
-      "file": "iringo-location.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:14Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:14Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-mapkit-rewrite",
-      "slug": "iringo-mapkit-rewrite",
-      "file": "iringo-mapkit-rewrite.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:15Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 6,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:15Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-beta",
-      "slug": "apple-news-beta",
-      "file": "apple-news-beta.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:17Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:17Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news",
-      "slug": "apple-news",
-      "file": "apple-news.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:17Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:17Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-acl4ssr",
-      "slug": "apple-news-for-acl4ssr",
-      "file": "apple-news-for-acl4ssr.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:18Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:18Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-apple",
-      "slug": "apple-news-for-apple",
-      "file": "apple-news-for-apple.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:18Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:18Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-apple-news",
-      "slug": "apple-news-for-apple-news",
-      "file": "apple-news-for-apple-news.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:19Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:19Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-apple-blank-icon",
-      "slug": "apple-news-for-apple-blank-icon",
-      "file": "apple-news-for-apple-blank-icon.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:20Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:20Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-apple-icon",
-      "slug": "apple-news-for-apple-icon",
-      "file": "apple-news-for-apple-icon.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:21Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:21Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-divineengine",
-      "slug": "apple-news-for-divineengine",
-      "file": "apple-news-for-divineengine.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:22Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:22Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-proxy",
-      "slug": "apple-news-for-proxy",
-      "file": "apple-news-for-proxy.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:22Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:22Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-surgio",
-      "slug": "apple-news-for-surgio",
-      "file": "apple-news-for-surgio.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:23Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:23Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-us-icon-beta",
-      "slug": "apple-news-for-us-icon-beta",
-      "file": "apple-news-for-us-icon-beta.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:24Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:24Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-us-icon",
-      "slug": "apple-news-for-us-icon",
-      "file": "apple-news-for-us-icon.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:24Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:24Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-news-for-uppercase-proxy",
-      "slug": "apple-news-for-uppercase-proxy",
-      "file": "apple-news-for-uppercase-proxy.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:25Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:25Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-beta",
-      "slug": "siri-suggestions-beta",
-      "file": "siri-suggestions-beta.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:27Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:27Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions",
-      "slug": "siri-suggestions",
-      "file": "siri-suggestions.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:28Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:28Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-jp",
-      "slug": "siri-suggestions-jp",
-      "file": "siri-suggestions-jp.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:29Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:29Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-tw",
-      "slug": "siri-suggestions-tw",
-      "file": "siri-suggestions-tw.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:29Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:29Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-us",
-      "slug": "siri-suggestions-us",
-      "file": "siri-suggestions-us.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:30Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:30Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-for-acl4ssr",
-      "slug": "siri-suggestions-for-acl4ssr",
-      "file": "siri-suggestions-for-acl4ssr.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:31Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:31Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-for-apple",
-      "slug": "siri-suggestions-for-apple",
-      "file": "siri-suggestions-for-apple.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:32Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:32Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-for-apple-icon",
-      "slug": "siri-suggestions-for-apple-icon",
-      "file": "siri-suggestions-for-apple-icon.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:32Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:32Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-for-divineengine",
-      "slug": "siri-suggestions-for-divineengine",
-      "file": "siri-suggestions-for-divineengine.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:33Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:33Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-for-proxy",
-      "slug": "siri-suggestions-for-proxy",
-      "file": "siri-suggestions-for-proxy.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:33Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:33Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-for-surgio",
-      "slug": "siri-suggestions-for-surgio",
-      "file": "siri-suggestions-for-surgio.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:34Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:34Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-suggestions-for-uppercase-proxy",
-      "slug": "siri-suggestions-for-uppercase-proxy",
-      "file": "siri-suggestions-for-uppercase-proxy.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:35Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:35Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-v2-beta",
-      "slug": "siri-v2-beta",
-      "file": "siri-v2-beta.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:35Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-10-06T14:37:21Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:35Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "Script": {
-              "added": 10,
-              "removed": 10
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-v2-macos-beta",
-      "slug": "siri-v2-macos-beta",
-      "file": "siri-v2-macos-beta.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:36Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-10-06T14:37:21Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:36Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "Script": {
-              "added": 10,
-              "removed": 10
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-beta",
-      "slug": "siri-beta",
-      "file": "siri-beta.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:37Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:37Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "Script": {
-              "added": 9,
-              "removed": 9
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-siri-macos-beta",
-      "slug": "siri-macos-beta",
-      "file": "siri-macos-beta.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:37Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:37Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "Script": {
-              "added": 11,
-              "removed": 11
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-tv-beta",
-      "slug": "apple-tv-beta",
-      "file": "apple-tv-beta.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/TVKit",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:39Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:39Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-tv",
-      "slug": "apple-tv",
-      "file": "apple-tv.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/TVKit",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:39Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:39Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-tv-en",
-      "slug": "apple-tv-en",
-      "file": "apple-tv-en.bbmd",
-      "author": "NSRingo",
-      "repositoryUrl": "https://github.com/NSRingo/TVKit",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:40Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:40Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-weatherkit-rewrite",
-      "slug": "iringo-weatherkit-rewrite",
-      "file": "iringo-weatherkit-rewrite.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
-      "repositoryUrl": "https://github.com/NSRingo/WeatherKit",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:41Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-08-03T03:43:46Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "URL Rewrite": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-08-03T08:46:18Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "URL Rewrite": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-08-04T01:59:06Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-08-04T02:03:29Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:41Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "URL Rewrite": {
-              "added": 1,
-              "removed": 0
-            }
-          }
         }
       ]
     },
@@ -32836,7 +30722,6 @@
       "updatedAt": "2026-11-14T01:47:51Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 224,
       "versions": [
         {
           "version": "1.0.0",
@@ -32912,7 +30797,6 @@
       "updatedAt": "2026-11-14T01:47:52Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 196,
       "versions": [
         {
           "version": "1.0.0",
@@ -32985,7 +30869,6 @@
       "updatedAt": "2026-11-14T01:47:53Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -33090,322 +30973,6 @@
           "kind": "no-visible-change",
           "changelog": "首次收录",
           "sections": {}
-        }
-      ]
-    },
-    {
-      "id": "mod-general-beta",
-      "slug": "general-beta",
-      "file": "general-beta.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/VirgilClyne/GetSomeFries",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "社交",
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:54Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-02-28T08:30:26Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-08-13T02:51:29Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-09-09T08:11:45Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-12-27T01:33:08Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:54Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-general-mac-beta",
-      "slug": "general-mac-beta",
-      "file": "general-mac-beta.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/VirgilClyne/GetSomeFries",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "社交",
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:55Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-02-28T08:30:26Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-08-13T02:51:29Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-09-09T08:11:45Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-12-27T01:33:08Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:55Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-general-mac",
-      "slug": "general-mac",
-      "file": "general-mac.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/VirgilClyne/GetSomeFries",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "社交",
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:56Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-02-28T08:30:26Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-08-13T02:51:29Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-09-09T08:11:45Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-12-27T01:33:08Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:56Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-general",
-      "slug": "general",
-      "file": "general.bbmd",
-      "author": "VirgilClyne",
-      "repositoryUrl": "https://github.com/VirgilClyne/GetSomeFries",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "社交",
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:47:56Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-02-28T08:30:26Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-08-13T02:51:29Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-09-09T08:11:45Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-12-27T01:33:08Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:47:56Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "General": {
-              "added": 1,
-              "removed": 1
-            }
-          }
         }
       ]
     },
@@ -33956,7 +31523,6 @@
       "updatedAt": "2026-11-14T01:48:10Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -34409,64 +31975,6 @@
       ]
     },
     {
-      "id": "mod-baidu-no-redirect",
-      "slug": "baidu-no-redirect",
-      "file": "baidu-no-redirect.bbmd",
-      "author": "app2smile",
-      "repositoryUrl": "https://github.com/app2smile/rules",
-      "categorySlug": "apple",
-      "tags": [],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:48:20Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2021-09-14T00:37:20Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2021-09-21T14:08:31Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2021-09-23T01:50:31Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:48:20Z",
-          "kind": "content",
-          "changelog": "首次收录",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "mod-baidumap",
       "slug": "baidumap",
       "file": "baidumap.bbmd",
@@ -34823,7 +32331,6 @@
       "updatedAt": "2026-11-14T01:48:26Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -34999,7 +32506,6 @@
       "updatedAt": "2026-11-14T01:48:28Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -35226,29 +32732,6 @@
       ]
     },
     {
-      "id": "mod-script-bench-surge",
-      "slug": "script-bench-surge",
-      "file": "script-bench-surge.bbmd",
-      "author": "vfelix7",
-      "repositoryUrl": "https://github.com/vfelix7/rule_module_script",
-      "categorySlug": "scripts",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-14T01:48:56Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-14T01:48:56Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
       "id": "mod-worldcup-surge",
       "slug": "worldcup-surge",
       "file": "worldcup-surge.bbmd",
@@ -35318,7 +32801,6 @@
       "updatedAt": "2026-11-27T05:49:08Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 38,
       "versions": [
         {
           "version": "v1.4.1",
@@ -35389,171 +32871,6 @@
       ]
     },
     {
-      "id": "mod-iringo-weatherkit",
-      "slug": "iringo-weatherkit",
-      "file": "iringo-weatherkit.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
-      "repositoryUrl": "https://github.com/NSRingo/WeatherKit",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "3.3.2",
-      "updatedAt": "2026-11-14T02:07:59Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "3.3.2",
-          "releasedAt": "2026-11-14T02:07:59Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-siri",
-      "slug": "iringo-siri",
-      "file": "iringo-siri.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/Siri",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "4.2.7",
-      "updatedAt": "2026-11-14T02:08:00Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "4.2.7",
-          "releasedAt": "2026-11-14T02:08:00Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-maps",
-      "slug": "iringo-maps",
-      "file": "iringo-maps.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/GeoServices",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "4.6.1",
-      "updatedAt": "2026-11-14T02:08:02Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 6,
-      "versions": [
-        {
-          "version": "4.6.1",
-          "releasedAt": "2026-11-14T02:08:02Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-tv",
-      "slug": "iringo-tv",
-      "file": "iringo-tv.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/TVKit",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "重写"
-      ],
-      "version": "4.0.0",
-      "updatedAt": "2026-12-12T11:24:43Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "4.0.0",
-          "releasedAt": "2026-11-14T02:08:03Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        },
-        {
-          "version": "4.0.0",
-          "fromVersion": "3.4.4",
-          "releasedAt": "2026-12-12T11:24:44Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Map Local": {
-              "added": 1,
-              "removed": 0
-            },
-            "Script": {
-              "added": 4,
-              "removed": 3
-            },
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-news",
-      "slug": "iringo-news",
-      "file": "iringo-news.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/News",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "3.2.1",
-      "updatedAt": "2026-11-14T02:08:04Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 2,
-      "versions": [
-        {
-          "version": "3.2.1",
-          "releasedAt": "2026-11-14T02:08:04Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-testflight",
-      "slug": "iringo-testflight",
-      "file": "iringo-testflight.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/NSRingo/TestFlight",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "3.4.0",
-      "updatedAt": "2026-11-14T02:08:05Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "3.4.0",
-          "releasedAt": "2026-11-14T02:08:05Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
       "id": "mod-dualsubs-youtube",
       "slug": "dualsubs-youtube",
       "file": "dualsubs-youtube.bbmd",
@@ -35588,48 +32905,6 @@
             "Script": {
               "added": 9,
               "removed": 9
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-dualsubs-universal",
-      "slug": "dualsubs-universal",
-      "file": "dualsubs-universal.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/DualSubs/Universal",
-      "categorySlug": "network",
-      "tags": [
-        "电商",
-        "视频",
-        "反追踪"
-      ],
-      "version": "1.8.4",
-      "updatedAt": "2026-12-12T10:01:16Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.8.4",
-          "releasedAt": "2026-11-14T02:08:07Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        },
-        {
-          "version": "1.8.4",
-          "fromVersion": "1.8.3",
-          "releasedAt": "2026-12-12T10:01:16Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Map Local": {
-              "added": 5,
-              "removed": 5
-            },
-            "Script": {
-              "added": 130,
-              "removed": 130
             }
           }
         }
@@ -35915,45 +33190,6 @@
       ]
     },
     {
-      "id": "mod-salary-widget",
-      "slug": "salary-widget",
-      "file": "salary-widget.bbmd",
-      "author": "许舟",
-      "repositoryUrl": "https://github.com/zhiaon/Modules",
-      "categorySlug": "network",
-      "tags": [
-        "面板"
-      ],
-      "version": "v1.3.1",
-      "updatedAt": "2026-11-27T05:49:10Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.3",
-          "releasedAt": "2026-11-16T03:03:29Z",
-          "kind": "content",
-          "changelog": "模块内容更新"
-        },
-        {
-          "version": "1.3",
-          "fromVersion": "1.3",
-          "releasedAt": "2026-11-18T06:34:33Z",
-          "kind": "no-visible-change",
-          "changelog": "规范：统一模块参数说明格式（【参数名】分节 + · 列表 + ———— 备注）",
-          "sections": {}
-        },
-        {
-          "version": "v1.3.1",
-          "fromVersion": "1.3",
-          "releasedAt": "2026-11-27T05:49:10Z",
-          "kind": "version-only",
-          "changelog": "模块内容更新",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-bilibili-feed-cleanup",
       "slug": "bilibili-feed-cleanup",
       "file": "bilibili-feed-cleanup.bbmd",
@@ -36224,48 +33460,6 @@
       ]
     },
     {
-      "id": "mod-ios-aqi",
-      "slug": "ios-aqi",
-      "file": "ios-aqi.bbmd",
-      "author": "Cyberenchanter",
-      "repositoryUrl": "https://github.com/Cyberenchanter/surge-scripts",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-17T12:22:34Z",
-      "isFeatured": false,
-      "health": "broken",
-      "healthReason": "repo-removed",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2021-06-30T02:04:56Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 2,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-17T12:22:34Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 2,
-              "removed": 2
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "mod-oppo-edl",
       "slug": "oppo-edl",
       "file": "oppo-edl.bbmd",
@@ -36413,7 +33607,6 @@
       "isFeatured": false,
       "health": "broken",
       "healthReason": "external-host",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -36600,31 +33793,6 @@
       ]
     },
     {
-      "id": "mod-testflight-2",
-      "slug": "testflight-2",
-      "file": "testflight-2.bbmd",
-      "author": "MeChenCC",
-      "repositoryUrl": "https://github.com/MeChenCC/Surge-sgmodule",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-17T12:22:38Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-17T12:22:38Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-missav",
       "slug": "missav",
       "file": "missav.bbmd",
@@ -36794,7 +33962,6 @@
       "updatedAt": "2026-11-17T12:22:39Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -37243,7 +34410,6 @@
       "updatedAt": "2026-11-17T12:22:41Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -37361,162 +34527,12 @@
       "updatedAt": "2026-11-17T12:22:42Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-11-17T12:22:42Z",
           "kind": "added",
           "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-apple-list",
-      "slug": "apple-list",
-      "file": "apple-list.bbmd",
-      "author": "Siriusrry",
-      "repositoryUrl": "https://github.com/Siriusrry/Surge",
-      "categorySlug": "routing",
-      "tags": [
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-17T12:22:44Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 86,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-05-08T04:36:35Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Rule": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2025-03-24T04:26:51Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Rule": {
-              "added": 25,
-              "removed": 25
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-05-02T07:55:48Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Rule": {
-              "added": 11,
-              "removed": 0
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-05-03T21:19:09Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Rule": {
-              "added": 46,
-              "removed": 5
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-17T12:22:44Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        }
-      ]
-    },
-    {
-      "id": "mod-bilibili-plus-ipad",
-      "slug": "bilibili-plus-ipad",
-      "file": "bilibili-plus-ipad.bbmd",
-      "author": "Siriusrry",
-      "repositoryUrl": "https://github.com/Siriusrry/Surge",
-      "categorySlug": "unlock",
-      "tags": [
-        "视频",
-        "去广告",
-        "解锁",
-        "重写"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-17T12:22:44Z",
-      "isFeatured": false,
-      "health": "broken",
-      "healthReason": "file-removed",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2023-09-09T07:35:08Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2023-09-09T07:51:17Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 0,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2023-09-09T07:56:46Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 0
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-01-21T17:47:20Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-17T12:22:44Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
         }
       ]
     },
@@ -37729,7 +34745,6 @@
       "updatedAt": "2026-12-02T19:00:50Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 18,
       "versions": [
         {
           "version": "1.0.0",
@@ -37823,7 +34838,6 @@
       "updatedAt": "2026-11-17T12:22:45Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "1.0.0",
@@ -37893,77 +34907,6 @@
       ]
     },
     {
-      "id": "mod-wechat-2",
-      "slug": "wechat-2",
-      "file": "wechat-2.bbmd",
-      "author": "Siriusrry",
-      "repositoryUrl": "https://github.com/Siriusrry/Surge",
-      "categorySlug": "adblock",
-      "tags": [
-        "社交"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-17T12:22:46Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2022-05-23T01:51:03Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2022-08-15T00:35:24Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 0
-            },
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-01-21T16:23:27Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2024-01-21T17:47:20Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-17T12:22:46Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 2,
-              "removed": 2
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "mod-dns-3",
       "slug": "dns-3",
       "file": "dns-3.bbmd",
@@ -37978,7 +34921,6 @@
       "updatedAt": "2026-11-17T12:36:04Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 45,
       "versions": [
         {
           "version": "1.0.0",
@@ -38003,7 +34945,6 @@
       "updatedAt": "2026-11-30T08:01:00Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -38175,7 +35116,6 @@
       "updatedAt": "2026-11-17T12:36:05Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -38201,7 +35141,6 @@
       "updatedAt": "2026-11-25T20:01:13Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -38366,91 +35305,12 @@
       "updatedAt": "2026-11-17T12:36:06Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "2026.11.16.1",
           "releasedAt": "2026-11-17T12:36:06Z",
           "kind": "added",
           "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-surgemonitor",
-      "slug": "surgemonitor",
-      "file": "surgemonitor.bbmd",
-      "author": "mickeu",
-      "repositoryUrl": "https://github.com/mickeu/surge",
-      "categorySlug": "network",
-      "tags": [
-        "面板",
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-25T17:01:19Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-10-01T11:22:29Z",
-          "kind": "content",
-          "changelog": "SurgeMonitor v15: DNS请求改回DNS缓存，请求行冒号后去空格",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-10-01T11:25:33Z",
-          "kind": "content",
-          "changelog": "SurgeMonitor v16: 流量区标题改为流量明细避免与总流量混淆",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-10-01T11:30:50Z",
-          "kind": "content",
-          "changelog": "SurgeMonitor v17: 汇总行标签由总流量改为流量统计",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-10-01T11:42:18Z",
-          "kind": "content",
-          "changelog": "SurgeMonitor v18: 流量区标题改为本次启动流量明细",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-25T17:01:19Z",
-          "kind": "content",
-          "changelog": "SurgeMonitor 升 v19、节假日信息加 ?v=2，强刷脚本缓存",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
         }
       ]
     },
@@ -38519,7 +35379,6 @@
       "updatedAt": "2026-11-25T17:01:19Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -38650,7 +35509,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-25T17:01:19Z",
           "kind": "content",
-          "changelog": "联通面板：移除 $httpClient 的 Host 头（HTTP/2 非法，Surge 从 URL 生成 :authority），脚本升 v6",
+          "changelog": "联通面板：移除 $httpClient 的 Host 头（HTTP/2 非法， 从 URL 生成 :authority），脚本升 v6",
           "sections": {
             "Script": {
               "added": 1,
@@ -38675,7 +35534,6 @@
       "updatedAt": "2026-11-17T12:36:07Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -38726,7 +35584,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-25T17:01:20Z",
           "kind": "content",
-          "changelog": "油价城市映射修正（安庆/吉林/六安/襄阳/义乌/新疆三市等 9 处路径 404）、请求加 8s 超时、模块超时 5→15；SurgeMonitor 请求超时 8000(秒)→8 秒",
+          "changelog": "油价城市映射修正（安庆/吉林/六安/襄阳/义乌/新疆三市等 9 处路径 404）、请求加 8s 超时、模块超时 5→15； 请求超时 8000(秒)→8 秒",
           "sections": {
             "Script": {
               "added": 1,
@@ -38888,7 +35746,6 @@
       "updatedAt": "2026-11-28T14:00:53Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -38961,31 +35818,6 @@
       ]
     },
     {
-      "id": "mod-module-22",
-      "slug": "module-22",
-      "file": "module-22.bbmd",
-      "author": "Salem",
-      "repositoryUrl": "https://github.com/mickeu/surge",
-      "categorySlug": "adblock",
-      "tags": [
-        "视频",
-        "去广告"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-17T12:36:09Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-17T12:36:09Z",
-          "kind": "no-visible-change",
-          "changelog": "模块内容更新",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-12306-adblock-lite",
       "slug": "12306-adblock-lite",
       "file": "12306-adblock-lite.bbmd",
@@ -39000,7 +35832,6 @@
       "updatedAt": "2026-11-17T12:36:10Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "0.1.0",
@@ -39070,7 +35901,6 @@
       "updatedAt": "2026-11-17T12:36:11Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "0.1.0",
@@ -39724,7 +36554,6 @@
       "updatedAt": "2026-11-17T12:36:15Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 5,
       "versions": [
         {
           "version": "0.1.0",
@@ -39748,7 +36577,6 @@
       "updatedAt": "2026-11-17T12:36:15Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "0.1.0",
@@ -39816,7 +36644,6 @@
       "updatedAt": "2026-11-17T12:36:16Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 6,
       "versions": [
         {
           "version": "0.1.0",
@@ -39864,7 +36691,6 @@
       "updatedAt": "2026-11-17T12:36:16Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "0.1.0",
@@ -39934,7 +36760,6 @@
       "updatedAt": "2026-11-17T12:36:16Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 77,
       "versions": [
         {
           "version": "0.1.0",
@@ -39959,7 +36784,6 @@
       "updatedAt": "2026-11-17T12:36:17Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "0.1.0",
@@ -40035,7 +36859,6 @@
       "updatedAt": "2026-11-17T12:36:17Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "0.1.0",
@@ -40124,175 +36947,6 @@
               "removed": 0
             }
           }
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-locationservice-us",
-      "slug": "iringo-locationservice-us",
-      "file": "iringo-locationservice-us.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/nuvora-f44c84/surge-modules",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "0.1.0",
-      "updatedAt": "2026-11-17T12:36:18Z",
-      "isFeatured": false,
-      "health": "broken",
-      "healthReason": "external-host",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "0.1.0",
-          "releasedAt": "2026-11-17T12:36:18Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-siri-spotlight",
-      "slug": "iringo-siri-spotlight",
-      "file": "iringo-siri-spotlight.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/nuvora-f44c84/surge-modules",
-      "categorySlug": "apple",
-      "tags": [
-        "视频",
-        "解锁"
-      ],
-      "version": "0.1.1",
-      "updatedAt": "2026-11-17T12:36:18Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "0.1.0",
-          "releasedAt": "2026-11-08T10:23:26Z",
-          "kind": "content",
-          "changelog": "模块内容更新"
-        },
-        {
-          "version": "0.1.1",
-          "fromVersion": "0.1.0",
-          "releasedAt": "2026-11-08T10:31:36Z",
-          "kind": "content",
-          "changelog": "Host official iRingo Siri v4.2.7 and TestFlight v3.4.0 bundles on raw.githubusercontent.com to avoid GitHub Releases 504",
-          "sections": {
-            "Script": {
-              "added": 11,
-              "removed": 11
-            }
-          }
-        },
-        {
-          "version": "0.1.1",
-          "fromVersion": "0.1.1",
-          "releasedAt": "2026-11-17T12:36:18Z",
-          "kind": "content",
-          "changelog": "Add weekly GitHub Action to sync iRingo upstream releases and host WeatherKit bundles",
-          "sections": {
-            "Script": {
-              "added": 11,
-              "removed": 11
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-testflight-2",
-      "slug": "iringo-testflight-2",
-      "file": "iringo-testflight-2.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne]",
-      "repositoryUrl": "https://github.com/nuvora-f44c84/surge-modules",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "0.1.1",
-      "updatedAt": "2026-11-17T12:36:18Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "0.1.0",
-          "releasedAt": "2026-11-08T10:23:26Z",
-          "kind": "content",
-          "changelog": "模块内容更新"
-        },
-        {
-          "version": "0.1.1",
-          "fromVersion": "0.1.0",
-          "releasedAt": "2026-11-08T10:31:36Z",
-          "kind": "content",
-          "changelog": "Host official iRingo Siri v4.2.7 and TestFlight v3.4.0 bundles on raw.githubusercontent.com to avoid GitHub Releases 504",
-          "sections": {
-            "Script": {
-              "added": 2,
-              "removed": 2
-            }
-          }
-        },
-        {
-          "version": "0.1.1",
-          "fromVersion": "0.1.1",
-          "releasedAt": "2026-11-17T12:36:18Z",
-          "kind": "content",
-          "changelog": "Add weekly GitHub Action to sync iRingo upstream releases and host WeatherKit bundles",
-          "sections": {
-            "Script": {
-              "added": 2,
-              "removed": 2
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mod-iringo-weatherkit-us",
-      "slug": "iringo-weatherkit-us",
-      "file": "iringo-weatherkit-us.bbmd",
-      "author": "VirgilClyne[https://github.com/VirgilClyne],WordlessEcho[https://github.com/WordlessEcho],001[https://github.com/001ProM",
-      "repositoryUrl": "https://github.com/nuvora-f44c84/surge-modules",
-      "categorySlug": "apple",
-      "tags": [
-        "视频"
-      ],
-      "version": "0.1.1",
-      "updatedAt": "2026-11-17T12:36:18Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 1,
-      "versions": [
-        {
-          "version": "0.1.0",
-          "releasedAt": "2026-11-04T03:36:29Z",
-          "kind": "content",
-          "changelog": "模块内容更新"
-        },
-        {
-          "version": "0.1.1",
-          "fromVersion": "0.1.0",
-          "releasedAt": "2026-11-08T10:46:31Z",
-          "kind": "content",
-          "changelog": "Add weekly GitHub Action to sync iRingo upstream releases and host WeatherKit bundles",
-          "sections": {
-            "Script": {
-              "added": 5,
-              "removed": 5
-            }
-          }
-        },
-        {
-          "version": "0.1.1",
-          "fromVersion": "0.1.1",
-          "releasedAt": "2026-11-17T12:36:18Z",
-          "kind": "no-visible-change",
-          "changelog": "Consolidate AI rules into rules/AI.list, add rules/X.list, and switch upstream sync to daily",
-          "sections": {}
         }
       ]
     },
@@ -40411,7 +37065,6 @@
       "updatedAt": "2026-11-17T12:36:20Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 62,
       "versions": [
         {
           "version": "1.0.0",
@@ -40436,7 +37089,6 @@
       "updatedAt": "2026-11-17T12:36:20Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 26,
       "versions": [
         {
           "version": "1.0.0",
@@ -40460,7 +37112,6 @@
       "updatedAt": "2026-11-17T12:36:20Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 55,
       "versions": [
         {
           "version": "1.0.0",
@@ -40484,7 +37135,6 @@
       "updatedAt": "2026-11-17T12:36:21Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 81,
       "versions": [
         {
           "version": "1.0.0",
@@ -40712,7 +37362,6 @@
       "updatedAt": "2026-11-17T12:36:22Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 75,
       "versions": [
         {
           "version": "1.0.0",
@@ -40760,7 +37409,6 @@
       "updatedAt": "2026-11-17T12:36:23Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -40785,7 +37433,6 @@
       "updatedAt": "2026-11-17T12:36:23Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 139,
       "versions": [
         {
           "version": "1.0.0",
@@ -40933,7 +37580,6 @@
       "updatedAt": "2026-11-17T12:36:23Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -41016,7 +37662,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-10-23T07:23:29Z",
           "kind": "content",
-          "changelog": "流媒体智能选点v3.0模组：修正API路径，使用$httpAPI和$surge.setSelectGroupPolicy",
+          "changelog": "流媒体智能选点v3.0模组：修正API路径，使用$httpAPI和$.setSelectGroupPolicy",
           "sections": {
             "Script": {
               "added": 1,
@@ -41203,7 +37849,6 @@
       "updatedAt": "2026-11-17T12:36:25Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -41228,7 +37873,6 @@
       "updatedAt": "2026-11-17T12:36:25Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -41310,46 +37954,6 @@
           "version": "v1.0.1",
           "fromVersion": "1.0",
           "releasedAt": "2026-11-27T05:49:05Z",
-          "kind": "version-only",
-          "changelog": "模块内容更新",
-          "sections": {}
-        }
-      ]
-    },
-    {
-      "id": "mod-appstore-price-alert",
-      "slug": "appstore-price-alert",
-      "file": "appstore-price-alert.bbmd",
-      "author": "许舟",
-      "repositoryUrl": "https://github.com/zhiaon/Modules",
-      "categorySlug": "apple",
-      "tags": [
-        "面板",
-        "定时任务"
-      ],
-      "version": "v1.0.1",
-      "updatedAt": "2026-11-27T05:49:06Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0",
-          "releasedAt": "2026-11-17T23:09:45Z",
-          "kind": "content",
-          "changelog": "模块内容更新"
-        },
-        {
-          "version": "1.0",
-          "fromVersion": "1.0",
-          "releasedAt": "2026-11-18T06:34:10Z",
-          "kind": "no-visible-change",
-          "changelog": "规范：统一模块参数说明格式（【参数名】分节 + · 列表 + ———— 备注）",
-          "sections": {}
-        },
-        {
-          "version": "v1.0.1",
-          "fromVersion": "1.0",
-          "releasedAt": "2026-11-27T05:49:06Z",
           "kind": "version-only",
           "changelog": "模块内容更新",
           "sections": {}
@@ -41576,7 +38180,6 @@
       "updatedAt": "2026-11-27T05:49:06Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "3.7.2",
@@ -41648,7 +38251,6 @@
       "updatedAt": "2026-11-25T17:01:20Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -41741,7 +38343,6 @@
       "updatedAt": "2026-11-27T05:49:05Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "0.1.0",
@@ -41753,50 +38354,6 @@
           "version": "v0.1.1",
           "fromVersion": "0.1.0",
           "releasedAt": "2026-11-27T05:49:05Z",
-          "kind": "version-only",
-          "changelog": "模块内容更新",
-          "sections": {}
-        }
-      ]
-    },
-    {
-      "id": "mod-tf-monitor",
-      "slug": "tf-monitor",
-      "file": "tf-monitor.bbmd",
-      "author": "zhiaon",
-      "repositoryUrl": "https://github.com/zhiaon/Modules",
-      "categorySlug": "apple",
-      "tags": [
-        "定时任务"
-      ],
-      "version": "v1.0.2",
-      "updatedAt": "2026-11-27T05:49:11Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-11-26T08:26:29Z",
-          "kind": "content",
-          "changelog": "模块内容更新"
-        },
-        {
-          "version": "1.0.1",
-          "fromVersion": "1.0.0",
-          "releasedAt": "2026-11-26T08:39:12Z",
-          "kind": "content",
-          "changelog": "fix(tf-monitor): native ten-minute cron avoids minute polling",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "v1.0.2",
-          "fromVersion": "1.0.1",
-          "releasedAt": "2026-11-27T05:49:11Z",
           "kind": "version-only",
           "changelog": "模块内容更新",
           "sections": {}
@@ -41877,7 +38434,6 @@
       "updatedAt": "2026-11-27T11:24:01Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "v1.0.2",
@@ -41906,29 +38462,6 @@
         {
           "version": "v1.0.1",
           "releasedAt": "2026-11-27T23:43:32Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
-      "id": "mod-adguard-safari-unlock",
-      "slug": "adguard-safari-unlock",
-      "file": "adguard-safari-unlock.bbmd",
-      "author": "chxm1023 (Minis 转换)",
-      "repositoryUrl": "https://github.com/zhiaon/Modules",
-      "categorySlug": "adblock",
-      "tags": [
-        "解锁"
-      ],
-      "version": "v1.0.0",
-      "updatedAt": "2026-11-28T01:10:55Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "v1.0.0",
-          "releasedAt": "2026-11-28T01:10:55Z",
           "kind": "added",
           "changelog": "首次收录"
         }
@@ -41993,7 +38526,6 @@
       "updatedAt": "2026-11-28T01:10:56Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "v1.0.0",
@@ -42044,7 +38576,6 @@
       "updatedAt": "2026-11-28T01:10:56Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 3,
       "versions": [
         {
           "version": "v1.0.0",
@@ -42115,7 +38646,6 @@
       "updatedAt": "2026-11-28T01:10:57Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "v1.0.0",
@@ -42140,7 +38670,6 @@
       "updatedAt": "2026-11-28T01:10:57Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "v1.0.0",
@@ -42165,7 +38694,6 @@
       "updatedAt": "2026-11-28T01:10:58Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "v1.0.0",
@@ -42332,44 +38860,6 @@
       ]
     },
     {
-      "id": "mod-reloc-antisnapback",
-      "slug": "reloc-antisnapback",
-      "file": "reloc-antisnapback.bbmd",
-      "author": "mickeu",
-      "repositoryUrl": "https://github.com/mickeu/surge",
-      "categorySlug": "adblock",
-      "tags": [
-        "出行",
-        "地图导航"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-12-08T15:28:16Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-01T23:01:15Z",
-          "kind": "content",
-          "changelog": "rules: cover gsp-ssl + autonavi bluedot (wloc domain set)",
-          "sections": {
-            "Rule": {
-              "added": 3,
-              "removed": 0
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "fromVersion": "1.0.0",
-          "releasedAt": "2026-12-08T15:28:16Z",
-          "kind": "no-visible-change",
-          "changelog": "初始提交：Surge 规则集、脚本与模块（历史已压平）",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-maoyan-2",
       "slug": "maoyan-2",
       "file": "maoyan-2.bbmd",
@@ -42409,7 +38899,6 @@
       "updatedAt": "2026-12-08T15:28:16Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -42503,7 +38992,6 @@
       "updatedAt": "2026-12-17T15:01:54Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
@@ -42566,94 +39054,6 @@
       ]
     },
     {
-      "id": "mod-appledirect",
-      "slug": "appledirect",
-      "file": "appledirect.bbmd",
-      "author": "Hey-sayiwanna",
-      "repositoryUrl": "https://github.com/Hey-sayiwanna/Surge-Modules",
-      "categorySlug": "apple",
-      "tags": [
-        "音乐",
-        "去广告",
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-12-13T07:00:49Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 33,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-02T16:51:27Z",
-          "kind": "content",
-          "changelog": "fix(apple-direct): v4 keep international CloudKit on proxy for Apple News and silence fides-pol.apple.com via REJECT-NO-DROP",
-          "sections": {
-            "Rule": {
-              "added": 3,
-              "removed": 5
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-02T17:12:05Z",
-          "kind": "content",
-          "changelog": "perf(apple-direct): v5 fast-reject Apple News iAd endpoints (qwapi.com, iadsdk) via pre-matching REJECT-NO-DROP",
-          "sections": {
-            "Rule": {
-              "added": 12,
-              "removed": 0
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-05T17:40:51Z",
-          "kind": "content",
-          "changelog": "feat: AppleDirect v6 (allowlist App Store, Apple Music & CN iCloud only; leave TV/Podcasts/News to proxy groups)",
-          "sections": {
-            "Rule": {
-              "added": 23,
-              "removed": 2
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-05T17:54:51Z",
-          "kind": "content",
-          "changelog": "feat: AppleDirect v7 (add Apple Books direct alongside App Store, Apple Music & CN iCloud)",
-          "sections": {
-            "Rule": {
-              "added": 3,
-              "removed": 0
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-06T23:13:14Z",
-          "kind": "content",
-          "changelog": "feat: AppleDirect v8 (add se2/apptrailers direct & api-adservices pre-matching block)",
-          "sections": {
-            "Rule": {
-              "added": 3,
-              "removed": 0
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "fromVersion": "1.0.0",
-          "releasedAt": "2026-12-13T07:00:49Z",
-          "kind": "no-visible-change",
-          "changelog": "feat: 模块统一改名「Hey + App 名 + ！」，描述统一为「版本 + 支持的 App 版本 + 主要功能 + 自定义在哪」；小蚕 v3 去首页免单弹窗和签到横条",
-          "sections": {}
-        }
-      ]
-    },
-    {
       "id": "mod-jdpure",
       "slug": "jdpure",
       "file": "jdpure.bbmd",
@@ -42669,7 +39069,6 @@
       "updatedAt": "2026-12-17T03:01:30Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 19,
       "versions": [
         {
           "version": "13",
@@ -42806,7 +39205,6 @@
       "updatedAt": "2026-12-17T04:01:44Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 37,
       "versions": [
         {
           "version": "1",
@@ -42944,7 +39342,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-11-30T15:50:08Z",
           "kind": "content",
-          "changelog": "Update TencentVideoAdBlock.sgmodule with Surge binary tRPC/JCE ad cleaner",
+          "changelog": "Update TencentVideoAdBlock with binary tRPC/JCE ad cleaner",
           "sections": {
             "Rule": {
               "added": 1,
@@ -43049,137 +39447,6 @@
       ]
     },
     {
-      "id": "mod-tencentvideohd-ipad",
-      "slug": "tencentvideohd-ipad",
-      "file": "tencentvideohd-ipad.bbmd",
-      "author": "Hey-sayiwanna",
-      "repositoryUrl": "https://github.com/Hey-sayiwanna/Surge-Modules",
-      "categorySlug": "streaming",
-      "tags": [
-        "视频",
-        "去广告",
-        "解锁",
-        "DNS"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-12-13T07:00:53Z",
-      "isFeatured": false,
-      "health": "ok",
-      "skippedSurgeLines": 27,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-01T19:30:02Z",
-          "kind": "content",
-          "changelog": "feat(ipad): v1.17 own splash: rewrite the splash preload into a single logo-only white image (no real ad kept, unparseable preloads emptied)…",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-01T19:36:04Z",
-          "kind": "content",
-          "changelog": "feat(ipad): v1.18 own splash creative now uses an http://pgdt.gtimg.cn ad-CDN style URL served by an embedded Map Local logo image (the app…",
-          "sections": {
-            "Map Local": {
-              "added": 1,
-              "removed": 0
-            },
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-02T03:31:51Z",
-          "kind": "content",
-          "changelog": "perf(ipad): v1.19 stop routing config.ab and rdelivery through the script/MITM (no longer needed), REJECT-NO-DROP for Tencent HTTPDNS 119.29…",
-          "sections": {
-            "Rule": {
-              "added": 1,
-              "removed": 0
-            },
-            "Map Local": {
-              "added": 1,
-              "removed": 1
-            },
-            "Script": {
-              "added": 1,
-              "removed": 1
-            },
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-02T04:48:00Z",
-          "kind": "content",
-          "changelog": "perf(ipad): v1.20 run the response script on JSC by default (engine argument, webview fallback) to remove WebView queueing, cap max-size at…",
-          "sections": {
-            "Rule": {
-              "added": 1,
-              "removed": 1
-            },
-            "Map Local": {
-              "added": 0,
-              "removed": 1
-            },
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-06T23:13:19Z",
-          "kind": "content",
-          "changelog": "feat(txvideo): v1.21 stop pushed new-drama / event topic tabs from being inserted into the top channel bar (iPhone + iPad)",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "fromVersion": "1.0.0",
-          "releasedAt": "2026-12-08T15:28:02Z",
-          "kind": "content",
-          "changelog": "模块内容更新",
-          "sections": {
-            "Script": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        },
-        {
-          "version": "1.0.0",
-          "fromVersion": "1.0.0",
-          "releasedAt": "2026-12-13T07:00:53Z",
-          "kind": "content",
-          "changelog": "feat: 模块统一改名「Hey + App 名 + ！」，描述统一为「版本 + 支持的 App 版本 + 主要功能 + 自定义在哪」；小蚕 v3 去首页免单弹窗和签到横条",
-          "sections": {
-            "MITM": {
-              "added": 1,
-              "removed": 1
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "mod-weibopure",
       "slug": "weibopure",
       "file": "weibopure.bbmd",
@@ -43197,7 +39464,6 @@
       "updatedAt": "2026-12-15T05:01:58Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 9,
       "versions": [
         {
           "version": "14",
@@ -43328,7 +39594,6 @@
       "updatedAt": "2026-12-17T11:01:44Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 25,
       "versions": [
         {
           "version": "15",
@@ -43358,7 +39623,7 @@
           "fromVersion": "16",
           "releasedAt": "2026-12-07T14:44:17Z",
           "kind": "content",
-          "changelog": "feat(淘宝闪购): v17 Surge 版加模块参数 tab_api，试去掉底栏 AI 点外卖",
+          "changelog": "feat(淘宝闪购): v17 版加模块参数 tab_api，试去掉底栏 AI 点外卖",
           "sections": {
             "Map Local": {
               "added": 1,
@@ -43375,7 +39640,7 @@
           "fromVersion": "17",
           "releasedAt": "2026-12-07T14:57:11Z",
           "kind": "content",
-          "changelog": "feat(淘宝闪购): v18 按底栏接口真实格式去掉 AI 点外卖（Surge 实验，默认不变）",
+          "changelog": "feat(淘宝闪购): v18 按底栏接口真实格式去掉 AI 点外卖（ 实验，默认不变）",
           "sections": {
             "Script": {
               "added": 2,
@@ -43447,7 +39712,6 @@
       "updatedAt": "2026-12-08T15:28:17Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
@@ -43476,7 +39740,6 @@
       "updatedAt": "2026-12-09T01:29:28Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 146,
       "versions": [
         {
           "version": "1.0.0",
@@ -43618,14 +39881,14 @@
           "version": "1.0.0",
           "releasedAt": "2024-02-26T12:33:49Z",
           "kind": "no-visible-change",
-          "changelog": "Update All-in-One.sgmodule",
+          "changelog": "Update All-in-One",
           "sections": {}
         },
         {
           "version": "1.0.0",
           "releasedAt": "2024-09-06T11:22:25Z",
           "kind": "content",
-          "changelog": "Update All-in-One.sgmodule",
+          "changelog": "Update All-in-One",
           "sections": {
             "URL Rewrite": {
               "added": 0,
@@ -43679,7 +39942,7 @@
           "version": "1.0.0",
           "releasedAt": "2022-07-27T06:29:18Z",
           "kind": "no-visible-change",
-          "changelog": "Update CaiYunWeather.sgmodule",
+          "changelog": "Update CaiYunWeather",
           "sections": {}
         },
         {
@@ -43698,7 +39961,7 @@
           "version": "1.0.0",
           "releasedAt": "2022-09-07T07:16:12Z",
           "kind": "content",
-          "changelog": "Update CaiYunWeather.sgmodule",
+          "changelog": "Update CaiYunWeather",
           "sections": {
             "Script": {
               "added": 1,
@@ -43710,7 +39973,7 @@
           "version": "1.0.0",
           "releasedAt": "2022-09-07T07:17:05Z",
           "kind": "content",
-          "changelog": "Update CaiYunWeather.sgmodule",
+          "changelog": "Update CaiYunWeather",
           "sections": {
             "MITM": {
               "added": 1,
@@ -43722,7 +39985,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:28Z",
           "kind": "content",
-          "changelog": "Update CaiYunWeather.sgmodule",
+          "changelog": "Update CaiYunWeather",
           "sections": {
             "Script": {
               "added": 1,
@@ -43768,7 +40031,7 @@
           "version": "1.0.0",
           "releasedAt": "2023-01-11T08:41:36Z",
           "kind": "content",
-          "changelog": "Update QX-Surge.sgmodule",
+          "changelog": "Update QX-",
           "sections": {
             "MITM": {
               "added": 1,
@@ -43780,7 +40043,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:29Z",
           "kind": "content",
-          "changelog": "Update QX-Surge.sgmodule",
+          "changelog": "Update QX-",
           "sections": {
             "Script": {
               "added": 1,
@@ -43808,13 +40071,12 @@
       "updatedAt": "2026-12-09T01:29:29Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 1,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:29Z",
           "kind": "content",
-          "changelog": "Update RewritePLUS.sgmodule",
+          "changelog": "Update RewritePLUS",
           "sections": {
             "MitM": {
               "added": 1,
@@ -43866,13 +40128,12 @@
       "updatedAt": "2026-12-09T01:29:29Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2025-01-12T16:49:00Z",
           "kind": "content",
-          "changelog": "Update SurgePro.sgmodule",
+          "changelog": "Update B-box",
           "sections": {
             "Script": {
               "added": 2,
@@ -43888,7 +40149,7 @@
           "version": "1.0.0",
           "releasedAt": "2025-01-12T17:37:41Z",
           "kind": "content",
-          "changelog": "Update SurgePro.sgmodule",
+          "changelog": "Update B-box",
           "sections": {
             "URL Rewrite": {
               "added": 2,
@@ -43904,7 +40165,7 @@
           "version": "1.0.0",
           "releasedAt": "2025-04-07T11:09:06Z",
           "kind": "content",
-          "changelog": "Update SurgePro.sgmodule",
+          "changelog": "Update B-box",
           "sections": {
             "URL Rewrite": {
               "added": 1,
@@ -43944,7 +40205,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:29Z",
           "kind": "content",
-          "changelog": "Update SurgePro.sgmodule",
+          "changelog": "Update B-box",
           "sections": {
             "Script": {
               "added": 8,
@@ -43992,27 +40253,26 @@
       "updatedAt": "2026-12-09T01:29:30Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "1.0.0",
           "releasedAt": "2022-07-25T05:37:43Z",
           "kind": "no-visible-change",
-          "changelog": "Update Tiktok-UnlockTW.sgmodule",
+          "changelog": "Update Tiktok-UnlockTW",
           "sections": {}
         },
         {
           "version": "1.0.0",
           "releasedAt": "2022-07-25T05:38:31Z",
           "kind": "no-visible-change",
-          "changelog": "Update Tiktok-UnlockTW.sgmodule",
+          "changelog": "Update Tiktok-UnlockTW",
           "sections": {}
         },
         {
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:30Z",
           "kind": "no-visible-change",
-          "changelog": "Update Tiktok-UnlockTW.sgmodule",
+          "changelog": "Update Tiktok-UnlockTW",
           "sections": {}
         }
       ]
@@ -44039,7 +40299,7 @@
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:30Z",
           "kind": "no-visible-change",
-          "changelog": "Update amap.sgmodule",
+          "changelog": "Update amap",
           "sections": {}
         }
       ]
@@ -44063,14 +40323,14 @@
           "version": "1.0.0",
           "releasedAt": "2023-07-23T14:41:45Z",
           "kind": "no-visible-change",
-          "changelog": "Release: `gitproxy.sgmodule` - Enabling you to proxy all requests to `raw.githubusercontents.com` and maintain its accessibility.",
+          "changelog": "Release: `gitproxy` - Enabling you to proxy all requests to `raw.githubusercontents.com` and maintain its accessibility.",
           "sections": {}
         },
         {
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:30Z",
           "kind": "content",
-          "changelog": "Update gitproxy.sgmodule",
+          "changelog": "Update gitproxy",
           "sections": {
             "MitM": {
               "added": 1,
@@ -44124,7 +40384,7 @@
           "version": "1.0.0",
           "releasedAt": "2022-06-27T06:32:31Z",
           "kind": "content",
-          "changelog": "Update AllPanel.sgmodule",
+          "changelog": "Update AllPanel",
           "sections": {
             "Script": {
               "added": 1,
@@ -44140,14 +40400,14 @@
           "version": "1.0.0",
           "releasedAt": "2022-07-31T08:01:55Z",
           "kind": "no-visible-change",
-          "changelog": "Update AllPanel.sgmodule",
+          "changelog": "Update AllPanel",
           "sections": {}
         },
         {
           "version": "1.0.0",
           "releasedAt": "2022-07-31T08:06:01Z",
           "kind": "content",
-          "changelog": "Update AllPanel.sgmodule",
+          "changelog": "Update AllPanel",
           "sections": {
             "Script": {
               "added": 1,
@@ -44163,14 +40423,14 @@
           "version": "1.0.0",
           "releasedAt": "2022-07-31T08:06:17Z",
           "kind": "no-visible-change",
-          "changelog": "Update AllPanel.sgmodule",
+          "changelog": "Update AllPanel",
           "sections": {}
         },
         {
           "version": "1.0.0",
           "releasedAt": "2026-12-09T01:29:30Z",
           "kind": "content",
-          "changelog": "Update AllPanel.sgmodule",
+          "changelog": "Update AllPanel",
           "sections": {
             "Script": {
               "added": 1,
@@ -44239,7 +40499,6 @@
       "updatedAt": "2026-12-10T05:07:28Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 2,
       "versions": [
         {
           "version": "v1.1.4",
@@ -44333,7 +40592,6 @@
       "updatedAt": "2026-12-13T07:00:54Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 4,
       "versions": [
         {
           "version": "1",
@@ -44585,29 +40843,6 @@
       ]
     },
     {
-      "id": "mod-siri-llm",
-      "slug": "siri-llm",
-      "file": "siri-llm.bbmd",
-      "author": "baby",
-      "repositoryUrl": "https://github.com/Rabbit-Spec/Surge",
-      "categorySlug": "apple",
-      "tags": [
-        "面板"
-      ],
-      "version": "1.6.0",
-      "updatedAt": "2026-12-15T12:53:29Z",
-      "isFeatured": false,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.6.0",
-          "releasedAt": "2026-12-15T12:53:29Z",
-          "kind": "added",
-          "changelog": "首次收录"
-        }
-      ]
-    },
-    {
       "id": "mod-taobaoglobal",
       "slug": "taobaoglobal",
       "file": "taobaoglobal.bbmd",
@@ -44623,7 +40858,6 @@
       "updatedAt": "2026-12-17T11:01:45Z",
       "isFeatured": false,
       "health": "ok",
-      "skippedSurgeLines": 8,
       "versions": [
         {
           "version": "1",
@@ -44867,20 +41101,6 @@
       "ruleCount": 71,
       "updatedAt": "2026-12-16T02:00:00Z",
       "category": "开发工具"
-    },
-    {
-      "id": "rs-geosite-apple-cn",
-      "tag": "geosite-apple-cn",
-      "name": "Apple 中国区直连域名",
-      "description": "Apple 更新服务器、CDN 与中国区直连服务域名规则集。",
-      "format": "binary",
-      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-apple-cn.srs",
-      "sourceOwner": "SagerNet",
-      "sourceRepo": "sing-geosite",
-      "repositoryUrl": "https://github.com/SagerNet/sing-geosite",
-      "ruleCount": 115,
-      "updatedAt": "2026-12-13T02:00:00Z",
-      "category": "Apple 服务"
     }
   ],
   "rulesetUpdates": [
@@ -44931,24 +41151,10 @@
   "announcements": [
     {
       "id": "ann-full-catalog",
-      "title": "已全量收录并转换 1493 个 B-box 原生 .bbmd 模块",
-      "body": "全量同步上游开源模块库并自动转换为严格符合 B-box 核心 ui_modules.go 规范的 .bbmd v1 JSON 文档（共 1493 个可用模块，已自动跳过 63 个仅含 Surge 专属指令无法原生映射的模块）。所有模块均支持直链 URL 导入、批量导入与 Vercel Serverless 动态合集。",
-      "publishedAt": "2026-12-17T23:07:37Z",
+      "title": "已收录 1381 个 B-box 原生 .bbmd 模块",
+      "body": "全部模块均已通过 B-box v1 JSON 校验，支持在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中直接导入或合并为合集使用。",
+      "publishedAt": "2026-12-18T03:33:42Z",
       "isPinned": true
-    },
-    {
-      "id": "ann-1",
-      "title": "仅支持 B-box 原生 .bbmd JSON 模块（version 1）",
-      "body": "本站所有模块均严格按照 B-box 核心 ui_modules.go 规范校验（format: \"b-box-module\", version: 1）。不收录也不转换 Surge .sgmodule 文本；支持直接复制 .bbmd 导入链接、批量 URL 导入、合集 Serverless 合并与在线 Schema 校验。",
-      "publishedAt": "2026-12-17T08:00:00Z",
-      "isPinned": true
-    },
-    {
-      "id": "ann-2",
-      "title": "支持 Vercel 等 Serverless 一键部署与动态 .bbmd 合集接口",
-      "body": "部署到 Vercel 后，/collection 合集页会自动生成可直接粘贴进 B-box「通过 URL 导入」的 /api/collection.bbmd?ids=... 合并链接，同时支持纯静态导出与离线下载。",
-      "publishedAt": "2026-12-16T12:00:00Z",
-      "isPinned": false
     }
   ],
   "avatars": {

@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Block Advertising Plus",
-  "description": "Block Advertising with scripts for Surge iOS",
+  "description": "Block Advertising with scripts iOS",
   "route": {
     "rule_set": [
       {
@@ -92,22 +92,22 @@
     "map_local": [
       {
         "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/tab_v2",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
       },
       {
         "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/recent",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
       },
       {
         "pattern": "^https?:\\/\\/api\\.zhihu\\.com\\/(notifications\\/v\\d\\/count|v\\d\\/package|me\\/guides|drama\\/living-info|ad|fringe|commercial|market\\/popovers|.*featured-comment-ad)",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
       },
       {
         "pattern": "^https?:\\/\\/api\\.zhihu\\.com/moments/hybrid\\?",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://blankmagic.github.io/surge/MapLocal/blank-dict.json"
       }
     ]

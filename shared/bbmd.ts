@@ -216,13 +216,47 @@ function isValidHttpUrl(raw: string): boolean {
 
 function validateMitmHost(host: string): string | null {
   const trimmed = host.trim();
-  if (!trimmed || /[\r\n\0\s]/.test(trimmed)) {
-    return 'must not be empty or contain whitespace';
+  if (!trimmed || /[\r\n\0\s/\\,;@]/.test(trimmed)) {
+    return 'must be a valid host pattern without whitespace or path';
   }
   const body = trimmed.startsWith('-') ? trimmed.slice(1) : trimmed;
   if (!body) return 'exclusion entry is missing host pattern';
-  if (body.includes('://') || body.includes('/')) {
-    return 'must be a host pattern without scheme or path';
+  let hostPart = body;
+  if (body.startsWith('[')) {
+    const end = body.indexOf(']');
+    if (end < 0) return 'invalid bracketed IP address';
+    const after = body.slice(end + 1);
+    if (after && !/^:\d+$/.test(after)) return 'invalid port after IP address';
+    return null;
+  }
+  const colonCount = (body.match(/:/g) ?? []).length;
+  if (colonCount === 1) {
+    const [h, p] = body.split(':');
+    const portNum = Number(p);
+    if (!/^\d+$/.test(p) || portNum < 0 || portNum > 65535) {
+      return 'host port must be between 0 and 65535';
+    }
+    hostPart = h;
+  } else if (colonCount > 1) {
+    return 'IPv6 with port must use [address]:port';
+  }
+  const lower = hostPart.toLowerCase();
+  if (['<ip-address>', '<ipv4-address>', '<ipv6-address>', '<simple-hostname>'].includes(lower)) {
+    return null;
+  }
+  const testHost = lower.replace(/[*?]/g, 'a');
+  if (!testHost || testHost.length > 253) return 'invalid host length';
+  const labels = testHost.split('.');
+  for (const label of labels) {
+    if (
+      !label ||
+      label.length > 63 ||
+      label.startsWith('-') ||
+      label.endsWith('-') ||
+      !/^[a-z0-9-]+$/.test(label)
+    ) {
+      return 'invalid host pattern';
+    }
   }
   return null;
 }
@@ -253,15 +287,12 @@ export function validateBbmd(rawInput: string): BbmdValidationResult {
     };
   }
 
-  // Detect Surge INI modules explicitly to give clear feedback
+  // Reject non-JSON INI documents cleanly
   if (/^#!name\s*=|^\[(General|Rule|URL Rewrite|Header Rewrite|Body Rewrite|Map Local|MITM|Script|Panel)\]/im.test(content)) {
     return {
       valid: false,
       supported: false,
-      errors: [
-        BBMD_FORMAT_ERROR,
-        'Detected legacy Surge (.sgmodule) INI syntax — Surge modules are not supported in B-box.',
-      ],
+      errors: [BBMD_FORMAT_ERROR],
       warnings,
       name: '',
       description: '',
@@ -515,6 +546,17 @@ export function validateBbmd(rawInput: string): BbmdValidationResult {
               errors.push(
                 `http_rewrite.url_rewrite[${idx}].action must be header, 302, 307, reject, reject-200, reject-dict or reject-tinygif`,
               );
+            } else if (item.action === 'header' || item.action === '302' || item.action === '307') {
+              const rep = typeof item.replacement === 'string' ? item.replacement : '';
+              const okPrefix =
+                rep.startsWith('http://') ||
+                rep.startsWith('https://') ||
+                (item.action === 'header' && rep.startsWith('ws://'));
+              if (!okPrefix || /[\r\n]/.test(rep)) {
+                errors.push(
+                  `http_rewrite.url_rewrite[${idx}].replacement must be an absolute http:// or https:// URL template`,
+                );
+              }
             }
           }
           if (field === 'header_rewrite') {

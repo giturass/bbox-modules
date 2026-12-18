@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "超级课程表",
-  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "description": "",
   "mitm": {
     "hosts": [
       "182.92.244.70",

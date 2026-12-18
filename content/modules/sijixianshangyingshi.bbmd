@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "四季線上影視",
-  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "description": "",
   "mitm": {
     "hosts": [
       "service.4gtv.tv"

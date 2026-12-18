@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "天天基金",
-  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "description": "",
   "mitm": {
     "hosts": [
       "j5.dfcfw.com",

@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "铁路 12306 · 广告过滤",
-  "description": "0.1.0 测试版。直连放行 ad.12306.cn 并移除 getAdList 响应中的广告素材与倒计时参数；无外部脚本，不解密购票网关 mobile.12306.cn。需 Surge iOS 5.14+、重写、MITM 及已信任证书。",
+  "description": "0.1.0 测试版。直连放行 ad.12306.cn 并移除 getAdList 响应中的广告素材与倒计时参数；无外部脚本，不解密购票网关 mobile.12306.cn。",
   "mitm": {
     "hosts": [
       "ad.12306.cn"

@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "活力伊利签到",
-  "description": "微信公众号搜索活力伊利小程序 自动完成签到任务   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
+  "description": "微信公众号搜索活力伊利小程序 自动完成签到任务 群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
   "mitm": {
     "hosts": [
       "msmarket.msx.digitalyili.com"

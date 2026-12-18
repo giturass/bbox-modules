@@ -1,7 +1,7 @@
 {
   "format": "b-box-module",
   "version": 1,
-  "name": "Quantumult X转换为Surge适用的格式",
+  "name": "转换为适用的格式",
   "description": "在引用链接后添加「qx」即可.",
   "mitm": {
     "hosts": [

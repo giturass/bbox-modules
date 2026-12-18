@@ -268,11 +268,13 @@ export function FavoriteButton({
   moduleId,
   moduleName,
   compact = false,
+  iconOnly = false,
   className,
 }: {
   moduleId: string;
   moduleName: string;
   compact?: boolean;
+  iconOnly?: boolean;
   className?: string;
 }) {
   const active = useIsFavorite(moduleId);
@@ -288,6 +290,31 @@ export function FavoriteButton({
       res.active ? 'success' : 'default',
     );
   };
+
+  if (iconOnly) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        aria-pressed={active}
+        aria-label={t(active ? '取消收藏' : '收藏')}
+        title={t(active ? '取消收藏' : '收藏')}
+        className={cn(
+          'inline-flex size-8 items-center justify-center rounded-full border transition-colors duration-200 active:scale-95',
+          active
+            ? 'border-[var(--line-accent-45)] bg-[var(--tint-accent-12)] text-accent-soft'
+            : 'border-transparent text-faint hover:border-line hover:bg-surface hover:text-fg',
+          className,
+        )}
+      >
+        {active ? (
+          <BookmarkCheck className="size-4" strokeWidth={2} aria-hidden="true" />
+        ) : (
+          <Bookmark className="size-4" strokeWidth={1.8} aria-hidden="true" />
+        )}
+      </button>
+    );
+  }
 
   return (
     <button

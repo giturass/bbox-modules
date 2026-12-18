@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "NobyDa",
-  "description": "改写自 NobyDa Script（Quantumult X）；扫描全能王 pro / 去微博应用内广告 / Netflix评分 / VSCO会员解锁等",
+  "description": "改写自 NobyDa Script（）；扫描全能王 pro / 去微博应用内广告 / Netflix评分 / VSCO会员解锁等",
   "mitm": {
     "hosts": [
       "zhuanlan.zhihu.com",

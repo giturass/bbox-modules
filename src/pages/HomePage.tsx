@@ -146,20 +146,20 @@ export function HomePage() {
 
   const aboutItems = [
     {
-      title: t('独立索引'),
-      body: t('严格对照 B-box 核心 ui_modules.go 规则校验，仅支持原生 JSON 模块（version 1）。'),
+      title: t('原生格式'),
+      body: t('严格按 B-box 核心规范校验，仅收录合法的 JSON 模块。'),
     },
     {
       title: t('一键导入'),
-      body: t('复制直链或批量链接，直接粘贴到 B-box「配置 → 修改 → 脚本 → 模块 → 通过 URL 导入」。'),
+      body: t('在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中粘贴单条或多条链接即可导入。'),
     },
     {
       title: t('Serverless 合集'),
-      body: t('挑选多个 .bbmd 自动处理资源隔离与面板绑定冲突，生成实时合并 URL 或本地下载。'),
+      body: t('挑选多个 .bbmd 自动处理资源隔离与面板命名冲突，生成实时合并 URL 或本地下载。'),
     },
     {
       title: t('本地收藏'),
-      body: t('收藏、语言与主题保存在本机浏览器，支持 JSON 备份导入导出与一键批量复制导入链接。'),
+      body: t('收藏、语言与主题保存在本机浏览器，支持 JSON 备份导入导出与批量复制导入链接。'),
     },
   ];
 
@@ -191,9 +191,7 @@ export function HomePage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-[46ch] text-pretty text-[15px] leading-[1.72] text-muted sm:text-[16px]">
-                {t(
-                  '浏览、搜索、校验与收藏原生 B-box .bbmd JSON 模块，一键复制导入链接或合并为单个合集，无 Surge 兼容包袱。',
-                )}
+                {t('浏览、搜索、校验与收藏 B-box 原生 .bbmd 模块，复制链接或合并为单个合集直接导入。')}
               </p>
               <div className="mt-8 flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:mt-9 lg:justify-start">
                 <ButtonLink to="/discover" variant="primary" size="lg" fullWidth className="sm:w-auto">
@@ -406,9 +404,7 @@ export function HomePage() {
                 {t('一个专注 B-box 的模块索引。')}
               </h2>
               <p className="mt-3 text-pretty text-[13.5px] leading-relaxed text-muted">
-                {t(
-                  '拒绝 Surge 文本转换与历史包袱。只收录符合 format: "b-box-module" 的原生 JSON 模块，支持 Vercel 等 Serverless 零运维部署。',
-                )}
+                {t('所有模块均按 B-box 原生 JSON 规范（v1）校验，支持直链、批量与 Serverless 合集导入。')}
               </p>
               <Link
                 to="/help"

@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "京东 WSKEY",
-  "description": "自动抓取京东WSKEY, 仅支持 Surge, 未经允许请勿使用。（自动上车）",
+  "description": "自动抓取京东WSKEY, （自动上车）",
   "mitm": {
     "hosts": [
       "blackhole.m.jd.com",

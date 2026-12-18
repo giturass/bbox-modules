@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "广告拦截&净化合集",
-  "description": "🔗 [2026/8/12 14:59:38] (支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！规则明细可以查看本插件的注释",
+  "description": "🔗 [2026/8/12 14:59:38] (支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，规则明细可以查看本插件的注释",
   "route": {
     "rule_set": [
       {
@@ -3373,11 +3373,6 @@
       {
         "pattern": "^https?:\\/\\/ad\\.ysepay\\.com\\/yst-ad\\/ST101001\\/[0-9]{11}\\.jpg",
         "action": "reject"
-      },
-      {
-        "pattern": "^(http:\\/\\/www\\.vgtime\\.com\\/app\\/topic\\/\\d+\\.jhtml\\?.*?&close_ad=)false(&page=\\d&sign=\\w+&timestamp=\\d+&font_size=\\d$)",
-        "action": "302",
-        "replacement": "$1true$2"
       },
       {
         "pattern": "^https?:\\/\\/venus\\.yhd\\.com\\/memhome\\/launchConfig",

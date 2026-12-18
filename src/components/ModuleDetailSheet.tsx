@@ -188,7 +188,7 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                           'url',
                           absUrl,
                           t('已复制导入链接'),
-                          t('在 B-box「模块 → 通过 URL 导入」中粘贴即可'),
+                          t('在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中粘贴即可'),
                         )
                       }
                       className="inline-flex h-8 items-center gap-1.5 rounded-full bg-fg px-3 text-[11.5px] font-semibold text-canvas hover:opacity-90"
@@ -227,7 +227,7 @@ export function ModuleDetailSheet({ slug, onClose }: { slug: string; onClose: ()
                 </div>
 
                 <p className="mt-2 text-[11.5px] text-faint">
-                  导入路径：B-box → 配置文件 → 修改 → 脚本 → 模块 → + → <strong>通过 URL 导入</strong>（或下载后选择文件导入）。
+                  导入路径：B-box → <strong>配置 → 编辑 → 模块</strong>（位于「脚本」下方）→ 右上角添加 → <strong>通过URL导入</strong>（或下载后选择<strong>通过文件导入</strong>）。
                 </p>
 
                 {detail.hasScripts && (

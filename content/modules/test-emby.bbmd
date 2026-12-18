@@ -1,7 +1,7 @@
 {
   "format": "b-box-module",
   "version": 1,
-  "name": "ASurge: Test Emby",
+  "name": "Test Emby",
   "description": "Test Emby",
   "mitm": {
     "hosts": [

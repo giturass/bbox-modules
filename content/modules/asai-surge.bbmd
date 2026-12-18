@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "阿水ai签到",
-  "description": "适用于阿水ai 签到  https://ai.ashuiai.com   群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
+  "description": "适用于阿水ai 签到 https://ai.ashuiai.com 群组：https://t.me/IPAs_Dd频道：https://t.me/IPAs_share",
   "mitm": {
     "hosts": [
       "api22.xiabb.chat"

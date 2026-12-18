@@ -76,12 +76,11 @@ const OFFICIAL_EXAMPLE = `{
   ]
 }`;
 
-const SURGE_SAMPLE = `#!name=Legacy Surge Module
-#!desc=Surge INI modules are rejected by B-box
-[Rule]
-DOMAIN-SUFFIX,ads.example.com,REJECT
-[MITM]
-hostname = %APPEND% api.example.com`;
+const INVALID_SAMPLE = `{
+  "format": "unknown-format",
+  "version": 2,
+  "name": "Invalid Module"
+}`;
 
 export function ValidatorPage() {
   const { t } = useI18n();
@@ -120,9 +119,9 @@ export function ValidatorPage() {
           <ShieldCheck className="size-3.5 text-ok" />
           {t('加载官方示例')}
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setInput(SURGE_SAMPLE)}>
+        <Button variant="outline" size="sm" onClick={() => setInput(INVALID_SAMPLE)}>
           <FileWarning className="size-3.5 text-warn" />
-          {t('测试拒绝Surge')}
+          {t('测试无效格式')}
         </Button>
         <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
           <Upload className="size-3.5" />
@@ -131,7 +130,7 @@ export function ValidatorPage() {
         <input
           ref={fileRef}
           type="file"
-          accept=".bbmd,.json,.sgmodule,text/plain,application/json"
+          accept=".bbmd,.json,application/json"
           onChange={onUpload}
           className="hidden"
         />

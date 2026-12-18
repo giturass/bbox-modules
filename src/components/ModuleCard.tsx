@@ -50,7 +50,11 @@ export const ModuleCard = memo(function ModuleCard({
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
-    toast.show(t('已复制导入链接'), t('在 B-box「模块 → 通过 URL 导入」中粘贴即可'), 'success');
+    toast.show(
+      t('已复制导入链接'),
+      t('在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中粘贴即可'),
+      'success',
+    );
   };
 
   const onDownload = async () => {
@@ -82,19 +86,15 @@ export const ModuleCard = memo(function ModuleCard({
         />
       )}
 
-      <div className="absolute right-3 top-3 z-10">
-        <FavoriteButton moduleId={module.id} moduleName={module.name} compact />
-      </div>
-
-      <header className="flex items-start gap-3 pr-16">
-        <div className="mt-0.5 flex w-14 shrink-0 flex-col items-center gap-1">
+      <header className="flex items-start gap-3">
+        <div className="mt-0.5 flex w-12 shrink-0 flex-col items-center gap-1">
           <AuthorAvatar
             owner={module.author}
-            size={36}
+            size={34}
             className="transition-transform duration-300 group-hover:scale-[1.04]"
           />
           <span
-            className="line-clamp-2 w-full break-words text-center text-[9.5px] leading-[1.15] text-faint"
+            className="line-clamp-1 w-full truncate text-center text-[9.5px] leading-[1.15] text-faint"
             title={module.author}
           >
             {module.author}
@@ -130,6 +130,10 @@ export const ModuleCard = memo(function ModuleCard({
           >
             {module.name}
           </h3>
+        </div>
+
+        <div className="relative z-10 shrink-0">
+          <FavoriteButton moduleId={module.id} moduleName={module.name} iconOnly />
         </div>
       </header>
 

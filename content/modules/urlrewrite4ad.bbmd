@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Old URL Rewrite rules for Advertising",
-  "description": "https://github.com/Tartarus2014/For-own-use/blob/master/Surge/Advertising.sgmodule",
+  "description": "",
   "mitm": {
     "hosts": [
       "api.21jingji.com",

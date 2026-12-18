@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "YouTube RmAd",
-  "description": "https://github.com/lhie1/Rules/blob/master/Surge/Surge%203/Module/YouTube.sgmodule",
+  "description": "",
   "mitm": {
     "hosts": [
       "*.googlevideo.com",

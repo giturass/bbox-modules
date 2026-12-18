@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Line",
-  "description": "某些APP要清除缓存或者重新安装拦截广告才会生效！",
+  "description": "",
   "mitm": {
     "hosts": [
       "a.line.me",

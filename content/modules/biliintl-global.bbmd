@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "📺 BiliIntl: 🌐 Global",
-  "description": "哔哩国际：全球模式                                   （国际版内容聚合及自动线路）",
+  "description": "哔哩国际：全球模式 （国际版内容聚合及自动线路）",
   "mitm": {
     "hosts": [
       "www.bilibili.tv",

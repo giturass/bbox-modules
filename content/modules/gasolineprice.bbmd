@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "今日油价",
-  "description": "显示今日的油价信息, 详情见 https://github.com/zqzess/rule_for_quantumultX/tree/master/js/Mine/gasoline",
+  "description": "显示今日的油价信息, 详情见",
   "scripts": {
     "cron": [
       {

@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Flush DNS",
-  "description": "快速清除Surge的DNS缓存",
+  "description": "快速清除的DNS缓存",
   "scripts": {
     "generic": [
       {

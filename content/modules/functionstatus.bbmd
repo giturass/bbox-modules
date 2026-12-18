@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Functionstatus",
-  "description": "Surge功能开关检测",
+  "description": "功能开关检测",
   "scripts": {
     "generic": [
       {

@@ -41,7 +41,7 @@ test('GET /api/health returns ok with full catalog module count', () => {
   assert.equal(res.result.statusCode, 200);
   assert.equal(res.result.body.status, 'ok');
   assert.equal(res.result.body.format, 'b-box-module');
-  assert.ok(res.result.body.moduleCount >= 1400, `expected >=1400 modules, got ${res.result.body.moduleCount}`);
+  assert.ok(res.result.body.moduleCount >= 1300, `expected >=1300 modules, got ${res.result.body.moduleCount}`);
 });
 
 test('GET /api/module returns valid .bbmd with JSON header', () => {

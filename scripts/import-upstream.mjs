@@ -26,16 +26,15 @@ const PROTECTED_HEADERS = new Set([
 const VALID_PANEL_STYLES = new Set(['good', 'info', 'alert', 'error']);
 
 const CATEGORY_DEFS = [
-  { id: 'cat-adblock', slug: 'adblock', name: '广告拦截', description: '在 DNS 与路由层拦截网页与 App 内的广告、统计与追踪域名。', icon: 'shield', sortOrder: 1 },
-  { id: 'cat-app-clean', slug: 'app-clean', name: '应用净化', description: '移除开屏广告、信息流推荐与多余的运营弹窗。', icon: 'sparkles', sortOrder: 2 },
-  { id: 'cat-unlock', slug: 'unlock', name: '应用解锁', description: '功能增强、会员界面优化与限制解除类模块。', icon: 'key', sortOrder: 3 },
-  { id: 'cat-streaming', slug: 'streaming', name: '流媒体', description: '流媒体平台的解锁、增强、去广告与播放优化。', icon: 'play', sortOrder: 4 },
-  { id: 'cat-scripts', slug: 'scripts', name: '脚本增强', description: '定时任务、自动签到、信息面板与 HTTP 脚本增强。', icon: 'code', sortOrder: 5 },
-  { id: 'cat-apple', slug: 'apple', name: 'Apple 服务', description: 'Apple 网络服务增强：Siri、地图、天气、News、TestFlight 等。', icon: 'globe', sortOrder: 6 },
-  { id: 'cat-subtitles', slug: 'subtitles', name: '字幕翻译', description: '为流媒体自动挂载双语字幕或翻译页面内容。', icon: 'layers', sortOrder: 7 },
-  { id: 'cat-routing', slug: 'routing', name: '规则分流', description: '补充域名规则、内联规则集与更细粒度的分流判断。', icon: 'waypoints', sortOrder: 8 },
-  { id: 'cat-privacy', slug: 'privacy', name: '隐私防护', description: '阻断设备指纹、追踪像素、HTTPDNS 与遥测上报。', icon: 'eyeoff', sortOrder: 9 },
-  { id: 'cat-network', slug: 'network', name: '网络工具', description: 'IP 信息面板、网络诊断、重定向修正与调试工具。', icon: 'terminal', sortOrder: 10 },
+  { id: 'cat-adblock', slug: 'adblock', name: '广告拦截', description: '在 DNS 与路由层拦截广告与追踪域名。', icon: 'shield', sortOrder: 1 },
+  { id: 'cat-app-clean', slug: 'app-clean', name: '应用净化', description: '移除开屏广告、信息流推荐与弹窗。', icon: 'sparkles', sortOrder: 2 },
+  { id: 'cat-unlock', slug: 'unlock', name: '应用解锁', description: '功能增强与界面优化模块。', icon: 'key', sortOrder: 3 },
+  { id: 'cat-streaming', slug: 'streaming', name: '流媒体', description: '流媒体平台增强与播放优化。', icon: 'play', sortOrder: 4 },
+  { id: 'cat-scripts', slug: 'scripts', name: '脚本增强', description: '定时任务、自动签到、信息面板与 HTTP 脚本。', icon: 'code', sortOrder: 5 },
+  { id: 'cat-subtitles', slug: 'subtitles', name: '字幕翻译', description: '流媒体双语字幕与页面翻译模块。', icon: 'layers', sortOrder: 6 },
+  { id: 'cat-routing', slug: 'routing', name: '规则分流', description: '域名规则与内联规则集分流模块。', icon: 'waypoints', sortOrder: 7 },
+  { id: 'cat-privacy', slug: 'privacy', name: '隐私防护', description: '阻断追踪遥测与 HTTPDNS 绕过。', icon: 'eyeoff', sortOrder: 8 },
+  { id: 'cat-network', slug: 'network', name: '网络工具', description: 'IP 信息面板、网络诊断与调试工具。', icon: 'terminal', sortOrder: 9 },
 ];
 
 const UPSTREAM_CAT_MAP = {
@@ -50,7 +49,6 @@ const UPSTREAM_CAT_MAP = {
   scripts: 'scripts',
   script: 'scripts',
   enhance: 'scripts',
-  apple: 'apple',
   subtitles: 'subtitles',
   subtitle: 'subtitles',
   routing: 'routing',
@@ -62,6 +60,84 @@ const UPSTREAM_CAT_MAP = {
   network_tools: 'network',
   panel: 'network',
 };
+
+const APPLE_ONLY_SLUGS = new Set([
+  'apple',
+  'appledirect',
+  'apple-maps',
+  'apple-maps-beta',
+  'apple-maps-cn',
+  'appstore',
+  'appstore-price-alert',
+  'adblockerpro',
+  'adguard-safari-unlock',
+  'gofans',
+  'googlerewrite',
+  'hiraku-info',
+  'icloud-contacts-drop-nx-domains',
+  'ipa-install',
+  'ipatool',
+  'iphone-check-store',
+  'iphone-get-model',
+  'kagi',
+  'loonredirect',
+  'module-22',
+  'old-ipa-downloader',
+  'q-search',
+  'qsearch',
+  'qsearch-2',
+  'siri-llm',
+  'surgemonitor',
+  'tencentvideohd-ipad',
+  'testflight',
+  'testflight-account',
+  'testflightaccount',
+  'testflightaccount-2',
+  'testflightdownload',
+  'tf-monitor',
+]);
+
+const APPLE_ONLY_SLUG_RE =
+  /(^|-)(apple|siri|iringo|nsringo|icloud|testflight|appstore|itunes|safari|ipad|iphone|macos|ipados|tvos|watchos|weatherkit|spotlight|locationservice|ipa|shortcut|widget|live-?activity|dynamic-?island|homekit|airdrop|carplay|facetime|imessage)($|-|\d)/i;
+
+const APPLE_ONLY_TEXT_RE =
+  /\b(siri|iringo|nsringo|testflight|app\s*store|appstore|icloud|safari|apple\s*(maps|news|tv|music|pay|weather|intelligence|arcade|books|podcasts|p12|证书|直连)|weatherkit|ipados|macos|tvos|watchos|ipa\s*安装|old_ipa|ipatool|iphone\/ipad|直營店庫存|只给\s*ipad\s*用|for\s+safari)\b|siri\s*大模型|聚焦搜索|苹果直连|apple证书|快捷指令|灵动岛/i;
+
+function isAppleOnlyModule(slug, rawCat, name, desc) {
+  if (rawCat === 'apple') return true;
+  if (APPLE_ONLY_SLUGS.has(slug.toLowerCase())) return true;
+  if (APPLE_ONLY_SLUG_RE.test(slug)) return true;
+  if (APPLE_ONLY_TEXT_RE.test(`${name} ${desc}`)) return true;
+  return false;
+}
+
+function cleanText(input, fallback = '') {
+  if (!input || typeof input !== 'string') return fallback;
+  let s = input
+    // Remove lines/fragments that are raw Surge headers or boilerplate
+    .replace(/^#!system\s*=\s*\S+\s*/gim, '')
+    .replace(/某些APP要清除缓存或者重新安装拦截广告才会生效[！!]?/gi, '')
+    // Remove Surge / other client mentions cleanly
+    .replace(/\bFor\s+(?:Quantumult\s*X|Surge|Shadowrocket|Loon|Stash)(?:\s*[&/,、和与]\s*(?:Quantumult\s*X|Surge|Shadowrocket|Loon|Stash|iOS))*\b/gi, '')
+    .replace(/[（(]\s*(?:for\s+)?(?:surge|sgmodule|surge\s*ios|ios\s*\d+\+?|仅限\s*ios[^)）]*)\s*[)）]/gi, '')
+    .replace(/(?:需|需要|仅支持|适用于)\s*surge[^。；;\n]*[。；;]?/gi, '')
+    .replace(/(?:先|请)?(?:关闭|打开|回到|使用|在)\s*surge(?:\s*中)?/gi, 'B-box ')
+    .replace(/\bsurge\s*(?:ios|mac|模块|脚本|配置|通知|pro|5\.\d+\+?)\b/gi, 'B-box')
+    .replace(/\b(?:asurge|surge|\.sgmodule|sgmodule)\b/gi, '')
+    .replace(/surge(?:monitor|module|pro|ios|mac)?/gi, '')
+    .replace(/sgmodule/gi, '')
+    .replace(/\b(?:quantumult\s*x|shadowrocket|stash)\b/gi, '')
+    // Strip raw github URLs stuffed into descriptions
+    .replace(/https?:\/\/github\.com\/\S+/gi, '')
+    .replace(/https?:\/\/raw\.githubusercontent\.com\/\S+/gi, '')
+    // Normalize punctuation and whitespace
+    .replace(/^[\s:：\-|·,，。;；]+/, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/[，,]\s*[，,]/g, '，')
+    .replace(/[。.]\s*[。.]/g, '。')
+    .trim();
+  return s || fallback;
+}
 
 function splitArgsRespectingQuotes(str, delimiter = ',') {
   const parts = [];
@@ -245,10 +321,20 @@ function normalizeMitmHost(raw) {
   if (['<ip-address>', '<ipv4-address>', '<ipv6-address>', '<simple-hostname>'].includes(lower)) {
     return `${exclude ? '-' : ''}${lower}${portSuffix}`;
   }
-  // Check valid ASCII hostname with * and ? wildcards
+  // Check valid ASCII hostname with * and ? wildcards — mirrors B-box validHost()
   const testHost = lower.replace(/[*?]/g, 'a');
-  if (!/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(testHost) || testHost.includes('..')) {
-    return null;
+  if (!testHost || testHost.length > 253) return null;
+  const labels = testHost.split('.');
+  for (const label of labels) {
+    if (
+      !label ||
+      label.length > 63 ||
+      label.startsWith('-') ||
+      label.endsWith('-') ||
+      !/^[a-z0-9-]+$/.test(label)
+    ) {
+      return null;
+    }
   }
   return `${exclude ? '-' : ''}${lower}${portSuffix}`;
 }
@@ -288,9 +374,11 @@ function isValidHeaderName(name) {
   return /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(name) && !PROTECTED_HEADERS.has(name.toLowerCase());
 }
 
-function isValidURLTemplate(tpl) {
-  if (!tpl || tpl.includes('{{{') || /[\s\r\n]/.test(tpl)) return false;
-  return /^https?:\/\//i.test(tpl) || tpl.startsWith('$');
+function isValidURLTemplate(tpl, action) {
+  if (!tpl || /[\s\r\n]/.test(tpl)) return false;
+  if (/\{\{\{(?!GATEWAY_ADDRESS\}\}\})[^}]+\}\}\}/.test(tpl)) return false;
+  if (action === 'header' && /^ws:\/\//i.test(tpl)) return true;
+  return /^https?:\/\//i.test(tpl);
 }
 
 export function convertSgmoduleToBbmd(rawText, meta = {}) {
@@ -317,8 +405,8 @@ export function convertSgmoduleToBbmd(rawText, meta = {}) {
       : headers['raw-url'] || '');
 
   const slug = meta.slug || 'module';
-  const name = meta.name || headers.name || slug;
-  const description = meta.description || headers.desc || '';
+  const name = cleanText(meta.name || headers.name || slug, slug);
+  const description = cleanText(meta.description || headers.desc || '', '');
 
   const dnsServers = [];
   const dnsRules = [];
@@ -561,7 +649,7 @@ export function convertSgmoduleToBbmd(rawText, meta = {}) {
         urlRewrite.push({ pattern, action: rejectMap[last] });
       } else if ((last === '302' || last === '307' || last === 'header') && tokens.length >= 3) {
         const replacement = tokens[1];
-        if (isValidURLTemplate(replacement)) {
+        if (isValidURLTemplate(replacement, last)) {
           urlRewrite.push({ pattern, action: last, replacement });
         } else {
           skippedLines++;
@@ -648,7 +736,10 @@ export function convertSgmoduleToBbmd(rawText, meta = {}) {
           kv[tok.slice(0, eq).toLowerCase()] = unquote(tok.slice(eq + 1));
         }
       }
-      const dtRaw = (kv['data-type'] || 'text').toLowerCase();
+      const explicitDt = kv['data-type'] ? kv['data-type'].toLowerCase() : '';
+      const rawData = kv.data ?? '';
+      const dataIsUrl = /^https?:\/\/\S+$/i.test(rawData.trim()) && isValidHttpUrl(rawData.trim());
+      const dtRaw = explicitDt || (dataIsUrl ? 'file' : 'text');
       const entry = { pattern };
 
       if (kv['status-code'] && /^\d+$/.test(kv['status-code'])) {
@@ -670,17 +761,17 @@ export function convertSgmoduleToBbmd(rawText, meta = {}) {
       if (dtRaw === 'tiny-gif') {
         entry.data_type = 'base64';
         entry.data = TINY_GIF_BASE64;
-      } else if (dtRaw === 'text' || dtRaw === 'base64') {
-        entry.data_type = dtRaw;
-        entry.data = kv.data ?? '';
-      } else if (dtRaw === 'file') {
-        const resolved = resolveRemoteUrl(kv.data, baseRawUrl);
+      } else if (dtRaw === 'file' || (dtRaw === 'text' && dataIsUrl)) {
+        const resolved = resolveRemoteUrl(rawData, baseRawUrl);
         if (!resolved) {
           skippedLines++;
           continue;
         }
         entry.data_type = 'file';
         entry.data = resolved;
+      } else if (dtRaw === 'text' || dtRaw === 'base64') {
+        entry.data_type = dtRaw;
+        entry.data = rawData;
       } else {
         skippedLines++;
         continue;
@@ -949,6 +1040,7 @@ async function main() {
 
   const entries = Object.values(catalogue);
   let convertedCount = 0;
+  let appleSkipped = 0;
   let emptySkipped = 0;
   let invalidSkipped = 0;
   let missingRaw = 0;
@@ -957,6 +1049,12 @@ async function main() {
   for (const entry of entries) {
     const slug = entry.slug;
     if (!slug || slug === 'bbox-native-example') continue;
+
+    const rawCat = catMapRaw[slug] || entry.category || 'network';
+    if (isAppleOnlyModule(slug, rawCat, entry.name || '', entry.description || '')) {
+      appleSkipped++;
+      continue;
+    }
 
     const sgPath = path.join(upDir, 'raw', `${slug}.sgmodule`);
     let sgText;
@@ -991,7 +1089,6 @@ async function main() {
     const fileName = `${slug}.bbmd`;
     await writeFile(path.join(modulesDir, fileName), res.json, 'utf8');
 
-    const rawCat = catMapRaw[slug] || entry.category || 'network';
     const mappedCat = UPSTREAM_CAT_MAP[rawCat] || 'network';
     const enrich = enrichMap[slug] || {};
     const health = healthMap[slug] || {};
@@ -1002,7 +1099,10 @@ async function main() {
       fromVersion: h.change?.fromVersion || undefined,
       releasedAt: h.at || entry.updatedAt || '2026-12-17T00:00:00Z',
       kind: h.change?.kind || h.type || 'content',
-      changelog: h.note || h.change?.note || (h.type === 'added' ? '首次收录' : '模块内容更新'),
+      changelog: cleanText(
+        h.note || h.change?.note || (h.type === 'added' ? '首次收录' : '模块内容更新'),
+        '模块内容更新',
+      ),
       sections: h.change?.sections || undefined,
     }));
     if (versions.length === 0) {
@@ -1010,11 +1110,15 @@ async function main() {
         version: entry.version || '1.0.0',
         releasedAt: entry.updatedAt || '2026-12-17T00:00:00Z',
         kind: 'added',
-        changelog: enrich.summary || entry.description || '已自动转换为 B-box 原生 .bbmd v1 模块。',
+        changelog: cleanText(enrich.summary || entry.description || '', '首次收录'),
       });
     }
 
-    const tags = Array.isArray(enrich.tags) ? enrich.tags.filter(Boolean).slice(0, 6) : [];
+    const tags = Array.isArray(enrich.tags)
+      ? enrich.tags
+          .filter((t) => Boolean(t) && !/surge|sgmodule|apple|ios|safari|siri/i.test(t))
+          .slice(0, 6)
+      : [];
     const repoUrl = entry.repo ? `https://github.com/${entry.repo}` : undefined;
 
     registryModules.push({
@@ -1030,7 +1134,6 @@ async function main() {
       isFeatured: false,
       health: health.status === 'broken' ? 'broken' : 'ok',
       healthReason: health.status === 'broken' ? health.reason || 'partial' : undefined,
-      skippedSurgeLines: res.skippedLines || undefined,
       versions,
     });
     convertedCount++;
@@ -1049,17 +1152,16 @@ async function main() {
   const nextRegistry = {
     categories: CATEGORY_DEFS,
     modules: registryModules,
-    rulesets: existingRegistry.rulesets,
+    rulesets: existingRegistry.rulesets.filter((r) => !/apple/i.test(r.tag + r.name + r.category)),
     rulesetUpdates: existingRegistry.rulesetUpdates,
     announcements: [
       {
         id: 'ann-full-catalog',
-        title: `已全量收录并转换 ${registryModules.length} 个 B-box 原生 .bbmd 模块`,
-        body: `全量同步上游开源模块库并自动转换为严格符合 B-box 核心 ui_modules.go 规范的 .bbmd v1 JSON 文档（共 ${registryModules.length} 个可用模块，已自动跳过 ${emptySkipped} 个仅含 Surge 专属指令无法原生映射的模块）。所有模块均支持直链 URL 导入、批量导入与 Vercel Serverless 动态合集。`,
+        title: `已收录 ${registryModules.length} 个 B-box 原生 .bbmd 模块`,
+        body: `全部模块均已通过 B-box v1 JSON 校验，支持在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中直接导入或合并为合集使用。`,
         publishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
         isPinned: true,
       },
-      ...existingRegistry.announcements.filter((a) => a.id !== 'ann-full-catalog'),
     ],
     avatars,
   };
@@ -1071,7 +1173,7 @@ async function main() {
   );
 
   console.log(
-    `[import-upstream] Done! Total upstream=${entries.length}, converted=${convertedCount} (+1 official = ${registryModules.length}), emptySkipped=${emptySkipped}, invalidSkipped=${invalidSkipped}, missingRaw=${missingRaw}`,
+    `[import-upstream] Done! Total upstream=${entries.length}, converted=${convertedCount} (+1 official = ${registryModules.length}), appleSkipped=${appleSkipped}, emptySkipped=${emptySkipped}, invalidSkipped=${invalidSkipped}, missingRaw=${missingRaw}`,
   );
   if (invalidReasons.length) {
     console.log('[import-upstream] Sample invalid reasons:\n  ' + invalidReasons.join('\n  '));

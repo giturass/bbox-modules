@@ -1,8 +1,8 @@
 {
   "format": "b-box-module",
   "version": 1,
-  "name": "Surge Pro",
-  "description": "显示Surge的启动时间",
+  "name": "B-box",
+  "description": "显示的启动时间",
   "scripts": {
     "generic": [
       {

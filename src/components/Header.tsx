@@ -85,11 +85,11 @@ function ThemeSwitcher() {
         aria-expanded={open}
         title={label}
         className={cn(
-          'inline-flex size-10 items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-muted transition-colors duration-200 hover:border-line hover:bg-raised hover:text-fg',
+          'inline-flex size-9 items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-muted transition-colors duration-200 hover:border-line hover:bg-raised hover:text-fg',
           open && 'border-line bg-raised text-fg',
         )}
       >
-        <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+        <Icon className="size-[17px]" strokeWidth={1.75} aria-hidden="true" />
       </button>
       {open && (
         <div
@@ -174,14 +174,14 @@ function LangSwitcher() {
         aria-expanded={open}
         title={currentLabel}
         className={cn(
-          'inline-flex size-10 items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-muted transition-colors duration-200 hover:border-line hover:bg-raised hover:text-fg',
+          'inline-flex size-9 items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-muted transition-colors duration-200 hover:border-line hover:bg-raised hover:text-fg',
           open && 'border-line bg-raised text-fg',
         )}
       >
         <span
           className={cn(
             'font-semibold leading-none tracking-[-0.02em]',
-            glyph === '中' ? 'text-[15px]' : glyph.length > 1 ? 'text-[13px]' : 'text-[17px]',
+            glyph === '中' ? 'text-[14px]' : glyph.length > 1 ? 'text-[12.5px]' : 'text-[16px]',
           )}
         >
           {glyph}
@@ -311,7 +311,8 @@ export function Header() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={t('GitHub 仓库')}
-                className="hidden size-10 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-raised hover:text-fg lg:inline-flex"
+                title={t('GitHub 仓库')}
+                className="inline-flex size-9 items-center justify-center rounded-[var(--radius-sm)] border border-transparent text-muted transition-colors hover:border-line hover:bg-raised hover:text-fg"
               >
                 <Github className="size-[17px]" strokeWidth={1.75} aria-hidden="true" />
               </a>

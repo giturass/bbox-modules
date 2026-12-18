@@ -18,12 +18,12 @@
     "map_local": [
       {
         "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/scene\\/recommend",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-dict.json"
       },
       {
         "pattern": "^https?:\\/\\/.*\\.amap\\.com\\/uploadimg\\/\\w+\\.gif",
-        "data_type": "text",
+        "data_type": "file",
         "data": "https://raw.githubusercontent.com/mieqq/mieqq/master/reject-img.gif"
       }
     ]

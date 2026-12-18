@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "Ozan 取得 UUID",
-  "description": "在可以登入 Ozan 的裝置安裝此模組。開啟 Ozan 看到跳 Surge 通知後，到 Surge 腳本編輯器，選擇左下角齒輪 → $persistentStore → OzanUUID，然後複製所有內容。 v20221125",
+  "description": "在可以登入 Ozan 的裝置安裝此模組。開啟 Ozan 看到跳 通知後，到 腳本編輯器，選擇左下角齒輪 → $persistentStore → OzanUUID，然後複製所有內容。 v20221125",
   "mitm": {
     "hosts": [
       "op-prod-tr.ozan.com",

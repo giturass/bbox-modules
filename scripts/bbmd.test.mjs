@@ -71,10 +71,11 @@ test('merges multiple .bbmd modules with resource and panel collision resolution
   assert.ok(merged.validation.counts.ruleSets >= 2);
 });
 
-test('every .bbmd file in content/modules passes strict B-box v1 validation', async () => {
+test('every .bbmd file in content/modules passes strict B-box v1 validation with zero Surge mentions', async () => {
   const files = (await readdir(MODULES_DIR)).filter((f) => f.endsWith('.bbmd'));
-  assert.ok(files.length >= 1400, `expected >=1400 .bbmd files, found ${files.length}`);
+  assert.ok(files.length >= 1300, `expected >=1300 .bbmd files, found ${files.length}`);
   let failed = 0;
+  let surgeMentions = 0;
   const samples = [];
   for (const file of files) {
     const raw = await readFile(path.join(MODULES_DIR, file), 'utf8');
@@ -83,6 +84,11 @@ test('every .bbmd file in content/modules passes strict B-box v1 validation', as
       failed++;
       if (samples.length < 5) samples.push(`${file}: ${res.errors.join('; ') || 'empty'}`);
     }
+    if (/surge|sgmodule/i.test(`${res.name} ${res.description}`)) {
+      surgeMentions++;
+      if (samples.length < 5) samples.push(`${file}: surge mention in metadata`);
+    }
   }
   assert.equal(failed, 0, `Invalid .bbmd files: ${samples.join(' | ')}`);
+  assert.equal(surgeMentions, 0, `Surge mentions found: ${samples.join(' | ')}`);
 });

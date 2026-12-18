@@ -24,11 +24,6 @@
   "http_rewrite": {
     "url_rewrite": [
       {
-        "pattern": "(^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+)",
-        "action": "header",
-        "replacement": "$1$2$3"
-      },
-      {
         "pattern": "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!(dclk_video_ads|videoplayback\\?)).+&oad",
         "action": "reject"
       },

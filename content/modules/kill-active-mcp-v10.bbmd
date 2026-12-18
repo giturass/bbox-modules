@@ -2,7 +2,7 @@
   "format": "b-box-module",
   "version": 1,
   "name": "打断连接 (MCP)",
-  "description": "通过 Surge 内置 MCP 管理连接：定时/面板/请求/网络变化四种打断，外加链路卡住自动重连。支持 RULE、EXCLUDE、POLICY 三层筛选，DRY 试跑，MAX 上限，分场景通知",
+  "description": "通过 内置 MCP 管理连接：定时/面板/请求/网络变化四种打断，外加链路卡住自动重连。支持 RULE、EXCLUDE、POLICY 三层筛选，DRY 试跑，MAX 上限，分场景通知",
   "mitm": {
     "hosts": [
       "kill.local"

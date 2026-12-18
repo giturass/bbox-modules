@@ -1,7 +1,7 @@
 {
   "format": "b-box-module",
   "version": 1,
-  "name": "ASurge: DNS Mapping",
+  "name": "DNS Mapping",
   "description": "DNS Mapping",
   "dns": {
     "rules": [
