@@ -32,6 +32,6 @@
   "rewrites": [
     { "source": "/api/collection.bbmd", "destination": "/api/collection" },
     { "source": "/api/modules/:slug.bbmd", "destination": "/api/module?slug=:slug" },
-    { "source": "/((?!api/|data/|raw/|assets/|favicon\\.svg|manifest\\.webmanifest).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|data/|raw/|assets/|favicon\\.png|bbox-icon\\.png|manifest\\.webmanifest).*)", "destination": "/index.html" }
   ]
 }

@@ -46,7 +46,7 @@ test('GET /api/health returns ok with full catalog module count', () => {
 
 test('GET /api/module returns valid .bbmd with JSON header', () => {
   const res = mockRes();
-  moduleHandler({ method: 'GET', query: { slug: 'bbox-native-example' } }, res);
+  moduleHandler({ method: 'GET', query: { slug: '12123' } }, res);
   assert.equal(res.result.statusCode, 200);
   assert.match(res.result.headers['content-type'], /application\/json/);
   const parsed = JSON.parse(res.result.body);
@@ -59,7 +59,7 @@ test('GET /api/collection merges multiple converted .bbmd modules', () => {
   collectionHandler(
     {
       method: 'GET',
-      query: { ids: 'bbox-native-example,10010,12123', name: 'My B-box Pack' },
+      query: { ids: '10010,12123,95598', name: 'My B-box Pack' },
     },
     res,
   );
@@ -68,7 +68,7 @@ test('GET /api/collection merges multiple converted .bbmd modules', () => {
   assert.equal(parsed.format, 'b-box-module');
   assert.equal(parsed.version, 1);
   assert.equal(parsed.name, 'My B-box Pack');
-  assert.ok(parsed.route?.rule_set?.length >= 2);
+  assert.ok(parsed.route?.rule_set?.length >= 1);
 });
 
 test('POST /api/validate accepts .bbmd and rejects Surge .sgmodule', () => {

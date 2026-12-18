@@ -75,33 +75,6 @@
   ],
   "modules": [
     {
-      "id": "mod-bbox-native-example",
-      "slug": "bbox-native-example",
-      "file": "bbox-native-example.bbmd",
-      "author": "giturass",
-      "repositoryUrl": "https://github.com/giturass/B-box",
-      "categorySlug": "network",
-      "tags": [
-        "official",
-        "example",
-        "map-local",
-        "panel",
-        "dns"
-      ],
-      "version": "1.0.0",
-      "updatedAt": "2026-12-17T08:00:00Z",
-      "isFeatured": true,
-      "health": "ok",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "releasedAt": "2026-12-17T08:00:00Z",
-          "kind": "added",
-          "changelog": "B-box 官方 .bbmd 原生示例模块：包含 DNS 预定义解析、内联规则集、Map Local 资源与信息面板。"
-        }
-      ]
-    },
-    {
       "id": "mod-302",
       "slug": "302",
       "file": "302.bbmd",
@@ -41151,7 +41124,7 @@
   "announcements": [
     {
       "id": "ann-full-catalog",
-      "title": "已收录 1381 个 B-box 原生 .bbmd 模块",
+      "title": "已收录 1380 个 B-box 原生 .bbmd 模块",
       "body": "全部模块均已通过 B-box v1 JSON 校验，支持在 B-box「配置 → 编辑 → 模块 → 通过URL导入」中直接导入或合并为合集使用。",
       "publishedAt": "2026-12-18T03:33:42Z",
       "isPinned": true

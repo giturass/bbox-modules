@@ -1000,11 +1000,6 @@ async function main() {
   const historyMap = JSON.parse(await readFile(path.join(upDir, 'state/history.json'), 'utf8'));
   const avatars = JSON.parse(await readFile(path.join(upDir, 'state/avatars.json'), 'utf8'));
 
-  // Preserve official B-box native example module
-  const existingExample = await readFile(
-    path.join(ROOT, 'content/modules/bbox-native-example.bbmd'),
-    'utf8',
-  );
   const existingRegistry = JSON.parse(
     await readFile(path.join(ROOT, 'content/registry.json'), 'utf8'),
   );
@@ -1012,31 +1007,8 @@ async function main() {
   const modulesDir = path.join(ROOT, 'content/modules');
   await rm(modulesDir, { recursive: true, force: true });
   await mkdir(modulesDir, { recursive: true });
-  await writeFile(path.join(modulesDir, 'bbox-native-example.bbmd'), existingExample, 'utf8');
 
-  const registryModules = [
-    {
-      id: 'mod-bbox-native-example',
-      slug: 'bbox-native-example',
-      file: 'bbox-native-example.bbmd',
-      author: 'giturass',
-      repositoryUrl: 'https://github.com/giturass/B-box',
-      categorySlug: 'network',
-      tags: ['official', 'example', 'map-local', 'panel', 'dns'],
-      version: '1.0.0',
-      updatedAt: '2026-12-17T08:00:00Z',
-      isFeatured: true,
-      health: 'ok',
-      versions: [
-        {
-          version: '1.0.0',
-          releasedAt: '2026-12-17T08:00:00Z',
-          kind: 'added',
-          changelog: 'B-box 官方 .bbmd 原生示例模块：包含 DNS 预定义解析、内联规则集、Map Local 资源与信息面板。',
-        },
-      ],
-    },
-  ];
+  const registryModules = [];
 
   const entries = Object.values(catalogue);
   let convertedCount = 0;
@@ -1140,10 +1112,10 @@ async function main() {
   }
 
   // Mark top recent healthy popular modules as featured
-  let featuredCount = 1; // bbox-native-example
+  let featuredCount = 0;
   for (const m of registryModules) {
     if (featuredCount >= 9) break;
-    if (m.slug !== 'bbox-native-example' && m.health === 'ok' && m.tags.length > 0) {
+    if (m.health === 'ok' && m.tags.length > 0) {
       m.isFeatured = true;
       featuredCount++;
     }
@@ -1173,7 +1145,7 @@ async function main() {
   );
 
   console.log(
-    `[import-upstream] Done! Total upstream=${entries.length}, converted=${convertedCount} (+1 official = ${registryModules.length}), appleSkipped=${appleSkipped}, emptySkipped=${emptySkipped}, invalidSkipped=${invalidSkipped}, missingRaw=${missingRaw}`,
+    `[import-upstream] Done! Total upstream=${entries.length}, converted=${convertedCount}, appleSkipped=${appleSkipped}, emptySkipped=${emptySkipped}, invalidSkipped=${invalidSkipped}, missingRaw=${missingRaw}`,
   );
   if (invalidReasons.length) {
     console.log('[import-upstream] Sample invalid reasons:\n  ' + invalidReasons.join('\n  '));

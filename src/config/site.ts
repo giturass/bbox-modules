@@ -15,11 +15,6 @@ export const siteConfig = {
   seo: {
     titleTemplate: '%s · B-box Modules',
   },
-  footer: {
-    tagline: 'B-box 原生 .bbmd 模块索引（format: "b-box-module", version: 1）。',
-    disclaimer: '使用含脚本或 MITM 的模块前，请自行审阅源码与来源。',
-    contentLicense: '模块内容版权归原作者所有',
-  },
   nav: [
     { label: '首页', to: '/', primary: true },
     { label: '发现模块', to: '/discover', primary: true },

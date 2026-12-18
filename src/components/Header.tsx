@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Check, Github, Monitor, Moon, Sun } from 'lucide-react';
 import { siteConfig } from '../config/site';
@@ -8,39 +8,16 @@ import { useI18n, type LangMode } from '../i18n';
 import { Container } from './Ui';
 
 function BrandMark({ className }: { className?: string }) {
-  const id = `bbox-mark-${useId().replace(/:/g, '')}`;
-  const edgeId = `${id}-edge`;
   return (
-    <svg viewBox="0 0 256 256" className={className ?? 'size-7'} fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="#3995f2" stopOpacity="0.88" />
-          <stop offset="40%" stopColor="#6d80f5" stopOpacity="0.86" />
-          <stop offset="75%" stopColor="#8b9cff" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.85" />
-        </linearGradient>
-        <linearGradient id={edgeId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fff" stopOpacity="0.85" />
-          <stop offset="50%" stopColor="#fff" stopOpacity="0.3" />
-          <stop offset="100%" stopColor="#fff" stopOpacity="0.72" />
-        </linearGradient>
-      </defs>
-      <rect
-        x="18"
-        y="18"
-        width="220"
-        height="220"
-        rx="54"
-        fill={`url(#${id})`}
-        stroke={`url(#${edgeId})`}
-        strokeWidth="4"
-      />
-      <path
-        d="M84 74h58c24 0 40 13 40 31 0 13-8 23-21 27 16 4 26 15 26 30 0 21-17 36-44 36H84V74Zm30 46h24c9 0 15-5 15-12s-6-12-15-12h-24v24Zm0 52h28c10 0 16-5 16-13s-6-13-16-13h-28v26Z"
-        fill="#0B0D12"
-        fillOpacity="0.9"
-      />
-    </svg>
+    <img
+      src="/bbox-icon.png"
+      alt=""
+      width={28}
+      height={28}
+      decoding="async"
+      className={cn('rounded-[7px] object-cover', className ?? 'size-7')}
+      aria-hidden="true"
+    />
   );
 }
 

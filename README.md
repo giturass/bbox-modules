@@ -6,7 +6,7 @@
 
 ## 核心特性
 
-- **全量收录 1,381 个 B-box 原生 `.bbmd` v1 模块**：严格对照 B-box 核心 `ui_modules.go` 规范校验，已剔除所有 Apple 平台专属模块（Siri、TestFlight、Safari、App Store、iCloud 等）。
+- **全量收录 1,380 个 B-box 原生 `.bbmd` v1 模块**：严格对照 B-box 核心 `ui_modules.go` 规范校验，已剔除所有 Apple 平台专属模块（Siri、TestFlight、Safari、App Store、iCloud 等）。
 - **发现与多维筛选 (`/discover`)**：支持中英同义词搜索、分类、来源、能力特性（纯规则 / MITM / 含脚本 / 含面板）筛选与 URL 状态分享。
 - **模块详情与 B-box 导入 (`/modules/:slug`)**：提供 `.bbmd` 直链复制、离线下载、技术清单、信息面板预览、原始 JSON 与版本记录。在 B-box 中依次进入 **配置 → 编辑 → 模块（位于「脚本」下方）→ 通过URL导入** 粘贴即可使用。
 - **Serverless `.bbmd` 合集 (`/collection`)**：挑选多个 `.bbmd` 自动处理资源隔离与面板/脚本重名冲突，生成 Vercel Serverless 动态合并直链（`/api/collection.bbmd?ids=...`）、批量 URL 列表或本地合并下载。
